@@ -59,7 +59,7 @@ test("every course gets the same default category as before", () => {
 test("targets the user didn't change come from the program", () => {
   const res = Engine.evaluate(program, [], info, {});
   const byId = Object.fromEntries(res.requirements.map(r => [r.id, r.target]));
-  assert.equal(byId.mba_total, 156);
+  assert.equal(byId.mba_total, 157);
   assert.equal(byId.python, 1);
   assert.equal(Engine.evaluate(program, [], info, { mba_total: 150 }).summary[0].target, 150);
 });

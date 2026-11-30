@@ -75,7 +75,7 @@ the reason). **＋** adds a course to your plan.
 - **Terms** show their total units and flag anything over **72 units**. Terms with half-term courses
   also show the load in each half (H1 / H2).
 - **Requirements tracker,** live as you edit:
-  - **MBA:** core (36u) + LGO-required (71u) + free electives (≥49u) = **156u**
+  - **MBA:** core (37u, incl. 15.002) + LGO-required (71u) + free electives (≥49u) = **157u**
   - **EECS SM:** AAGS core (3 AAGS courses, 36u) + LGO-required engineering (24u) + engineering
     electives beyond the AAGS core (≥6u) = **≥66u**. 6.C51 taken with one 6u co-requisite module
     (e.g. 15.C51) counts as a single 12u AAGS course.

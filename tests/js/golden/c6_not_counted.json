@@ -181,7 +181,7 @@
     "id": "mba_core",
     "n": 9,
     "courses": 1,
-    "target": 36,
+    "target": 37,
     "met": false,
     "info": [],
     "notes": []
@@ -208,7 +208,7 @@
     "id": "mba_total",
     "n": 99,
     "courses": 10,
-    "target": 156,
+    "target": 157,
     "met": false,
     "info": [],
     "notes": []
@@ -281,7 +281,7 @@
     "notes": []
    }
   ],
-  "summary": "12 courses scheduled · MBA 99/156u · EECS 24/66u · Thesis 0/24u",
+  "summary": "12 courses scheduled · MBA 99/157u · EECS 24/66u · Thesis 0/24u",
   "terms": [
    {
     "term": "Summer 2026",

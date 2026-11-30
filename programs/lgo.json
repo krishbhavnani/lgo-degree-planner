@@ -1,7 +1,7 @@
 {
   "id": "lgo",
   "name": "LGO dual degree: MBA side and rules shared by every major",
-  "source": "LGO sample 2-year schedule and degree requirements (Krish's Excel models, 2026-06); LGO handbook",
+  "source": "LGO sample 2-year schedule and degree requirements (Krish's Excel models, 2026-06); LGO handbook; MIT degree chart https://catalog.mit.edu/degree-charts/mba-sm-leaders-global-operations/",
   "status": "draft",
   "verified_by": null,
 
@@ -35,7 +35,7 @@
   ],
 
   "lists": {
-    "mba_core": ["15.010", "15.280", "15.311", "15.515"],
+    "mba_core": ["15.002", "15.010", "15.280", "15.311", "15.515"],
     "lgo_required_mba": ["15.316", "15.317", "15.761", "15.876", "15.S21", "15.086", "15.792", "15.766", "15.S23", "15.794", "15.769"],
     "python": {"pattern": "^6\\.S090"},
     "thesis": {"pattern": "THG"},
@@ -52,11 +52,11 @@
   ],
 
   "requirements": [
-    {"id": "mba_core",  "group": "MBA", "label": "MBA Core",             "type": "sum", "pool": ["MBA Core"],         "min_units": 36},
+    {"id": "mba_core",  "group": "MBA", "label": "MBA Core",             "type": "sum", "pool": ["MBA Core"],         "min_units": 37},
     {"id": "mba_lgo",   "group": "MBA", "label": "LGO Required MBA",     "type": "sum", "pool": ["LGO Required MBA"], "min_units": 71},
     {"id": "mba_elec",  "group": "MBA", "label": "MBA Free Electives",   "type": "sum", "pool": ["MBA Elective"],     "min_units": 49},
     {"id": "mba_total", "group": "MBA", "label": "MBA Total Coursework", "type": "sum", "pool": ["MBA Core", "LGO Required MBA", "MBA Elective"],
-     "min_units": 156, "headline": true, "summary": "MBA"},
+     "min_units": 157, "headline": true, "summary": "MBA"},
     {"program": true},
     {"id": "thesis", "group": "Thesis & extras", "label": "SM Thesis",       "type": "sum",   "pool": ["Thesis"], "min_units": 24, "summary": "Thesis"},
     {"id": "python", "group": "Thesis & extras", "label": "Python (6.S090)", "type": "count", "pool": ["Python"], "min_courses": 1},
@@ -77,7 +77,7 @@
     {"id": "org-processes-y1fall", "course": "15.311", "units": 9,  "category": "MBA Core",         "slot": "Y1 Fall"},
     {"id": "financial-accounting-y1fall", "course": "15.515", "units": 9,  "category": "MBA Core",         "slot": "Y1 Fall"},
     {"id": "ops-seminar-y1fall", "course": "15.792", "units": 2,  "category": "LGO Required MBA", "slot": "Y1 Fall"},
-    {"id": "leadership-challenges-y1fall", "course": "15.002", "units": 1,  "category": "MBA Elective",     "slot": "Y1 Fall"},
+    {"id": "leadership-challenges-y1fall", "course": "15.002", "units": 1,  "category": "MBA Core",         "slot": "Y1 Fall"},
     {"id": "plant-trek-y1iap", "course": "15.766", "units": 9,  "category": "LGO Required MBA", "slot": "Y1 IAP"},
     {"id": "ops-strategy", "course": "15.769", "units": 9,  "category": "LGO Required MBA", "required": true, "allowed_slots": ["Y1 Spring", "Y2 Spring"]},
     {"id": "ops-seminar-spring", "course": "15.792", "units": 2,  "category": "LGO Required MBA", "slot": "Y1 Spring", "required": true, "allowed_slots": ["Y1 Spring", "Y2 Spring"]},

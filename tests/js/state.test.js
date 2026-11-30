@@ -33,6 +33,15 @@ test("a new plan stores nothing but slots and base ids", () => {
   assert.deepEqual(s.removedBase, []);
 });
 
+test("the default LGO plan: 15.002 is MBA Core, so the core is 37/37 and free electives 0/49", () => {
+  const items = State.toItems(ctx, State.newState(program, 2028));
+  assert.deepEqual(items.find(it => it.number === "15.002").tags, ["MBA Core"]);   // from lgo.json; saved plans store none
+  const req = Object.fromEntries(Engine.evaluate(program, items, info).requirements.map(r => [r.id, r]));
+  assert.deepEqual([req.mba_core.value, req.mba_core.target, req.mba_core.met], [37, 37, true]);
+  assert.deepEqual([req.mba_elec.value, req.mba_elec.target], [0, 49]);
+  assert.equal(req.mba_total.target, 157);
+});
+
 test("the base plan gives the same results for every graduation year; only term names move", () => {
   const ref = Engine.evaluate(program, State.toItems(ctx, State.newState(program, 2028)), info);
   for (const year of [2026, 2027, 2028, 2029]) {

@@ -164,7 +164,7 @@
    "title": "Leadership Challenges for an Inclusive World",
    "units": 1,
    "tags": [
-    "MBA Elective"
+    "MBA Core"
    ],
    "term": "Fall 2026",
    "audit": false,
@@ -293,9 +293,9 @@
   "requirements": [
    {
     "id": "mba_core",
-    "n": 36,
-    "courses": 4,
-    "target": 36,
+    "n": 37,
+    "courses": 5,
+    "target": 37,
     "met": true,
     "info": [],
     "notes": []
@@ -314,8 +314,8 @@
    },
    {
     "id": "mba_elec",
-    "n": 1,
-    "courses": 1,
+    "n": 0,
+    "courses": 0,
     "target": 49,
     "met": false,
     "info": [],
@@ -325,7 +325,7 @@
     "id": "mba_total",
     "n": 97,
     "courses": 16,
-    "target": 156,
+    "target": 157,
     "met": false,
     "info": [],
     "notes": []
@@ -394,7 +394,7 @@
     "notes": []
    }
   ],
-  "summary": "21 courses scheduled · MBA 97/156u · EECS 24/66u · Thesis 24/24u",
+  "summary": "21 courses scheduled · MBA 97/157u · EECS 24/66u · Thesis 24/24u",
   "terms": [
    {
     "term": "Summer 2026",

@@ -1,5 +1,5 @@
 {
- "description": "Base plan with the two flexible required courses scheduled, plus MBA electives, three AAGS courses (one design-approved) and a MechE elective: every requirement met.",
+ "description": "Base plan with the two flexible required courses scheduled, plus MBA electives, three AAGS courses (one design-approved) and a MechE elective: every requirement met under the 156u chart. Since 15.002 moved to the MBA Core (37u core, 157u total, Nov 2026) its 49 elective units include one fewer, so MBA Free Electives is 48/49 and the MBA total 156/157.",
  "targets": {},
  "plan": [
   {
@@ -164,7 +164,7 @@
    "title": "Leadership Challenges for an Inclusive World",
    "units": 1,
    "tags": [
-    "MBA Elective"
+    "MBA Core"
    ],
    "term": "Fall 2026",
    "audit": false,
@@ -381,9 +381,9 @@
   "requirements": [
    {
     "id": "mba_core",
-    "n": 36,
-    "courses": 4,
-    "target": 36,
+    "n": 37,
+    "courses": 5,
+    "target": 37,
     "met": true,
     "info": [],
     "notes": []
@@ -399,10 +399,10 @@
    },
    {
     "id": "mba_elec",
-    "n": 49,
-    "courses": 5,
+    "n": 48,
+    "courses": 4,
     "target": 49,
-    "met": true,
+    "met": false,
     "info": [],
     "notes": []
    },
@@ -410,8 +410,8 @@
     "id": "mba_total",
     "n": 156,
     "courses": 22,
-    "target": 156,
-    "met": true,
+    "target": 157,
+    "met": false,
     "info": [],
     "notes": []
    },
@@ -483,7 +483,7 @@
     "notes": []
    }
   ],
-  "summary": "31 courses scheduled · MBA 156/156u · EECS 72/66u · Thesis 24/24u",
+  "summary": "31 courses scheduled · MBA 156/157u · EECS 72/66u · Thesis 24/24u",
   "terms": [
    {
     "term": "Summer 2026",
