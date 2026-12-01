@@ -1,8 +1,8 @@
 // ---- column definitions -------------------------------------------------
 const HAS_RATINGS = COURSES.some(c=>c.rating!=null);
 const COLS = [
-  {key:'flag',  label:'★', sort:false, fixed:true,
-     get:c=>flags.has(c.id)?1:0, render:renderStar},
+  {key:'star',  label:'★', sort:false, fixed:true,
+     get:c=>stars.has(c.id)?1:0, render:renderStar},
   {key:'number',label:'Course', mit:true, get:c=>c.number, render:c=>{
      const planned=typeof planItems!=='undefined' && planItems.some(it=>it.course===c.id);
      return `<span class="cnum">${c.url?`<a href="${esc(c.url)}" target="_blank">${esc(c.number)}</a>`:esc(c.number)}</span> `+
@@ -44,16 +44,17 @@ const DEFAULT_HIDDEN = []; // all visible by default
 // ---- persisted state ----------------------------------------------------
 // Storage keys are namespaced 'lgo-dp.' so this public build never shares saved state with
 // the personal build (both run from file://, which browsers treat as one origin).
-const LS = {flags:'lgo-dp.flags', hidden:'lgo-dp.hidden', sort:'lgo-dp.sort'};
+// Stars keep their first key ('lgo-dp.flags'), so saved stars survive.
+const LS = {stars:'lgo-dp.flags', hidden:'lgo-dp.hidden', sort:'lgo-dp.sort'};
 // Starred courses, by course id (older saves hold numbers: a number stars all its topics).
-const flags = new Set(load(LS.flags, []).flatMap(k=>CAT.get(k)?[k]:CAT.byNumber(k).map(c=>c.id)));
+const stars = new Set(load(LS.stars, []).flatMap(k=>CAT.get(k)?[k]:CAT.byNumber(k).map(c=>c.id)));
 let hidden = new Set(load(LS.hidden, DEFAULT_HIDDEN));
 let sort = load(LS.sort, {key:'number', dir:1});
 const expanded = new Set();
 
 
 // ---- renderers ----------------------------------------------------------
-function renderStar(c){return `<span class="star ${flags.has(c.id)?'on':''}" data-star="${esc(c.id)}">★</span>`;}
+function renderStar(c){return `<span class="star ${stars.has(c.id)?'on':''}" data-star="${esc(c.id)}">★</span>`;}
 // "Your terms": the student's remaining terms (from the Plan's grad year) in which the course is or
 // may be offered, e.g. "S27 ✓  F27 ~  S28 ?", with the plan's badges and tooltips. With none, the
 // cell says why instead ("Next offered Fall 2027"). CAT.termsSummary() is the rule; the column,
@@ -139,7 +140,7 @@ function checkedVals(name){return [...document.querySelectorAll(`[data-${name}]`
 function getFilters(){
   return {
     q:document.getElementById('search').value.trim().toLowerCase(),
-    flagged:document.getElementById('f_flagged').checked,
+    starred:document.getElementById('f_starred').checked,
     term:document.getElementById('f_term').value,
     aags:checkedVals('aags'), cat:checkedVals('cat'), dept:checkedVals('dept'),
     design:document.getElementById('f_design').checked,
@@ -151,7 +152,7 @@ function getFilters(){
 function numOrNull(id){const v=document.getElementById(id).value;return v===''?null:+v;}
 
 function passes(c,f){
-  if(f.flagged && !flags.has(c.id)) return false;
+  if(f.starred && !stars.has(c.id)) return false;
   if(f.dept.length && !f.dept.includes(c.department)) return false;
   if(f.design && !c.design_approved) return false;
   if(f.al && !c.action_learning) return false;
@@ -225,13 +226,13 @@ function renderRows(){
   more.hidden=!outside;
   more.innerHTML=`${outside} more match outside your remaining terms. <a href="#" id="show-all-terms">Show all terms</a>`;
   document.getElementById('total').textContent=COURSES.length;
-  document.getElementById('flagcount').textContent=flags.size;
+  document.getElementById('export').textContent=`Export starred (${stars.size})`;
 }
 function renderAll(){renderHead();renderRows();}
 
 // ---- events --------------------------------------------------------------
 document.addEventListener('input',e=>{
-  if(e.target.matches('#search,[data-dept],#f_term,[data-aags],[data-cat],#u_min,#u_max,#h_max,#r_min,#f_flagged,#f_design,#f_al'))
+  if(e.target.matches('#search,[data-dept],#f_term,[data-aags],[data-cat],#u_min,#u_max,#h_max,#r_min,#f_starred,#f_design,#f_al'))
     renderRows();
 });
 document.getElementById('headrow').addEventListener('click',e=>{
@@ -243,8 +244,8 @@ document.getElementById('headrow').addEventListener('click',e=>{
 });
 document.getElementById('rows').addEventListener('click',e=>{
   const s=e.target.closest('[data-star]');
-  if(s){const n=s.getAttribute('data-star'); flags.has(n)?flags.delete(n):flags.add(n);
-        save(LS.flags,[...flags]); renderRows(); return;}
+  if(s){const n=s.getAttribute('data-star'); stars.has(n)?stars.delete(n):stars.add(n);
+        save(LS.stars,[...stars]); renderRows(); return;}
   const ap=e.target.closest('[data-addplan]');
   if(ap){addPlanItem(ap.getAttribute('data-addplan'),null,null,"Unassigned"); renderRows(); return;}
   const m=e.target.closest('[data-more]');
@@ -265,7 +266,7 @@ document.getElementById('resetf').addEventListener('click',()=>{
   document.getElementById('f_term').value='';
   ['u_min','u_max','h_max'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('r_min').value='0';
-  document.getElementById('f_flagged').checked=false;
+  document.getElementById('f_starred').checked=false;
   document.getElementById('f_design').checked=false;
   document.getElementById('f_al').checked=false;
   renderRows();
@@ -274,7 +275,7 @@ document.getElementById('export').addEventListener('click',()=>{
   const cols=['number','title','department','category','terms','aags','units_raw','units_total',
               'schedule_summary','prereq_raw','eval_hours_in','eval_hours_out','eval_instructor_match',
               ...(HAS_RATINGS?['rating','rating_rationale']:[]),'instructor','url'];
-  const rows=COURSES.filter(c=>flags.has(c.id));
+  const rows=COURSES.filter(c=>stars.has(c.id));
   const terms=c=>{const {chips,reason}=summary(c); return chips.length?chips.map(({term,badge})=>`${term} ${badge.label}`):reason;};
   const field=(c,k)=>k==='terms'?terms(c):c[k];
   const csv=[cols.join(',')].concat(rows.map(c=>cols.map(k=>{
@@ -283,5 +284,5 @@ document.getElementById('export').addEventListener('click',()=>{
   }).join(','))).join('\n');
   const blob=new Blob([csv],{type:'text/csv'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='flagged_courses.csv'; a.click();
+  a.download='starred_courses.csv'; a.click();
 });

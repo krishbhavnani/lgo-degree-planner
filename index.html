@@ -17,7 +17,7 @@
   <input id="search" type="search" placeholder="Search title, number, instructor, description…">
   <div class="grow"></div>
   <div class="meta" id="lastpull"></div>
-  <button id="export">Export flagged CSV</button>
+  <button id="export" title="Download your starred courses as a CSV file">Export starred (0)</button>
 </header>
 <div class="stale" id="stale" hidden></div>
 <div class="aidnote">⚠ <b>Planning aid, not an official degree audit.</b> Check your requirements with the LGO office and the MIT catalog before you register.</div>
@@ -25,7 +25,7 @@
 <div class="layout" id="view-browse">
   <aside>
     <h3>View</h3>
-    <div class="frow"><label><input type="checkbox" id="f_flagged"> ★ Interested only</label></div>
+    <div class="frow"><label><input type="checkbox" id="f_starred"> ★ Starred only</label></div>
     <button id="resetf" style="width:100%;margin-top:6px">Reset all filters</button>
 
     <h3>Department</h3>
@@ -63,8 +63,6 @@
   <main>
     <div class="statbar">
       <span><b id="shown">0</b> of <b id="total">0</b> courses</span>
-      <span><b id="flagcount">0</b> flagged</span>
-      <span id="evalnote"></span>
       <details class="key" data-page="browse"><summary title="What the term badges mean">ⓘ Key</summary><div class="key-pop"></div></details>
     </div>
     <div class="scope-more hint" id="scope-more" hidden></div>

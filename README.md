@@ -48,8 +48,9 @@ description, and:
 Filter by department, **Term**, AAGS, design, Action Learning, research area, units and weekly
 hours; search; sort any column; show or hide columns. **Term** starts at *Your remaining terms* (courses
 offered in at least one of your terms from the current one on, the same terms *Your terms* shows);
-pick *All terms, including past* or one term (past ones marked) to see others. Star courses (★) and export the starred ones as CSV (*Your terms* exports as the terms, or
-the reason). **＋** adds a course to your plan.
+pick *All terms, including past* or one term (past ones marked) to see others. Star courses (★),
+show only them with *★ Starred only*, and download them with *Export starred (N)* as
+`starred_courses.csv` (*Your terms* exports as the terms, or the reason). **＋** adds a course to your plan.
 
 ### Plan
 

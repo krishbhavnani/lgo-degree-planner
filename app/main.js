@@ -99,10 +99,6 @@ function renderFreshness(updated,now){
 function init(){
   renderFreshness(CAT.meta.updated,CAT.today);
   renderKeys();
-  const haveEval=COURSES.filter(c=>c.eval_hours_in!=null).length;
-  const haveRate=COURSES.filter(c=>c.rating!=null).length;
-  document.getElementById('evalnote').textContent=
-    `workload data: ${haveEval}/${COURSES.length} courses`+(HAS_RATINGS?` · ratings: ${haveRate}/${COURSES.length}`:'');
   if(!HAS_RATINGS) document.querySelectorAll('.rating-only').forEach(el=>el.hidden=true);
   renderAll();
   setView(load(PLS.view,"browse"));
