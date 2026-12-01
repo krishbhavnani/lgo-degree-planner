@@ -78,6 +78,14 @@ test("courses without meeting times are listed, not drawn; the grid fits the cou
   assert.deepEqual([res.days, res.from, res.to], [["Mon", "Tue", "Wed", "Thu", "Fri"], 480, 1080]);
 });
 
+test("blocks carry the course title from the plan item, a custom title included", () => {
+  const res = week(item("15.401", { title: "Finance Theory I" }), item("6.7900", { title: "My own name for it" }));
+  assert.deepEqual([...new Set(res.blocks.map(b => `${b.number} ${b.title}`))], ["15.401 Finance Theory I", "6.7900 My own name for it"]);
+  // A custom course has no catalog schedule: listed with its own title, never drawn.
+  const custom = week({ id: "c1", course: null, number: "9.99", title: "Cross-registered at Harvard", term: T });
+  assert.deepEqual([custom.blocks, custom.untimed.map(u => u.title)], [[], ["Cross-registered at Harvard"]]);
+});
+
 test("a section key names a section uniquely: its code, plus its own dates", () => {
   assert.equal(Calendar.sectionKey(sec("TR10-11.30", [], "E51-145", { date: "Begins Mar 29" })), "TR10-11.30 (Begins Mar 29)");
   assert.equal(Calendar.sectionKey(sec("F2", [], null)), "F2");

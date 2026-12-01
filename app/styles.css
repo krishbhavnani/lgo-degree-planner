@@ -207,8 +207,12 @@ tr.dim td{opacity:.5}
 .wk-times div{position:absolute;right:6px;transform:translateY(-1px)}
 .wk-day{position:relative;border-left:1px solid var(--line);
   background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hour))}
-.wk-block{position:absolute;box-sizing:border-box;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;
+.wk-block{position:absolute;box-sizing:border-box;padding:1px 4px;font-size:11px;line-height:1.2;overflow:hidden;
+  display:flex;flex-direction:column;
   background:var(--ccbg);border:1px solid var(--cc);border-left-width:3px;border-radius:5px;color:var(--ink)}
+.wk-block .wk-head-line,.wk-block .wk-room{flex:none}
+/* The title's line count is set per block by fitTitles() in schedule.js. */
+.wk-block .wk-title{flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}
 /* Red is kept for clashes: no course color is red. */
 .wk-block.clash{box-shadow:0 0 0 2px var(--bad);background:repeating-linear-gradient(135deg,var(--ccbg) 0 6px,#fbeaea 6px 12px);z-index:1}
 .wk-block .wk-warn{color:var(--bad)}

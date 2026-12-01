@@ -8,8 +8,8 @@
 //     courses the term's courses with meeting times, in plan order: {id, number, title, color,
 //             components: [{kind, options: [{key, label}], chosen, missing}]} (missing: a saved
 //             section MIT no longer lists, so the first one is shown instead)
-//     blocks  one per meeting per day: {id, number, kind, label, room, day, start, end, half,
-//             color, lane, lanes, conflict}
+//     blocks  one per meeting per day: {id, number, title, kind, label, room, day, start, end,
+//             half, color, lane, lanes, conflict} (title: the course's, as on the plan item)
 //     conflicts  [{text}] ("15.401 Lec overlaps 6.7900 Lec, Tue/Thu 10:00–11:30")
 //     untimed the term's other items: {id, number, title, note} (TBA, times that couldn't be
 //             read, terms MIT hasn't posted times for, placeholders); note is the schedule's
@@ -82,7 +82,7 @@ const Calendar = (() => {
         course.components.push({ kind: comp.kind, chosen: sectionKey(sec), missing: saved && !found ? saved : null,
           options: comp.sections.map(s => ({ key: sectionKey(s), label: sectionLabel(s) })) });
         for (const mt of sec.meetings) if (mt.start) for (const day of mt.days)
-          mine.push({ id: it.id, number: course.number, kind: comp.kind, label: SHORT[comp.kind] || comp.kind, room: sec.room || "",
+          mine.push({ id: it.id, number: course.number, title: course.title, kind: comp.kind, label: SHORT[comp.kind] || comp.kind, room: sec.room || "",
             day, start: minutes(mt.start), end: minutes(mt.end), half: sec.half || off.half || null, color: course.color,
             lane: 0, lanes: 1, conflict: false });
       }
