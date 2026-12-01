@@ -1,15 +1,15 @@
 {
  "format": 1,
  "source": "catalog_index",
- "run_id": "2026-12-01T051038Z",
+ "run_id": "2026-12-01T170656Z",
  "records": [
   {
    "prefix": "1",
    "name": "Civil and Environmental Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -17,8 +17,8 @@
    "name": "Mechanical Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -26,8 +26,8 @@
    "name": "Materials Science and Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -35,8 +35,8 @@
    "name": "Architecture",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -44,8 +44,8 @@
    "name": "Chemistry",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -53,8 +53,8 @@
    "name": "Electrical Engineering and Computer Science",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -62,8 +62,8 @@
    "name": "Biology",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -71,8 +71,8 @@
    "name": "Physics",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -80,8 +80,8 @@
    "name": "Brain and Cognitive Sciences",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -89,8 +89,8 @@
    "name": "Chemical Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -98,8 +98,8 @@
    "name": "Urban Studies and Planning",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -107,8 +107,8 @@
    "name": "Earth, Atmospheric, and Planetary Sciences",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -116,8 +116,8 @@
    "name": "Economics",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -125,8 +125,8 @@
    "name": "Management",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -134,8 +134,8 @@
    "name": "Aeronautics and Astronautics",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -143,8 +143,8 @@
    "name": "Political Science",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -152,8 +152,8 @@
    "name": "Mathematics",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -161,8 +161,8 @@
    "name": "Biological Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -170,8 +170,8 @@
    "name": "Humanities",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -179,8 +179,8 @@
    "name": "Anthropology",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -188,8 +188,8 @@
    "name": "Comparative Media Studies",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -197,8 +197,8 @@
    "name": "Writing",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -206,8 +206,8 @@
    "name": "Global Languages",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -215,8 +215,8 @@
    "name": "History",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -224,8 +224,8 @@
    "name": "Literature",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -233,8 +233,8 @@
    "name": "Music",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -242,8 +242,8 @@
    "name": "Theater Arts",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -251,8 +251,8 @@
    "name": "Women's and Gender Studies",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -260,8 +260,8 @@
    "name": "Nuclear Science and Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -269,8 +269,8 @@
    "name": "Linguistics and Philosophy",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -278,8 +278,8 @@
    "name": "Concourse Program",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -287,8 +287,8 @@
    "name": "Common Ground for Computing Education",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -296,8 +296,8 @@
    "name": "Computational and Systems Biology",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -305,8 +305,8 @@
    "name": "Center for Computational Science and Engineering",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -314,8 +314,8 @@
    "name": "Edgerton Center",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -323,8 +323,8 @@
    "name": "Engineering and Management",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -332,8 +332,8 @@
    "name": "Experimental Study Group",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -341,8 +341,8 @@
    "name": "Health Sciences and Technology",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -350,8 +350,8 @@
    "name": "Institute for Data, Systems and Society",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -359,8 +359,8 @@
    "name": "Making and Design",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -368,8 +368,8 @@
    "name": "Media Arts and Sciences",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -377,8 +377,8 @@
    "name": "Supply Chain Management",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -386,8 +386,8 @@
    "name": "ROTC - Aerospace Studies",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -395,8 +395,8 @@
    "name": "Military Science",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -404,8 +404,8 @@
    "name": "Naval Science",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -413,8 +413,8 @@
    "name": "Science, Technology, and Society",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   },
   {
@@ -422,8 +422,8 @@
    "name": "Engineering School-Wide Electives",
    "_src": {
     "page": "catalog-index/index",
-    "snapshot": "snapshots/catalog-index/index/2026-11-23T200235Z.html.gz",
-    "fetched_at": "2026-11-23T20:02:35Z"
+    "snapshot": "snapshots/catalog-index/index/2026-12-01T170715Z.html.gz",
+    "fetched_at": "2026-12-01T17:07:15Z"
    }
   }
  ]

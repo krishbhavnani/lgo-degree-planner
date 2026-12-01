@@ -1,6 +1,6 @@
 {
  "format": 2,
- "run_id": "2026-12-01T051038Z",
+ "run_id": "2026-12-01T170656Z",
  "updated": "2026-12-01",
  "courses": {
   "1.C51": {
@@ -31193,7 +31193,7 @@
    "title": "The Theory of Operations Management",
    "department": "Course 15 — Management",
    "category": "Operations Management",
-   "description": "Provides mathematical foundations underlying the theory of operations management. Covers both classic and state-of-the-art results in various application domains, including inventory management, supply chain management and logistics, behavioral operations, healthcare management, service industries, pricing and revenue management, and auctions. Studies a wide range of mathematical and analytical techniques, such as dynamic programming, stochastic orders, principal-agent models and contract design, behavioral and experimental economics, algorithms and approximations, data-driven and learning models, and mechanism design. Also provides practical experience in how to apply the theoretical models to solve OM problems in business settings. Specific topics vary from year to year.",
+   "description": "Provides mathematical foundations underlying the theory of operations management. Covers both classic and state-of-the-art results in various application domains, including inventory management, supply chain management and logistics, behavioral operations, healthcare management, service industries, pricing and revenue management, and auctions. Studies a wide range of mathematical and analytical techniques, such as dynamic programming, stochastic orders, principal-agent models and contract design, behavioral and experimental economics, algorithms and approximations, data-driven and learning models, and mechanism design. Also provides practical experience in how to apply the theoretical models to solve OM problems in business settings. Specific topics vary from year to year. Staff",
    "url": "https://student.mit.edu/catalog/m15c.html#15.764",
    "prereq_raw": "( 6.7210 and 6.7700 ) or permission of instructor",
    "prereq_numbers": [
@@ -31225,6 +31225,12 @@
      "field": "description",
      "old": "Provides mathematical foundations underlying the theory of operations management. Covers both classic and state-of-the-art results in various application domains, including inventory management, supply chain management and logistics, behavioral operations, healthcare management, service industries, pricing and revenue management, and auctions. Studies a wide range of mathematical and analytical techniques, such as dynamic programming, stochastic orders, principal-agent models and contract design, behavioral and experimental economics, algorithms and approximations, data-driven and learning models, and mechanism design. Also provides practical experience in how to apply the theoretical models to solve OM problems in business settings. Specific topics vary from year to year. Staff",
      "new": "Provides mathematical foundations underlying the theory of operations management. Covers both classic and state-of-the-art results in various application domains, including inventory management, supply chain management and logistics, behavioral operations, healthcare management, service industries, pricing and revenue management, and auctions. Studies a wide range of mathematical and analytical techniques, such as dynamic programming, stochastic orders, principal-agent models and contract design, behavioral and experimental economics, algorithms and approximations, data-driven and learning models, and mechanism design. Also provides practical experience in how to apply the theoretical models to solve OM problems in business settings. Specific topics vary from year to year."
+    },
+    {
+     "date": "2026-12-01",
+     "field": "description",
+     "old": "Provides mathematical foundations underlying the theory of operations management. Covers both classic and state-of-the-art results in various application domains, including inventory management, supply chain management and logistics, behavioral operations, healthcare management, service industries, pricing and revenue management, and auctions. Studies a wide range of mathematical and analytical techniques, such as dynamic programming, stochastic orders, principal-agent models and contract design, behavioral and experimental economics, algorithms and approximations, data-driven and learning models, and mechanism design. Also provides practical experience in how to apply the theoretical models to solve OM problems in business settings. Specific topics vary from year to year.",
+     "new": "Provides mathematical foundations underlying the theory of operations management. Covers both classic and state-of-the-art results in various application domains, including inventory management, supply chain management and logistics, behavioral operations, healthcare management, service industries, pricing and revenue management, and auctions. Studies a wide range of mathematical and analytical techniques, such as dynamic programming, stochastic orders, principal-agent models and contract design, behavioral and experimental economics, algorithms and approximations, data-driven and learning models, and mechanism design. Also provides practical experience in how to apply the theoretical models to solve OM problems in business settings. Specific topics vary from year to year. Staff"
     }
    ],
    "offerings": {
@@ -31240,32 +31246,9 @@
       "kind": "fixed"
      },
      "half": null,
-     "instructor": "N. Trichakis",
-     "schedule_summary": "Lecture: Mon/Wed 13:00–14:30",
-     "schedule": [
-      {
-       "kind": "Lecture",
-       "sections": [
-        {
-         "code": "MW1-2.30",
-         "meetings": [
-          {
-           "days": [
-            "Mon",
-            "Wed"
-           ],
-           "start": "13:00",
-           "end": "14:30"
-          }
-         ],
-         "room": "E51-395",
-         "date": null,
-         "half": null
-        }
-       ],
-       "raw": "MW1-2.30 ( E51-395 )"
-      }
-     ],
+     "instructor": null,
+     "schedule_summary": null,
+     "schedule": null,
      "date_note": null,
      "source": null,
      "first_seen": "2026-10-28",
@@ -31288,6 +31271,18 @@
        "field": "status",
        "old": "listed",
        "new": "not_offered"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": "N. Trichakis",
+       "new": null
+      },
+      {
+       "date": "2026-12-01",
+       "field": "schedule_summary",
+       "old": "Lecture: Mon/Wed 13:00–14:30",
+       "new": null
       }
      ]
     },
@@ -61995,31 +61990,8 @@
      },
      "half": null,
      "instructor": "Staff",
-     "schedule_summary": "Lecture: Tue/Thu 14:30–16:00",
-     "schedule": [
-      {
-       "kind": "Lecture",
-       "sections": [
-        {
-         "code": "TR2.30-4",
-         "meetings": [
-          {
-           "days": [
-            "Tue",
-            "Thu"
-           ],
-           "start": "14:30",
-           "end": "16:00"
-          }
-         ],
-         "room": "54-827",
-         "date": null,
-         "half": null
-        }
-       ],
-       "raw": "TR2.30-4 ( 54-827 )"
-      }
-     ],
+     "schedule_summary": null,
+     "schedule": null,
      "date_note": null,
      "source": null,
      "first_seen": "2026-10-28",
@@ -62042,6 +62014,12 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Tue/Thu 14:30–16:00"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "schedule_summary",
+       "old": "Lecture: Tue/Thu 14:30–16:00",
+       "new": null
       }
      ]
     },
@@ -62543,7 +62521,7 @@
    "title": "Graduate Special Subject in Mechanical Engineering",
    "department": "Course 2 — MechE",
    "category": "Advanced Topics and Special Subjects",
-   "description": "Advanced lecture, seminar, or laboratory consisting of material not offered in regularly scheduled subjects. Can be repeated for credit only for completely different subject matter. 2.S980 and 2.S996 are graded P/D/F. Staff",
+   "description": "Advanced lecture, seminar, or laboratory consisting of material not offered in regularly scheduled subjects. Can be repeated for credit only for completely different subject matter. 2.S980 and 2.S996 are graded P/D/F.",
    "url": "https://student.mit.edu/catalog/m2c.html#2.S981",
    "prereq_raw": "Permission of instructor",
    "prereq_numbers": [],
@@ -62562,6 +62540,12 @@
      "field": "description",
      "old": "Advanced lecture, seminar, or laboratory consisting of material not offered in regularly scheduled subjects. Can be repeated for credit only for completely different subject matter. 2.S980 and 2.S996 are graded P/D/F.",
      "new": "Advanced lecture, seminar, or laboratory consisting of material not offered in regularly scheduled subjects. Can be repeated for credit only for completely different subject matter. 2.S980 and 2.S996 are graded P/D/F. Staff"
+    },
+    {
+     "date": "2026-12-01",
+     "field": "description",
+     "old": "Advanced lecture, seminar, or laboratory consisting of material not offered in regularly scheduled subjects. Can be repeated for credit only for completely different subject matter. 2.S980 and 2.S996 are graded P/D/F. Staff",
+     "new": "Advanced lecture, seminar, or laboratory consisting of material not offered in regularly scheduled subjects. Can be repeated for credit only for completely different subject matter. 2.S980 and 2.S996 are graded P/D/F."
     }
    ],
    "offerings": {
@@ -62577,9 +62561,31 @@
       "kind": "arranged"
      },
      "half": null,
-     "instructor": null,
-     "schedule_summary": null,
-     "schedule": null,
+     "instructor": "J. Kim",
+     "schedule_summary": "Lecture: Wed 13:00–14:30",
+     "schedule": [
+      {
+       "kind": "Lecture",
+       "sections": [
+        {
+         "code": "W1-2.30",
+         "meetings": [
+          {
+           "days": [
+            "Wed"
+           ],
+           "start": "13:00",
+           "end": "14:30"
+          }
+         ],
+         "room": "54-827",
+         "date": null,
+         "half": null
+        }
+       ],
+       "raw": "W1-2.30 ( 54-827 )"
+      }
+     ],
      "date_note": null,
      "source": null,
      "first_seen": "2026-10-28",
@@ -62596,6 +62602,18 @@
        "field": "instructor",
        "old": "Consult R. Abeyaratne",
        "new": null
+      },
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": null,
+       "new": "J. Kim"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "schedule_summary",
+       "old": null,
+       "new": "Lecture: Wed 13:00–14:30"
       }
      ]
     },
@@ -63062,41 +63080,41 @@
       "total": 6,
       "kind": "fixed"
      },
-     "half": null,
+     "half": "H1",
      "instructor": "D.Wallace",
-     "schedule_summary": "Lecture: Mon/Thu 14:00–15:30 | Lab: Tue 09:00–12:00 (+3 more sections)",
+     "schedule_summary": "Lecture: Mon/Wed 10:00–11:30 | Lab: Thu 09:00–12:00 (+3 more sections)",
      "schedule": [
       {
        "kind": "Lecture",
        "sections": [
         {
-         "code": "MR2-3.30",
+         "code": "MW10-11.30",
          "meetings": [
           {
            "days": [
             "Mon",
-            "Thu"
+            "Wed"
            ],
-           "start": "14:00",
-           "end": "15:30"
+           "start": "10:00",
+           "end": "11:30"
           }
          ],
-         "room": "1-390",
+         "room": "3-333",
          "date": null,
          "half": null
         }
        ],
-       "raw": "MR2-3.30 ( 1-390 )"
+       "raw": "MW10-11.30 ( 3-333 )"
       },
       {
        "kind": "Lab",
        "sections": [
         {
-         "code": "T9-12",
+         "code": "R9-12",
          "meetings": [
           {
            "days": [
-            "Tue"
+            "Thu"
            ],
            "start": "09:00",
            "end": "12:00"
@@ -63107,11 +63125,11 @@
          "half": null
         },
         {
-         "code": "T2-5",
+         "code": "R2-5",
          "meetings": [
           {
            "days": [
-            "Tue"
+            "Thu"
            ],
            "start": "14:00",
            "end": "17:00"
@@ -63122,11 +63140,11 @@
          "half": null
         },
         {
-         "code": "W9-12",
+         "code": "F9-12",
          "meetings": [
           {
            "days": [
-            "Wed"
+            "Fri"
            ],
            "start": "09:00",
            "end": "12:00"
@@ -63137,11 +63155,11 @@
          "half": null
         },
         {
-         "code": "W2-5",
+         "code": "F2-5",
          "meetings": [
           {
            "days": [
-            "Wed"
+            "Fri"
            ],
            "start": "14:00",
            "end": "17:00"
@@ -63152,10 +63170,10 @@
          "half": null
         }
        ],
-       "raw": "T9-12 ( 3-004 ) or T2-5 ( 3-004 ) or W9-12 ( 3-004 ) or W2-5 ( 3-004 )"
+       "raw": "R9-12 ( 3-004 ) or R2-5 ( 3-004 ) or F9-12 ( 3-004 ) or F2-5 ( 3-004 )"
       }
      ],
-     "date_note": null,
+     "date_note": "Ends Mar 19",
      "source": null,
      "first_seen": "2026-10-28",
      "last_seen": "2026-12-01",
@@ -63165,6 +63183,24 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Mon/Thu 14:00–15:30 | Lab: Tue 09:00–12:00"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "half",
+       "old": null,
+       "new": "H1"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "schedule_summary",
+       "old": "Lecture: Mon/Thu 14:00–15:30 | Lab: Tue 09:00–12:00 (+3 more sections)",
+       "new": "Lecture: Mon/Wed 10:00–11:30 | Lab: Thu 09:00–12:00 (+3 more sections)"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "date_note",
+       "old": null,
+       "new": "Ends Mar 19"
       }
      ]
     },
@@ -68808,27 +68844,6 @@
    ],
    "offerings": {
     "Spring 2027": {
-     "status": "listed",
-     "title": "Advanced Data Structures",
-     "units": {
-      "raw": "3-0-9",
-      "lec": 3,
-      "lab": 0,
-      "prep": 9,
-      "total": 12,
-      "kind": "fixed"
-     },
-     "half": null,
-     "instructor": null,
-     "schedule_summary": null,
-     "schedule": null,
-     "date_note": null,
-     "source": null,
-     "first_seen": "2026-10-28",
-     "last_seen": "2026-12-01",
-     "history": []
-    },
-    "Spring 2028": {
      "status": "not_offered",
      "title": "Advanced Data Structures",
      "units": {
@@ -68847,7 +68862,42 @@
      "source": null,
      "first_seen": "2026-10-28",
      "last_seen": "2026-12-01",
-     "history": []
+     "history": [
+      {
+       "date": "2026-12-01",
+       "field": "status",
+       "old": "listed",
+       "new": "not_offered"
+      }
+     ]
+    },
+    "Spring 2028": {
+     "status": "expected",
+     "title": "Advanced Data Structures",
+     "units": {
+      "raw": "3-0-9",
+      "lec": 3,
+      "lab": 0,
+      "prep": 9,
+      "total": 12,
+      "kind": "fixed"
+     },
+     "half": null,
+     "instructor": null,
+     "schedule_summary": null,
+     "schedule": null,
+     "date_note": null,
+     "source": null,
+     "first_seen": "2026-10-28",
+     "last_seen": "2026-12-01",
+     "history": [
+      {
+       "date": "2026-12-01",
+       "field": "status",
+       "old": "not_offered",
+       "new": "expected"
+      }
+     ]
     }
    }
   },
@@ -69476,6 +69526,34 @@
    ],
    "offerings": {
     "Spring 2027": {
+     "status": "listed",
+     "title": "Matrix Multiplication and Graph Algorithms",
+     "units": {
+      "raw": "3-0-9",
+      "lec": 3,
+      "lab": 0,
+      "prep": 9,
+      "total": 12,
+      "kind": "fixed"
+     },
+     "half": null,
+     "instructor": null,
+     "schedule_summary": null,
+     "schedule": null,
+     "date_note": null,
+     "source": null,
+     "first_seen": "2026-10-28",
+     "last_seen": "2026-12-01",
+     "history": [
+      {
+       "date": "2026-12-01",
+       "field": "status",
+       "old": "not_offered",
+       "new": "listed"
+      }
+     ]
+    },
+    "Spring 2028": {
      "status": "not_offered",
      "title": "Matrix Multiplication and Graph Algorithms",
      "units": {
@@ -69494,28 +69572,14 @@
      "source": null,
      "first_seen": "2026-10-28",
      "last_seen": "2026-12-01",
-     "history": []
-    },
-    "Spring 2028": {
-     "status": "expected",
-     "title": "Matrix Multiplication and Graph Algorithms",
-     "units": {
-      "raw": "3-0-9",
-      "lec": 3,
-      "lab": 0,
-      "prep": 9,
-      "total": 12,
-      "kind": "fixed"
-     },
-     "half": null,
-     "instructor": null,
-     "schedule_summary": null,
-     "schedule": null,
-     "date_note": null,
-     "source": null,
-     "first_seen": "2026-10-28",
-     "last_seen": "2026-12-01",
-     "history": []
+     "history": [
+      {
+       "date": "2026-12-01",
+       "field": "status",
+       "old": "expected",
+       "new": "not_offered"
+      }
+     ]
     }
    }
   },
@@ -71260,7 +71324,7 @@
       "kind": "fixed"
      },
      "half": null,
-     "instructor": "R. Morris",
+     "instructor": "M. Kaashoek",
      "schedule_summary": "Lecture: Tue/Thu 13:00–14:30",
      "schedule": [
       {
@@ -71302,6 +71366,12 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Tue/Thu 13:00–14:30"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": "R. Morris",
+       "new": "M. Kaashoek"
       }
      ]
     },
@@ -74406,7 +74476,7 @@
    "title": "Physics and Engineering of Superconducting Qubits",
    "department": "Course 6 — EECS",
    "category": "Electromagnetics, Photonics, and Quantum",
-   "description": "Introduction to techniques and current state of the art in solid state quantum information processing devices, with a focus on superconducting quantum bits. Topics include the basics of applied superconductivity, Josephson junction, qubit design and simulation, interactions with microwave photons, qubit control and decoherence mitigation in the presence of noise, measurement, error detection/correction, and a survey of other solid-state qubit modalities. Exposes students to both fundamentals and the research state-of-art. Staff",
+   "description": "Introduction to techniques and current state of the art in solid state quantum information processing devices, with a focus on superconducting quantum bits. Topics include the basics of applied superconductivity, Josephson junction, qubit design and simulation, interactions with microwave photons, qubit control and decoherence mitigation in the presence of noise, measurement, error detection/correction, and a survey of other solid-state qubit modalities. Exposes students to both fundamentals and the research state-of-art.",
    "url": "https://student.mit.edu/catalog/m6b.html#6.6450",
    "prereq_raw": "6.6400 or 8.06",
    "prereq_numbers": [
@@ -74448,6 +74518,12 @@
        "scope": "2026-2027"
       }
      }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "description",
+     "old": "Introduction to techniques and current state of the art in solid state quantum information processing devices, with a focus on superconducting quantum bits. Topics include the basics of applied superconductivity, Josephson junction, qubit design and simulation, interactions with microwave photons, qubit control and decoherence mitigation in the presence of noise, measurement, error detection/correction, and a survey of other solid-state qubit modalities. Exposes students to both fundamentals and the research state-of-art. Staff",
+     "new": "Introduction to techniques and current state of the art in solid state quantum information processing devices, with a focus on superconducting quantum bits. Topics include the basics of applied superconductivity, Josephson junction, qubit design and simulation, interactions with microwave photons, qubit control and decoherence mitigation in the presence of noise, measurement, error detection/correction, and a survey of other solid-state qubit modalities. Exposes students to both fundamentals and the research state-of-art."
     }
    ],
    "offerings": {
@@ -74463,14 +74539,21 @@
       "kind": "fixed"
      },
      "half": null,
-     "instructor": null,
+     "instructor": "W. Oliver",
      "schedule_summary": null,
      "schedule": null,
      "date_note": null,
      "source": null,
      "first_seen": "2026-10-28",
      "last_seen": "2026-12-01",
-     "history": []
+     "history": [
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": null,
+       "new": "W. Oliver"
+      }
+     ]
     },
     "Spring 2028": {
      "status": "expected",
@@ -74808,7 +74891,7 @@
       "kind": "fixed"
      },
      "half": null,
-     "instructor": "R. Ram",
+     "instructor": "Q. Hu",
      "schedule_summary": "Lecture: Mon/Wed 13:00–14:30 | Recitation: Fri 14:00–15:00",
      "schedule": [
       {
@@ -74871,6 +74954,12 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Mon/Wed 13:00–14:30 | Recitation: Fri 14:00"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": "R. Ram",
+       "new": "Q. Hu"
       }
      ]
     },
@@ -80451,7 +80540,7 @@
    "title": "Ethical Machine Learning in Human Systems",
    "department": "Course 6 — EECS",
    "category": "Machine Learning",
-   "description": "Focuses on the human-facing considerations in the pipeline of machine learning (ML) development in human-facing systems like healthcare, employment, and education. Topics covered include: algorithmic fairness, sources of model error/bias, model robustness, human/model evaluations, and policy. Discusses pertinent issues co-occurring in society; projects emphasize the technical and ethical challenges of using machine learning in human systems. Staff",
+   "description": "Focuses on the human-facing considerations in the pipeline of machine learning (ML) development in human-facing systems like healthcare, employment, and education. Topics covered include: algorithmic fairness, sources of model error/bias, model robustness, human/model evaluations, and policy. Discusses pertinent issues co-occurring in society; projects emphasize the technical and ethical challenges of using machine learning in human systems.",
    "url": "https://student.mit.edu/catalog/m6c.html#6.7990",
    "prereq_raw": "6.3900 , 6.7900 , or 9.520",
    "prereq_numbers": [
@@ -80468,7 +80557,14 @@
    "aliases": [],
    "first_seen": "2026-10-28",
    "last_seen": "2026-12-01",
-   "history": [],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "field": "description",
+     "old": "Focuses on the human-facing considerations in the pipeline of machine learning (ML) development in human-facing systems like healthcare, employment, and education. Topics covered include: algorithmic fairness, sources of model error/bias, model robustness, human/model evaluations, and policy. Discusses pertinent issues co-occurring in society; projects emphasize the technical and ethical challenges of using machine learning in human systems. Staff",
+     "new": "Focuses on the human-facing considerations in the pipeline of machine learning (ML) development in human-facing systems like healthcare, employment, and education. Topics covered include: algorithmic fairness, sources of model error/bias, model robustness, human/model evaluations, and policy. Discusses pertinent issues co-occurring in society; projects emphasize the technical and ethical challenges of using machine learning in human systems."
+    }
+   ],
    "offerings": {
     "Spring 2027": {
      "status": "listed",
@@ -80482,7 +80578,7 @@
       "kind": "fixed"
      },
      "half": null,
-     "instructor": null,
+     "instructor": "M. Ghassemi",
      "schedule_summary": "Lecture: Fri 10:00–13:00",
      "schedule": [
       {
@@ -80517,6 +80613,12 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Fri 10:00–13:00"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": null,
+       "new": "M. Ghassemi"
       }
      ]
     },
@@ -81322,7 +81424,7 @@
       "kind": "fixed"
      },
      "half": null,
-     "instructor": "V. Sitzmann",
+     "instructor": "F. Durand",
      "schedule_summary": "Lecture: Tue/Thu 13:00–14:30",
      "schedule": [
       {
@@ -81364,6 +81466,12 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Tue/Thu 13:00–14:30"
+      },
+      {
+       "date": "2026-12-01",
+       "field": "instructor",
+       "old": "V. Sitzmann",
+       "new": "F. Durand"
       }
      ]
     },
