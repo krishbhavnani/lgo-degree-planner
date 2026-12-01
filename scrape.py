@@ -176,15 +176,6 @@ _SCHED_RE = re.compile(r"^(?:(Lecture|Lab|Recitation):\s*)?([MTWRF]+)\s*(\d{1,2}
                        re.I)
 
 
-def _clock(t, pm):
-    t = t.replace(":", ".")
-    if not pm:
-        return catalog._to_24h(t)
-    h, _, m = t.partition(".")
-    h = int(h) + (12 if int(h) < 12 else 0)
-    return "%02d:%02d" % (h, int(m or 0))
-
-
 def pretty_schedule(raw):
     """'W11-1, room 32-144' -> 'Lecture: Wed 11:00–13:00 (32-144)'; anything else stays raw."""
     raw = (raw or "").strip()
@@ -193,7 +184,8 @@ def pretty_schedule(raw):
         return raw
     kind, days, start, end, pm, room1, room2 = m.groups()
     days = "/".join(catalog.DAY_NAMES.get(d, d) for d in days.upper())
-    out = "%s: %s %s–%s" % (kind or "Lecture", days, _clock(start, pm), _clock(end, pm))
+    out = "%s: %s %s–%s" % (kind or "Lecture", days, catalog.to_24h(start.replace(":", "."), bool(pm)),
+                                            catalog.to_24h(end.replace(":", "."), bool(pm)))
     if room1 or room2:
         out += " (%s)" % (room1 or room2)
     rest = raw[m.end():].strip(" ;,")

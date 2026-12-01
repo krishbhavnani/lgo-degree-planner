@@ -25,75 +25,118 @@ CATALOG_URL = config.CATALOG_URL
 DAY_NAMES = {"M": "Mon", "T": "Tue", "W": "Wed", "R": "Thu", "F": "Fri", "S": "Sat"}
 
 
-def _to_24h(num):
-    """MIT time grid: 8-12 are AM/noon, 1-7 are PM."""
-    if "." in num:
-        hpart, mpart = num.split(".", 1)
-        hour = int(hpart)
-        minute = int(mpart)
-    else:
-        hour = int(num)
-        minute = 0
-    if 1 <= hour <= 7:
+def to_24h(num, pm=False):
+    """'10' -> '10:00', '2.30' -> '14:30'. MIT's day grid reads 8-12 as morning/noon and 1-7 as
+    afternoon; an evening time ("EVE (5 PM)") is always afternoon or later."""
+    hour, _, minute = num.partition(".")
+    hour, minute = int(hour), int(minute or 0)
+    if (pm and hour < 12) or (not pm and 1 <= hour <= 7):
         hour += 12
     return "%02d:%02d" % (hour, minute)
 
 
-def parse_time_code(code):
-    """'TR11-12.30' -> (['Tue','Thu'], '11:00', '12:30'). 'F10' -> (['Fri'],'10:00',None)."""
-    code = code.strip()
-    m = re.match(r"^([MTWRFS]+)\s*([0-9.]+)?(?:-([0-9.]+))?", code)
+def _plus_hour(hhmm):
+    h, m = hhmm.split(":")
+    return "%02d:%s" % (int(h) + 1, m)
+
+
+# One meeting pattern: days, then a daytime range ("10-11.30"), a single hour ("F2" is one
+# hour, 2-3 PM) or an evening time in brackets ("EVE (5 PM)", "EVE (7-9 PM)"). Days alone
+# ("W") or TBA give no times.
+_N = r"\d{1,2}(?:\.\d{2})?"
+MEETING_RE = re.compile(r"^([MTWRFS]+)\s*(?:EVE\s*\((" + _N + r")(?:-(" + _N + r"))?\s*PM\)|(" + _N
+                        + r")(?:-(" + _N + r"))?)?$", re.I)
+
+
+def parse_meeting(code):
+    """'TR10-11.30' -> {'days': ['Tue', 'Thu'], 'start': '10:00', 'end': '11:30'}; None for
+    a code that isn't a meeting pattern (TBA)."""
+    m = MEETING_RE.match(code.strip())
     if not m:
-        return ([], None, None)
-    days = [DAY_NAMES.get(c, c) for c in m.group(1)]
-    start = _to_24h(m.group(2)) if m.group(2) else None
-    end = _to_24h(m.group(3)) if m.group(3) else None
-    return (days, start, end)
+        return None
+    days = [DAY_NAMES[c] for c in m.group(1).upper()]
+    eve = m.group(2) is not None
+    first, last = (m.group(2), m.group(3)) if eve else (m.group(4), m.group(5))
+    if not first:
+        return {"days": days, "start": None, "end": None}
+    start = to_24h(first, pm=eve)
+    return {"days": days, "start": start, "end": to_24h(last, pm=eve) if last else _plus_hour(start)}
+
+
+# A section as the catalog prints it (tags stripped): the time code, then optional notes in
+# brackets (its own dates), the room(s) in brackets, and "+final":
+#   "TR10-11.30 (BEGINS MAR 29) ( E51-145 )", "W EVE (5 PM) ( E51-145 ) +final",
+#   "T1-3,F9-12.30 ( E62-262 )" (two meeting patterns), "TBA".
+_SECTION_CODE_RE = re.compile(r"^((?:EVE\s*\([^)]*\)|[^(])+)\s*(.*)$", re.I)
+_DATE_RE = re.compile(r"^(?:(BEGINS|ENDS) ([A-Z]{3}) (\d{1,2})|MEETS (\S+) TO (\S+))$", re.I)
+
+
+def parse_section(text):
+    """One section -> {code, meetings, room, date}. Unparseable or TBA sections keep their code
+    and get no meetings."""
+    text = re.sub(r"\s*\+final\s*$", "", text.strip(), flags=re.I)
+    m = _SECTION_CODE_RE.match(text)
+    code, rest = (m.group(1).strip(), m.group(2)) if m else (text, "")
+    room, date = None, None
+    for note in re.findall(r"\(\s*([^()]*?)\s*\)", rest):
+        md = _DATE_RE.match(note)
+        if md and md.group(1):
+            date = "%s %s %s" % (md.group(1).capitalize(), md.group(2).capitalize(), md.group(3))
+        elif md:
+            date = "Meets %s to %s" % (md.group(4), md.group(5))
+        else:
+            room = re.sub(r"\s*,\s*", ", ", note)
+    meetings = [mt for mt in (parse_meeting(p) for p in code.split(",")) if mt]
+    return {"code": code, "meetings": meetings, "room": room, "date": date}
+
+
+def parse_component(kind, raw):
+    """A component's text ("TR10-11.30 ( E62-233 ) or TR1-2.30 ( E51-395 )") -> {kind,
+    sections, raw}. The stored database converts its older schedules with this same function.
+
+    A section is a time a student can choose, so the same code and dates listed twice (two
+    rooms at one time) is one section with both rooms; code + dates then name it uniquely."""
+    sections = {}
+    for text in re.split(r"\s+or\s+", raw.strip()):
+        if not text.strip():
+            continue
+        s = parse_section(text)
+        same = sections.get((s["code"], s["date"]))
+        if same is None:
+            sections[(s["code"], s["date"])] = s
+        elif s["room"] and s["room"] != same["room"]:
+            same["room"] = " / ".join(r for r in (same["room"], s["room"]) if r)
+    return {"kind": kind, "sections": list(sections.values()), "raw": raw}
 
 
 def parse_schedule(segment):
-    """Parse the Lecture/Lab/Recitation segment into structured components."""
+    """The Lecture/Lab/Recitation segment of a subject -> one component per label, each with
+    every section the catalog lists."""
     if not segment:
         return []
-    # Split on the bold component labels, keeping the label.
-    parts = re.split(r"<b>\s*(Lecture|Lab|Recitation)\s*:\s*</b>", segment)
-    comps = []
     # parts = [pre, 'Lecture', body, 'Lab', body, ...]
-    for i in range(1, len(parts), 2):
-        kind = parts[i]
-        body = parts[i + 1] if i + 1 < len(parts) else ""
-        # First italic time code (e.g. <i>TR11-12.30</i>); ignore <b>+final</b> etc.
-        codes = re.findall(r"<i>\s*([^<]+?)\s*</i>", body, flags=re.I)
-        codes = [c for c in codes if not c.lower().startswith("+")]
-        raw = strip_tags(body)
-        days, start, end = ([], None, None)
-        primary = codes[0] if codes else ""
-        if primary and primary.upper() != "TBA":
-            days, start, end = parse_time_code(primary)
-        comps.append({
-            "kind": kind,
-            "code": primary,
-            "days": days,
-            "start": start,
-            "end": end,
-            "raw": raw,
-        })
-    return comps
+    parts = re.split(r"<b>\s*(Lecture|Lab|Recitation)\s*:\s*</b>", segment)
+    return [parse_component(parts[i], strip_tags(parts[i + 1] if i + 1 < len(parts) else ""))
+            for i in range(1, len(parts), 2)]
+
+
+def _when(section):
+    times = ["%s %s–%s" % ("/".join(mt["days"]), mt["start"], mt["end"]) if mt["start"]
+             else "/".join(mt["days"]) for mt in section["meetings"]]
+    return ", ".join(times) or section["code"]
 
 
 def schedule_summary(comps):
-    """Human-readable one-liner for the table cell."""
+    """One line for Browse's Schedule column: each component's first section, and how many
+    others there are ("Lecture: Tue/Thu 10:00–11:30 (+4 more sections)")."""
     out = []
     for c in comps:
-        if c["days"] and c["start"]:
-            t = "/".join(c["days"]) + " " + c["start"]
-            if c["end"]:
-                t += "–" + c["end"]
-            out.append("%s: %s" % (c["kind"], t))
-        elif c["code"]:
-            out.append("%s: %s" % (c["kind"], c["code"]))
-        else:
+        secs = c["sections"]
+        if not secs:
             out.append(c["kind"])
+            continue
+        more = " (+%d more section%s)" % (len(secs) - 1, "s" if len(secs) > 2 else "") if len(secs) > 1 else ""
+        out.append("%s: %s%s" % (c["kind"], _when(secs[0]), more))
     return " | ".join(out)
 
 

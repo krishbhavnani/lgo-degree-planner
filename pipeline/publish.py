@@ -22,7 +22,7 @@ _COURSE_KEYS = ("id", "number", "kind", "title", "department", "category", "desc
                 "prereq_raw", "prereq_numbers", "meets_with", "group", "aliases",
                 "range_numbers", "designations", "evals", "first_seen", "last_seen", "removed",
                 "renumbered_to")
-_OFFERING_KEYS = ("status", "units", "half", "instructor", "schedule_summary", "first_seen",
+_OFFERING_KEYS = ("status", "units", "half", "instructor", "schedule_summary", "schedule", "first_seen",
                   "last_seen")
 
 

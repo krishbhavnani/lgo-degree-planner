@@ -4,7 +4,8 @@
              joint group, meets-with links, aliases, designations (AAGS, design, Action
              Learning, each with source and scope), evaluation hours, first/last seen, history
     offering one per course per term: status, title, units, half term, instructor, schedule
-             (current term only), first/last seen, history
+             (the terms the catalog lists: each component with every section, and each
+             section's half when its own dates give one), first/last seen, history
 
 Offering status
     listed       in this academic year's catalog for that term
@@ -25,8 +26,10 @@ import os
 import re
 
 from . import identity, terms
+from .sources import catalog
 
-FORMAT = 1
+# Format 2: a schedule component lists every section (format 1 kept only the first time code).
+FORMAT = 2
 DB_PATH = os.path.join("db", "courses.json")
 
 COURSE_FIELDS = ("number", "kind", "title", "department", "category", "description", "url",
@@ -47,7 +50,23 @@ def load(root):
     if not os.path.exists(path):
         return empty()
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return _upgrade(json.load(f))
+
+
+def _upgrade(db):
+    """A format-1 database to format 2. Past-term offerings are frozen (never observed again),
+    so their schedules are converted from the text each component kept, by the catalog parser
+    itself; current ones convert to what this run observes, so the upgrade logs no changes."""
+    if db.get("format", 1) >= 2:
+        return db
+    for c in db["courses"].values():
+        for t, off in c["offerings"].items():
+            if off.get("schedule"):
+                comps = [catalog.parse_component(x["kind"], x["raw"]) for x in off["schedule"]]
+                off["schedule"] = schedule_for(comps, terms.season(t))
+                off["schedule_summary"] = catalog.schedule_summary(comps)
+    db["format"] = FORMAT
+    return db
 
 
 def save(root, db):
@@ -80,6 +99,16 @@ def half_from_date_note(note, season):
     if m.group(1) == "Begins" and md >= (mid[0], mid[1] - 10):
         return "H2"
     return None
+
+
+def schedule_for(comps, season):
+    """A term's copy of a parsed schedule, each section with its half of the term when its own
+    dates give one ("Begins Mar 29" in Spring is H2), by the same rule as the course's."""
+    comps = copy.deepcopy(comps or [])
+    for comp in comps:
+        for s in comp["sections"]:
+            s["half"] = half_from_date_note(s["date"], season)
+    return comps or None
 
 
 def _units(row):
@@ -194,7 +223,7 @@ def observe(ctx):
                            "schedule_summary": None, "schedule": None, "date_note": None}
                     if t in listed:
                         off["schedule_summary"] = row.get("schedule_summary") or None
-                        off["schedule"] = row.get("schedule") or None
+                        off["schedule"] = schedule_for(row.get("schedule"), season)
                         off["date_note"] = row.get("date_note")
                         off["half"] = off["half"] or half_from_date_note(off["date_note"], season)
                     course["offerings"][t] = off

@@ -151,6 +151,67 @@ class IdentityTest(unittest.TestCase):
         self.assertEqual(catalog.expand_range("15.5", "16.2"), ["15.5", "16.2"])
 
 
+class ScheduleTest(unittest.TestCase):
+    ROOM = '(<a href="http://whereis.mit.edu/map-jpg?mapterms=E62">%s</a>)'
+
+    def lecture(self, *sections):
+        """A Lecture segment as the catalog prints it: <i>code</i> (room) joined by "or"."""
+        return "<b>Lecture:</b> " + " or ".join(
+            "<i>%s</i> %s" % (code, self.ROOM % room if room else "") for code, room in sections)
+
+    def test_every_section_of_a_component_with_its_room(self):
+        seg = self.lecture(("TR10-11.30", "E62-233"), ("TR1-2.30", "E51-395"), ("MW10-11.30", "E52-164"),
+                           ("MW1-2.30", "E52-164"), ("MW2.30-4", "E52-164"))
+        [lec] = catalog.parse_schedule(seg)
+        self.assertEqual(lec["kind"], "Lecture")
+        self.assertEqual([(s["code"], s["room"]) for s in lec["sections"]],
+                         [("TR10-11.30", "E62-233"), ("TR1-2.30", "E51-395"), ("MW10-11.30", "E52-164"),
+                          ("MW1-2.30", "E52-164"), ("MW2.30-4", "E52-164")])
+        self.assertEqual(lec["sections"][1]["meetings"], [{"days": ["Tue", "Thu"], "start": "13:00", "end": "14:30"}])
+        self.assertEqual(catalog.schedule_summary([lec]), "Lecture: Tue/Thu 10:00–11:30 (+4 more sections)")
+
+    def test_a_single_hour_is_a_one_hour_block(self):
+        self.assertEqual(catalog.parse_meeting("F2"), {"days": ["Fri"], "start": "14:00", "end": "15:00"})
+        self.assertEqual(catalog.parse_meeting("TRF11"), {"days": ["Tue", "Thu", "Fri"], "start": "11:00", "end": "12:00"})
+
+    def test_evening_codes(self):
+        self.assertEqual(catalog.parse_meeting("R EVE (7-9 PM)"), {"days": ["Thu"], "start": "19:00", "end": "21:00"})
+        self.assertEqual(catalog.parse_meeting("W EVE (4.30-6 PM)"), {"days": ["Wed"], "start": "16:30", "end": "18:00"})
+        [lec] = catalog.parse_schedule(self.lecture(("W EVE (5 PM)", "E51-145")) + " <b>+final</b>")
+        self.assertEqual(lec["sections"], [{"code": "W EVE (5 PM)", "room": "E51-145", "date": None,
+                                            "meetings": [{"days": ["Wed"], "start": "17:00", "end": "18:00"}]}])
+
+    def test_tba_and_unparseable_codes_keep_the_code_without_times(self):
+        [lec] = catalog.parse_schedule("<b>Lecture:</b> <i>TBA</i>")
+        self.assertEqual(lec["sections"], [{"code": "TBA", "meetings": [], "room": None, "date": None}])
+        self.assertEqual(catalog.schedule_summary([lec]), "Lecture: TBA")
+        self.assertEqual(catalog.parse_section("tbd")["meetings"], [])
+
+    def test_several_meeting_patterns_and_section_dates(self):
+        s = catalog.parse_section("T1-3,F9-12.30 ( E62-262 )")
+        self.assertEqual([(m["days"], m["start"], m["end"]) for m in s["meetings"]],
+                         [(["Tue"], "13:00", "15:00"), (["Fri"], "09:00", "12:30")])
+        comp = catalog.parse_component("Lecture", "TR10-11.30 (BEGINS MAR 29) ( E51-145 ) or "
+                                       "TR10-11.30 (ENDS MAR 12) ( E51-145 ) or TR1-2.30 ( E62-223 ) or TR1-2.30 ( E51-325 )")
+        # One course in both halves: same code, two sections. The same time in two rooms: one section.
+        self.assertEqual([(s["code"], s["date"], s["room"]) for s in comp["sections"]],
+                         [("TR10-11.30", "Begins Mar 29", "E51-145"), ("TR10-11.30", "Ends Mar 12", "E51-145"),
+                          ("TR1-2.30", None, "E62-223 / E51-325")])
+
+    def test_half_term_block(self):
+        # 15.014 as MIT lists it: "first half of term" after the season, "Ends Mar 12." before
+        # the schedule.
+        body = ('<a name="15.014"></a><p><h3>15.014 Applied Macro- and International Economics II<br>'
+                '<img alt="______" src="/icns/hr.gif"></h3><img alt="Graduate"> (<img alt="Spring">); '
+                'first half of term<br>Prereq: None<br>Units: 4-0-2<br> Ends Mar 12. ' +
+                self.lecture(("MW8.30-10", "E62-250"), ("MW10-11.30", "E62-250")) +
+                '<!--s--><br><img alt="______" src="/icns/hr.gif"><br>About it.<br><I>A. Teacher</I>')
+        rec = catalog.parse_block("15.014", body, "", "m15a", "Course 15", {"this": "2026-2027", "next": "2027-2028"})
+        self.assertEqual((rec["half_term"], rec["date_note"]), ("H1", "Ends Mar 12"))
+        self.assertEqual([s["code"] for s in rec["schedule"][0]["sections"]], ["MW8.30-10", "MW10-11.30"])
+        self.assertEqual(rec["schedule_summary"], "Lecture: Mon/Wed 08:30–10:00 (+1 more section)")
+
+
 class InstructorTest(unittest.TestCase):
     def test_instructors_by_season_and_description_without_labels(self):
         # 15.402 on m15b: "Fall: <I>J. Bai</I><br>Spring: <I>C. Palmer</I>". The description

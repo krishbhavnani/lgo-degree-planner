@@ -1,8 +1,10 @@
 import copy
+import tempfile
 import unittest
 
 from pipeline import db as cdb
 from pipeline import identity
+from pipeline.sources import catalog
 
 YEARS = {"term": "Fall 2026", "this": "2026-2027", "next": "2027-2028"}
 
@@ -61,6 +63,14 @@ class ObserveTest(unittest.TestCase):
         self.assertIsNone(offs["Spring 2027"]["schedule_summary"])
         self.assertIsNone(offs["Fall 2027"]["instructor"])
         self.assertEqual(obs["15.005"]["offerings"]["Spring 2027"]["half"], "H2")
+
+    def test_each_section_gets_its_own_half_from_its_dates(self):
+        sched = [catalog.parse_component("Lecture", "TR10-11.30 (ENDS OCT 23) ( E51-151 ) or "
+                                         "TR10-11.30 (BEGINS NOV 2) ( E51-151 ) or MW1-2.30 ( E62-221 )")]
+        obs = cdb.observe(ctx([row("15.072", schedule=sched)]))
+        secs = obs["15.072"]["offerings"]["Fall 2026"]["schedule"][0]["sections"]
+        self.assertEqual([s["half"] for s in secs], ["H1", "H2", None])
+        self.assertNotIn("half", sched[0]["sections"][0])   # the row's own parse is left alone
 
     def test_each_offering_gets_its_own_seasons_instructor(self):
         obs = cdb.observe(ctx([row("15.402", terms=("Fall", "Spring"),
@@ -174,6 +184,32 @@ class UndergraduateTest(unittest.TestCase):
         cdb.merge(db, cdb.observe(ctx([row("2.675", "Grad Lab")])), "run-2", "2026-11-20",
                   YEARS["term"], undergraduate=["2.675"])
         self.assertIn("2.675", db["courses"])
+
+
+class UpgradeTest(unittest.TestCase):
+    RAW = "TR10-11.30 ( E62-233 ) or TR1-2.30 ( E51-395 )"
+
+    def test_format_1_schedules_convert_from_their_text_and_then_log_nothing(self):
+        sched = [catalog.parse_component("Lecture", self.RAW)]
+        db = cdb.empty()
+        run(db, [row("15.401", schedule=sched, schedule_summary=catalog.schedule_summary(sched))])
+        # Format 1 kept the first time code and the component's text.
+        off = db["courses"]["15.401"]["offerings"]["Fall 2026"]
+        off["schedule"] = [{"kind": "Lecture", "code": "TR10-11.30", "days": ["Tue", "Thu"],
+                            "start": "10:00", "end": "11:30", "raw": self.RAW}]
+        off["schedule_summary"] = "Lecture: Tue/Thu 10:00–11:30"
+        db["format"] = 1
+        with tempfile.TemporaryDirectory() as root:
+            cdb.save(root, db)
+            db = cdb.load(root)
+        off = db["courses"]["15.401"]["offerings"]["Fall 2026"]
+        self.assertEqual(db["format"], 2)
+        self.assertEqual([(s["code"], s["room"], s["half"]) for s in off["schedule"][0]["sections"]],
+                         [("TR10-11.30", "E62-233", None), ("TR1-2.30", "E51-395", None)])
+        self.assertEqual(off["schedule_summary"], "Lecture: Tue/Thu 10:00–11:30 (+1 more section)")
+        # The converted schedule is what a run observes now: no changes logged.
+        self.assertEqual(run(db, [row("15.401", schedule=sched, schedule_summary=catalog.schedule_summary(sched))],
+                             "2026-11-04"), [])
 
 
 class MergeTest(unittest.TestCase):
