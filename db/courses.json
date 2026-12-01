@@ -1,6 +1,6 @@
 {
  "format": 2,
- "run_id": "2026-12-01T170656Z",
+ "run_id": "2026-12-01T171333Z",
  "updated": "2026-12-01",
  "courses": {
   "1.C51": {
@@ -46138,17 +46138,38 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS in Artificial Intelligence concentration",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Spring 2027"
+     "scope": "Spring 2027",
+     "text": "AAGS in Artificial Intelligence concentration"
     }
    },
    "evals": null,
    "aliases": [],
    "first_seen": "2026-11-23",
    "last_seen": "2026-12-01",
-   "history": [],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS in Artificial Intelligence concentration",
+       "source": "EECS subject updates",
+       "scope": "Spring 2027"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Spring 2027",
+       "text": "AAGS in Artificial Intelligence concentration"
+      }
+     }
+    }
+   ],
    "offerings": {
     "Spring 2027": {
      "status": "listed",
@@ -46219,10 +46240,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS in Artificial Intelligence concentration",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AAGS in Artificial Intelligence concentration"
     }
    },
    "evals": null,
@@ -46251,6 +46273,25 @@
        "text": "AAGS in Artificial Intelligence concentration",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS in Artificial Intelligence concentration",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AAGS in Artificial Intelligence concentration"
       }
      }
     }
@@ -64209,10 +64250,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS in Artificial Intelligence or Graphics and HCI",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AAGS in Artificial Intelligence or Graphics and HCI"
     }
    },
    "evals": null,
@@ -64241,6 +64283,25 @@
        "text": "AAGS in Artificial Intelligence or Graphics and HCI",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS in Artificial Intelligence or Graphics and HCI",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AAGS in Artificial Intelligence or Graphics and HCI"
       }
      }
     }
@@ -84268,17 +84329,38 @@
    "group": "12.S992+6.S891+6.S893",
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS; Concentration subject in Artificial Intelligence",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Spring 2027"
+     "scope": "Spring 2027",
+     "text": "AAGS; Concentration subject in Artificial Intelligence"
     }
    },
    "evals": null,
    "aliases": [],
    "first_seen": "2026-11-23",
    "last_seen": "2026-12-01",
-   "history": [],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS; Concentration subject in Artificial Intelligence",
+       "source": "EECS subject updates",
+       "scope": "Spring 2027"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Spring 2027",
+       "text": "AAGS; Concentration subject in Artificial Intelligence"
+      }
+     }
+    }
+   ],
    "offerings": {
     "Spring 2027": {
      "status": "listed",
@@ -84358,10 +84440,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "II, AAGS in Artificial Intelligence",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "II, AAGS in Artificial Intelligence"
     }
    },
    "evals": null,
@@ -84390,6 +84473,25 @@
        "text": "II, AAGS in Artificial Intelligence",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "II, AAGS in Artificial Intelligence",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "II, AAGS in Artificial Intelligence"
       }
      }
     }
@@ -84554,10 +84656,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS in Theoretical Computer Science",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AAGS in Theoretical Computer Science"
     }
    },
    "evals": null,
@@ -84586,6 +84689,25 @@
        "text": "AAGS in Theoretical Computer Science",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS in Theoretical Computer Science",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AAGS in Theoretical Computer Science"
       }
      }
     }
@@ -84754,17 +84876,38 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS in Artificial Intelligence or Graphics/HCI; 6-3 HCI track",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Spring 2027"
+     "scope": "Spring 2027",
+     "text": "AAGS in Artificial Intelligence or Graphics/HCI; 6-3 HCI track"
     }
    },
    "evals": null,
    "aliases": [],
    "first_seen": "2026-11-23",
    "last_seen": "2026-12-01",
-   "history": [],
+   "history": [
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS in Artificial Intelligence or Graphics/HCI; 6-3 HCI track",
+       "source": "EECS subject updates",
+       "scope": "Spring 2027"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Spring 2027",
+       "text": "AAGS in Artificial Intelligence or Graphics/HCI; 6-3 HCI track"
+      }
+     }
+    }
+   ],
    "offerings": {
     "Spring 2027": {
      "status": "listed",
@@ -84838,10 +84981,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AAGS"
     }
    },
    "evals": null,
@@ -84870,6 +85014,25 @@
        "text": "AAGS",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AAGS"
       }
      }
     }
@@ -84974,10 +85137,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AUS, 6-4 AUS, AAGS in Artificial Intelligence concentration",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AUS, 6-4 AUS, AAGS in Artificial Intelligence concentration"
     }
    },
    "evals": null,
@@ -85006,6 +85170,25 @@
        "text": "AUS, 6-4 AUS, AAGS in Artificial Intelligence concentration",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AUS, 6-4 AUS, AAGS in Artificial Intelligence concentration",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AUS, 6-4 AUS, AAGS in Artificial Intelligence concentration"
       }
      }
     }
@@ -85092,10 +85275,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AUS, AAGS in Computer Systems and Artificial Intelligence",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AUS, AAGS in Computer Systems and Artificial Intelligence"
     }
    },
    "evals": null,
@@ -85124,6 +85308,25 @@
        "text": "AUS, AAGS in Computer Systems and Artificial Intelligence",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AUS, AAGS in Computer Systems and Artificial Intelligence",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AUS, AAGS in Computer Systems and Artificial Intelligence"
       }
      }
     }
@@ -85206,10 +85409,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration"
     }
    },
    "evals": null,
@@ -85238,6 +85442,25 @@
        "text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration"
       }
      }
     }
@@ -85320,10 +85543,11 @@
    "group": null,
    "range_numbers": null,
    "designations": {
-    "aags_note": {
-     "text": "AUS, AAGS in Applied Physics",
+    "aags": {
+     "value": "Approved",
      "source": "EECS subject updates",
-     "scope": "Fall 2026"
+     "scope": "Fall 2026",
+     "text": "AUS, AAGS in Applied Physics"
     }
    },
    "evals": null,
@@ -85352,6 +85576,25 @@
        "text": "AUS, AAGS in Applied Physics",
        "source": "EECS subject updates",
        "scope": "Fall 2026"
+      }
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "field": "designations",
+     "old": {
+      "aags_note": {
+       "text": "AUS, AAGS in Applied Physics",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026"
+      }
+     },
+     "new": {
+      "aags": {
+       "value": "Approved",
+       "source": "EECS subject updates",
+       "scope": "Fall 2026",
+       "text": "AUS, AAGS in Applied Physics"
       }
      }
     }
