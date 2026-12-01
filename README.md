@@ -67,8 +67,8 @@ the reason). **＋** adds a course to your plan.
   Elective placeholder, 9u") for a course you haven't picked yet; it counts like a real course.
 - **Each course** shows its badge for its term (✓ ~ ? as above, ✕ not offered; the **Key** button
   explains them). Pick which requirement it counts toward (one
-  category per course), toggle **LGO Design**, change its units, move it, or mark it **audit**
-  (shown, not counted). Courses in *Unassigned* don't count until you place them.
+  category per course), toggle **LGO Design**, change its units, move it (drag it to another term,
+  or use its term menu), or mark it **audit** (shown, not counted). Courses in *Unassigned* don't count until you place them.
 - **AAGS on your own call.** A special subject (or a course EECS describes as AAGS but that isn't
   on the list) has a **"+ AAGS?"** toggle. Turn it on to count the course toward the AAGS core; it's
   marked *AAGS (your call)*, and the AAGS requirement reminds you to get it approved.
