@@ -12,6 +12,7 @@
   <div class="tabs">
     <button class="tab on" id="tab-browse">📚 Browse</button>
     <button class="tab" id="tab-plan">🗓 Plan</button>
+    <button class="tab" id="tab-schedule">🕘 Schedule</button>
   </div>
   <input id="search" type="search" placeholder="Search title, number, instructor, description…">
   <div class="grow"></div>
@@ -104,6 +105,25 @@
   </div>
 </section>
 
+<section id="view-schedule" hidden>
+  <div class="plan-wrap">
+    <aside class="plan-reqs">
+      <h3>Sections</h3>
+      <div class="hint" style="margin-bottom:8px">Where a course offers more than one time, pick yours.</div>
+      <div id="sched-courses"></div>
+    </aside>
+    <main class="plan-main">
+      <div class="plan-headbar">
+        <label class="gradyear">Term <select id="sched-term"></select></label>
+        <span class="hint">The courses in this term of your plan, as a week.</span>
+      </div>
+      <div id="sched-conflicts"></div>
+      <div class="wk-wrap"><div id="sched-grid"></div></div>
+      <div id="sched-untimed"></div>
+    </main>
+  </div>
+</section>
+
 <!-- Add-course / settings modal -->
 <div id="modal" hidden><div class="modal-card"><div class="modal-head"><b id="modal-title"></b><button id="modal-x">✕</button></div><div id="modal-body"></div></div></div>
 
@@ -114,8 +134,10 @@
 <script src="app/engine.js"></script>
 <script src="app/catalog.js"></script>
 <script src="app/state.js"></script>
+<script src="app/calendar.js"></script>
 <script src="app/main.js"></script>
 <script src="app/browse.js"></script>
 <script src="app/plan.js"></script>
+<script src="app/schedule.js"></script>
 </body>
 </html>

@@ -59,19 +59,25 @@ function renderKeys(){
 }
 
 // ---- view switching ----
+// Each tab (#tab-<view>) shows #view-<view> and draws it. Plan and Schedule are the same plan, so
+// both ask for the class year the first time.
+const VIEWS={
+  browse:()=>renderRows(),
+  plan:()=>{ renderPlan(); track("plan-opened"); askGradYearOnce(); },
+  schedule:()=>{ renderSchedule(); track("schedule-opened"); askGradYearOnce(); },
+};
 function setView(v){
-  const plan=v==="plan";
-  document.getElementById("view-browse").hidden=plan;
-  document.getElementById("view-plan").hidden=!plan;
-  document.getElementById("tab-browse").classList.toggle("on",!plan);
-  document.getElementById("tab-plan").classList.toggle("on",plan);
-  document.getElementById("search").style.display=plan?"none":"";
-  document.getElementById("export").style.display=plan?"none":"";
+  if(!VIEWS[v]) v="browse";
+  for(const k of Object.keys(VIEWS)){
+    document.getElementById("view-"+k).hidden=k!==v;
+    document.getElementById("tab-"+k).classList.toggle("on",k===v);
+  }
+  document.getElementById("search").style.display=v==="browse"?"":"none";
+  document.getElementById("export").style.display=v==="browse"?"":"none";
   save(PLS.view,v);
-  if(plan){ renderPlan(); track("plan-opened"); askGradYearOnce(); } else renderRows();
+  VIEWS[v]();
 }
-document.getElementById("tab-browse").addEventListener("click",()=>setView("browse"));
-document.getElementById("tab-plan").addEventListener("click",()=>setView("plan"));
+for(const k of Object.keys(VIEWS)) document.getElementById("tab-"+k).addEventListener("click",()=>setView(k));
 
 // ---- init ----------------------------------------------------------------
 // The weekly refresh normally keeps the data under a week old. Older than this means the job has

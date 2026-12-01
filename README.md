@@ -85,6 +85,19 @@ the reason). **＋** adds a course to your plan.
 - **Export / Import** your plan as a file; *Reset* returns to the base plan; *Start blank* clears
   everything except the required courses.
 
+### Schedule
+
+One term of your plan as a week (it opens on the term you're in now; pick any term of your plan).
+Each lecture, recitation and lab is a block with its room, one color per course.
+
+- **Sections.** Where a course offers more than one time, the list beside the week has a menu of
+  them ("TR 10–11:30, E62-233"); the week shows the one you pick, and your plan remembers it. If
+  MIT later drops the section you picked, the first one is shown and the list says so.
+- **Overlaps** are outlined in red and listed above the week. Half-term courses (H1/H2) in
+  different halves don't clash.
+- **No meeting times listed:** courses without times (TBA, most special subjects, and terms MIT
+  hasn't posted a schedule for yet) are listed under the week.
+
 ### Your data
 
 Your plan, stars and column choices are saved in your browser only (`localStorage`); nothing about
@@ -141,8 +154,9 @@ generated files:
 | `programs.js` | the degree rules | `programs/lgo.json` (shared LGO rules, base plan, terms) and `programs/eecs.json` |
 
 Code: `app/catalog.js` reads `db.js`; `app/engine.js` evaluates requirements from the program files
-(pure functions, tested in node); `app/state.js` is the saved plan; `app/browse.js` and
-`app/plan.js` are the two tabs. **Degree rules live only in `programs/*.json`**; a test fails if a
+(pure functions, tested in node); `app/state.js` is the saved plan; `app/calendar.js` lays out the
+Schedule week (also tested in node); `app/browse.js`, `app/plan.js` and `app/schedule.js` are the
+three tabs. **Degree rules live only in `programs/*.json`**; a test fails if a
 course number or category name appears in the app code.
 
 ### The data pipeline

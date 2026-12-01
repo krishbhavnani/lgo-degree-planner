@@ -227,3 +227,18 @@ test("a student's AAGS claim is stored only when on, reaches the engine and is v
   bad.items.find(x => x.id === it.id).claims = ["mba_core"];
   assert.throws(() => State.validate(ctx, bad), /by hand/);
 });
+
+test("a chosen section is stored by component, reaches the items and survives save and import", () => {
+  const s = State.newState(program, 2028);
+  const it = State.addCourse(s, "6.5060", "Y1 Spring");
+  State.setSection(s, it.id, "Lecture", "TR1-2.30");
+  State.setSection(s, it.id, "Recitation", "F10");
+  State.setSection(s, it.id, "Lecture", "MW10-11.30");
+  assert.deepEqual(it.sections, { Lecture: "MW10-11.30", Recitation: "F10" });
+  assert.deepEqual(State.toItems(ctx, s).find(x => x.id === it.id).sections, it.sections);
+  assert.deepEqual(State.validate(ctx, clone(s)), s);
+  assert.deepEqual(State.fromFile(ctx, clone(s)).state, s);
+  const bad = clone(s);
+  bad.items.find(x => x.id === it.id).sections = { Lecture: 2 };
+  assert.throws(() => State.validate(ctx, bad), /sections chosen for 6\.5060/);
+});

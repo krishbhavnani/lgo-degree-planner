@@ -200,7 +200,7 @@ function renderGradYear(){
 }
 // Counted (gradyear/<year>) when the question is answered or Plan opens, not on every change.
 function setGradYear(year){
-  STATE.gradYear=year; STATE.yearChosen=true; planSave(); renderPlan();
+  STATE.gradYear=year; STATE.yearChosen=true; planSave(); renderPlan(); renderSchedule();   // the year is asked on either tab
 }
 document.getElementById("grad-year").addEventListener("change",e=>setGradYear(+e.target.value));
 // The first time someone opens Plan, ask which class they're in (once; the header picker stays).

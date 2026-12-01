@@ -8,8 +8,10 @@ function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;'
 // (base plan, rules) and the course data (titles, units), so fixes reach returning users.
 //   {v:2, program, gradYear, yearChosen?, items, removedBase, targets}
 //   item: {id, course|null, slot ("Y1 Fall" ... or "unassigned"), base?, units?, category?,
-//          addons?, claims?, audit?, custom?: {number?, title, units}}
+//          addons?, claims?, audit?, sections?, custom?: {number?, title, units}}
 // claims: list ids (e.g. "aags") the student counts this course toward on their own call.
+// sections: the section the student picked for each schedule component, {"Lecture": "TR1-2.30"}
+// (Calendar.sectionKey: MIT's code, so the choice survives MIT reordering its sections).
 // course is a course id from db.js (a special subject's id names its topic). A custom item is a
 // course typed in by hand; one without a number is a placeholder ("MBA Elective — TBD").
 // units/category are stored only when they differ from the default; targets only when edited.
@@ -76,6 +78,7 @@ const State = (() => {
       const category = "category" in it ? it.category : d.category;
       const out = { id: it.id, course: it.course || null, number: courseNumber(ctx, it), title: d.title, units: it.units ?? d.units,
         tags: [category, ...(it.addons || [])].filter(Boolean), ...(it.claims ? { claims: it.claims } : {}),
+        ...(it.sections ? { sections: it.sections } : {}),
         term: it.slot === UNASSIGNED ? E.UNASSIGNED : labels[it.slot], audit: !!it.audit, base: !!it.base };
       if (b && b.required) { out.required = true; out.allowedTerms = (b.allowed_slots || []).map(s => labels[s]); }
       return out;
@@ -102,6 +105,7 @@ const State = (() => {
     if (c.has(listId)) c.delete(listId); else c.add(listId);
     if (c.size) it.claims = [...c]; else delete it.claims;
   }
+  function setSection(state, id, kind, key) { const it = find(state, id); it.sections = { ...it.sections, [kind]: key }; }
   function setAudit(state, id, on) { const it = find(state, id); if (on) it.audit = true; else delete it.audit; }
   // Required base courses may only go to their allowed terms (or back to unassigned).
   function moveTo(ctx, state, id, slot) {
@@ -207,6 +211,8 @@ const State = (() => {
       if (it.category != null && !cats.has(it.category)) fail(`unknown category: ${it.category}`);
       for (const a of it.addons || []) if (!cats.has(a)) fail(`unknown category: ${a}`);
       for (const l of it.claims || []) if (!(ctx.program.lists[l] || {}).claimable) fail(`can't count a course toward ${l} by hand`);
+      if (it.sections != null && (typeof it.sections !== "object" || Array.isArray(it.sections) ||
+          Object.values(it.sections).some(v => typeof v !== "string"))) fail(`the sections chosen for ${numberOf(it)} aren't readable`);
     }
     const targets = {};
     for (const [k, v] of Object.entries(obj.targets || {})) {
@@ -289,7 +295,7 @@ const State = (() => {
     throw new Error("this isn't a plan export");
   }
 
-  return { UNASSIGNED, slotLabels, gradYearOptions, newState, toItems, setUnits, setCategory, toggleAddon, setAudit, moveTo,
+  return { UNASSIGNED, slotLabels, gradYearOptions, newState, toItems, setUnits, setCategory, toggleAddon, setAudit, setSection, moveTo,
     toggleClaim, addCourse, addCustom, addPlaceholder, fixCourseIds, removeItem, startBlank, setTarget, reconcile, validate, migrateV1, fromFile };
 })();
 
