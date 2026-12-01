@@ -5,7 +5,7 @@
 //                               markers in the base (lgo.json); lists and bundles merged
 //   termLabels(program, year)   ["Summer 2026", "Fall 2026", ...] for a plan starting in `year`
 //   classify(program, number, courseInfo)          default category for a newly added course
-//   evaluate(program, items, courseInfo, targets, known)  {requirements, terms, scheduled, summary}
+//   evaluate(program, items, courseInfo, targets, known)  {requirements, terms}
 //   listMembers(program, listId, numbers, courseInfo)  which of `numbers` are on a list
 //
 // courseInfo(key) -> {aags, design, department} (fields may be missing). key is an item's course
@@ -175,9 +175,7 @@ const Engine = (() => {
       (terms[it.term] = terms[it.term] || { units: 0 }).units += unitsOf(it);
     }
     for (const t of Object.values(terms)) t.over = t.units > program.term_unit_limit;
-    const summary = program.requirements.filter(r => r.summary)
-      .map(r => ({ label: r.summary, value: out[r.id].value, target: out[r.id].target }));
-    return { requirements, terms, scheduled: scheduled.length, summary };
+    return { requirements, terms };
   }
 
   return { resolve, termLabels, classify, evaluate, listMembers, defaultTarget, UNASSIGNED };

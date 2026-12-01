@@ -43,6 +43,6 @@
     {"id": "eng_elec",  "group": "EECS", "label": "Eng Electives (beyond AAGS core)", "type": "sum", "pool": ["Eng Elective"],
      "exclude_claimed": "aags", "min_units": 6},
     {"id": "eng_total", "group": "EECS", "label": "EECS Total Coursework", "type": "sum", "pool": ["LGO Required Eng", "Eng Elective"],
-     "min_units": 66, "headline": true, "summary": "EECS"}
+     "min_units": 66, "headline": true}
   ]
 }

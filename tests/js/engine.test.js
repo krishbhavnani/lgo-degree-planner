@@ -19,7 +19,6 @@ const known = cat.courses.map(c => c.number);   // lets notes name a list's curr
 // The fields the app shows, in the shape the fixtures recorded them.
 const shown = r => ({ id: r.id, n: r.value, courses: r.courses, target: r.target, met: r.met,
   info: r.counted && r.counted.length ? ["Counted: " + r.counted.join(", ")] : [], notes: r.notes });
-const summaryText = res => `${res.scheduled} courses scheduled` + res.summary.map(s => ` · ${s.label} ${s.value}/${s.target}u`).join("");
 
 const goldens = fs.readdirSync(GOLDEN).filter(f => /^[a-z]\d*_\w+\.json$/.test(f));
 
@@ -30,7 +29,6 @@ for (const file of goldens) {
   test(`golden ${file}: ${g.description}`, () => {
     const res = Engine.evaluate(program, g.plan, info, g.targets, known);
     assert.deepEqual(res.requirements.map(shown), g.expected.requirements);
-    assert.equal(summaryText(res), g.expected.summary);
     for (const t of g.expected.terms) {
       const got = res.terms[t.term] || { units: 0, over: false };
       assert.deepEqual({ term: t.term, units: got.units, over: got.over }, t);
@@ -61,7 +59,7 @@ test("targets the user didn't change come from the program", () => {
   const byId = Object.fromEntries(res.requirements.map(r => [r.id, r.target]));
   assert.equal(byId.mba_total, 157);
   assert.equal(byId.python, 1);
-  assert.equal(Engine.evaluate(program, [], info, { mba_total: 150 }).summary[0].target, 150);
+  assert.equal(Engine.evaluate(program, [], info, { mba_total: 150 }).requirements.find(r => r.id === "mba_total").target, 150);
 });
 
 test("a special subject counts toward AAGS only when the student claims it, with a note", () => {

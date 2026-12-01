@@ -179,10 +179,6 @@ function renderTerms(res=evaluatePlan()){
   }
   grid.innerHTML=h;
 }
-function renderPlanSummary(res=evaluatePlan()){
-  document.getElementById("plan-summary").innerHTML=`<b>${res.scheduled}</b> courses scheduled`+
-    res.summary.map(s=>` · ${esc(s.label)} <b>${s.value}</b>/${s.target}u`).join("");
-}
 function renderNotice(){
   const box=document.getElementById("plan-notice");
   box.hidden=!notices.length;
@@ -217,7 +213,7 @@ function askGradYearOnce(){
     setGradYear(+e.target.value); document.getElementById("ask-span").textContent=yearSpan();});
   document.getElementById("ask-done").addEventListener("click",()=>{track("gradyear/"+STATE.gradYear); closeModal();});
 }
-function renderPlan(){ const res=evaluatePlan(); renderGradYear(); renderReqPanel(res); renderTerms(res); renderPlanSummary(res); renderNotice(); }
+function renderPlan(){ const res=evaluatePlan(); renderGradYear(); renderReqPanel(res); renderTerms(res); renderNotice(); }
 document.getElementById("plan-notice").addEventListener("click",e=>{if(e.target.closest(".notice-x")){notices=[]; renderNotice();}});
 
 // ---- plan event handling ----
