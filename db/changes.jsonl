@@ -815,3 +815,4 @@
 {"date": "2026-11-30", "run_id": "2026-11-30T210623Z", "id": "2.S981~graduate-special-subject-in-mechanical-engineering", "number": "2.S981", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "Consult R. Abeyaratne", "new": null}
 {"date": "2026-11-30", "run_id": "2026-11-30T210623Z", "id": "2.999", "number": "2.999", "kind": "changed", "term": "Summer 2027", "field": "instructor", "old": null, "new": "S. McDaniel"}
 {"date": "2026-11-30", "run_id": "2026-11-30T210623Z", "id": "3.C51", "number": "3.C51", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "C. Coley, E. Fraenkel, J. Davis", "new": "C. Coley, E. Fraenkel, S. Ovchinnikov"}
+{"date": "2026-11-30", "run_id": "2026-12-01T035803Z", "id": "15.764", "number": "15.764", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "not_offered"}

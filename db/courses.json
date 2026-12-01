@@ -1,6 +1,6 @@
 {
  "format": 1,
- "run_id": "2026-11-30T210623Z",
+ "run_id": "2026-12-01T035803Z",
  "updated": "2026-11-30",
  "courses": {
   "1.C51": {
@@ -27290,7 +27290,7 @@
    ],
    "offerings": {
     "Spring 2027": {
-     "status": "listed",
+     "status": "not_offered",
      "title": "The Theory of Operations Management",
      "units": {
       "raw": "3-0-9",
@@ -27332,6 +27332,12 @@
        "field": "schedule_summary",
        "old": null,
        "new": "Lecture: Mon/Wed 13:00–14:30"
+      },
+      {
+       "date": "2026-11-30",
+       "field": "status",
+       "old": "listed",
+       "new": "not_offered"
       }
      ]
     },

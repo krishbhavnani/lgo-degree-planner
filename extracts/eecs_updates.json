@@ -1,7 +1,7 @@
 {
  "format": 1,
  "source": "eecs_updates",
- "run_id": "2026-11-30T210623Z",
+ "run_id": "2026-12-01T035803Z",
  "records": [
   {
    "number": "14.C396/14.C896",
@@ -24,8 +24,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#14_C396_14_C896",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -48,8 +48,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#16_460",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -72,8 +72,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_4140",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -96,8 +96,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_9050",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -110,19 +110,19 @@
    "term": "Spring 2027",
    "level": "Undergraduate",
    "units_raw": "5-0-7 (S102); 6-0-6 (S180)",
-   "prereq_raw": "6.1010 AND 6.1910 AND 6.1210. Corequisites: (6.102 or 6.S102) AND (6.180 or 6.S180).",
-   "satisfies": "6.S102 automatically substitutes for 6.102. 6.S180 automatically substitutes for 6.180.",
+   "prereq_raw": "6.1010 and 6.1910 and 6.1210. Corequisites: (6.102 or 6.S102) and (6.180 or 6.S180).",
+   "satisfies": "6.S102 automatically substitutes for 6.102 for 6-3 majors. 6.S180 automatically substitutes for 6.180 for 6-3 majors.",
    "instructors": "Rob Miller (EECS), Armando Solar-Lezama (EECS)",
-   "schedule_raw": "S102: see schedule for 6.102 classes. S180: see schedule for 6.180 lectures and recitations. S102/S180 also meet together WF3-5, room 4-261.",
-   "description": "Introduces fundamental principles and techniques of AI-assisted software development for engineering computer software systems, combining 6.102 and 6.180 and new material. Software-engineering topics (from 6.102) include specifications and invariants; testing; abstract data types and representation independence; design patterns; concurrent programming, including message passing and shared memory concurrency; and functional programming with immutable data and higher-order functions. Computer systems topics (from 6.180) include techniques for controlling complexity; strong modularity using client-server design, operating systems; performance, networks; naming; security and privacy; fault-tolerant systems, atomicity and coordination of concurrent activities, and recovery; impact of computer systems on society. New topics (beyond 6.102 and 6.180) include software project management, architectural design patterns for larger systems, AI coding agents and agentic systems. Includes readings from the current literature, weekly programming projects, and larger group programming projects, all done with AI coding assistance. Enrollment may be limited. Website: https://github.mit.edu/pages/6S102-6S180/sp27/ Questions: 6.s102-s180-help@mit.edu",
+   "schedule_raw": "S102/S180 meet together TR3-5, room 56-114. Students in S102 should also go to 6.102 classes. Students in S180 should also go to 6.180 lectures and recitations.",
+   "description": "Introduces fundamental principles and techniques of AI-assisted software development for engineering computer software systems, combining 6.102 and 6.180 and new material. These courses piggyback on top of the existing 6.102 and 6.180. Software-engineering topics (from 6.102) include specifications and invariants; testing; abstract data types and representation independence; design patterns; concurrent programming, including message passing and shared memory concurrency; and functional programming with immutable data and higher-order functions. Computer systems topics (from 6.180) include techniques for controlling complexity; strong modularity using client-server design, operating systems; performance, networks; naming; security and privacy; fault-tolerant systems, atomicity and coordination of concurrent activities, and recovery; impact of computer systems on society. New topics (beyond 6.102 and 6.180) include AI coding agents and agentic systems, software project management, architectural design patterns for larger systems, and debugging functional/performance/security problems. Includes readings from the current literature, weekly programming projects, and larger group programming projects, all done with AI coding assistance. Enrollment may be limited. The two courses are designed to be taken together, but if you have already taken 6.102 or 6.180, you can take the S version of the other. For more information, see the course website: https://github.mit.edu/pages/6S102-6S180/sp27/ Ask questions at 6.s102-s180-help@mit.edu",
    "new": false,
    "was": [],
    "also_under": [],
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S102_6_S180",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -147,8 +147,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S891_6_S893_12_S992",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -171,8 +171,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S955",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
@@ -195,8 +195,8 @@
    "url": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S958",
    "_src": {
     "page": "eecs-updates/subj_2027SP",
-    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-11-30T210647Z.html.gz",
-    "fetched_at": "2026-11-30T21:06:47Z"
+    "snapshot": "snapshots/eecs-updates/subj_2027SP/2026-12-01T035828Z.html.gz",
+    "fetched_at": "2026-12-01T03:58:28Z"
    }
   },
   {
