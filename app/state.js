@@ -107,11 +107,15 @@ const State = (() => {
   }
   function setSection(state, id, kind, key) { const it = find(state, id); it.sections = { ...it.sections, [kind]: key }; }
   function setAudit(state, id, on) { const it = find(state, id); if (on) it.audit = true; else delete it.audit; }
-  // Required base courses may only go to their allowed terms (or back to unassigned).
+  // Required base courses may only go to their allowed terms (or back to unassigned); any other
+  // course can go anywhere. The term menu and drag and drop both ask this.
+  function canMoveTo(ctx, state, id, slot) {
+    const b = baseOf(ctx, find(state, id));
+    return !(b && b.required) || slot === UNASSIGNED || (b.allowed_slots || []).includes(slot);
+  }
   function moveTo(ctx, state, id, slot) {
-    const it = find(state, id), b = baseOf(ctx, it);
-    if (b && b.required && slot !== UNASSIGNED && !(b.allowed_slots || []).includes(slot)) return false;
-    it.slot = slot;
+    if (!canMoveTo(ctx, state, id, slot)) return false;
+    find(state, id).slot = slot;
     return true;
   }
   function addCourse(state, courseId, slot) {
@@ -295,7 +299,7 @@ const State = (() => {
     throw new Error("this isn't a plan export");
   }
 
-  return { UNASSIGNED, slotLabels, gradYearOptions, newState, toItems, setUnits, setCategory, toggleAddon, setAudit, setSection, moveTo,
+  return { UNASSIGNED, slotLabels, gradYearOptions, newState, toItems, setUnits, setCategory, toggleAddon, setAudit, setSection, canMoveTo, moveTo,
     toggleClaim, addCourse, addCustom, addPlaceholder, fixCourseIds, removeItem, startBlank, setTarget, reconcile, validate, migrateV1, fromFile };
 })();
 

@@ -136,7 +136,8 @@ function renderTerms(res=evaluatePlan()){
   for(const term of order){
     const items=planItems.filter(it=>it.term===term && (!hideAudit||!it.audit));
     items.sort((a,b)=>(a.audit-b.audit) || ((+b.units||0)-(+a.units||0)));  // size desc; audits last
-    if(term==="Unassigned" && items.length===0) continue;
+    // An empty Unassigned stays hidden; it appears (last) while dragging, as a drop target.
+    const empty=term==="Unassigned" && items.length===0;
     const tot=(res.terms[term]||{units:0}).units;  // every unit counts
     const limit=PROGRAM.term_unit_limit, cap=term==="Unassigned"?Infinity:limit;
     // Half-term courses load only their half; full-term courses load both.
@@ -144,7 +145,7 @@ function renderTerms(res=evaluatePlan()){
     const load={full:0,H1:0,H2:0}; let hasHalf=false;
     for(const it of items){ if(it.audit) continue; const hh=halfOf(it); if(hh) hasHalf=true; load[hh||"full"]+=(+it.units||0); }
     const halves=hasHalf&&term!=="Unassigned"?` <span class="hint halfload" title="Half-term courses load only their half of the term">H1 ${load.full+load.H1}u · H2 ${load.full+load.H2}u</span>`:"";
-    h+=`<div class="term ${term==='Unassigned'?'unassigned':''}"><div class="term-h">${esc(term)}${term==='Unassigned'?' <span class="hint" style="font-weight:400">· not counted toward requirements</span>':''}
+    h+=`<div class="term ${term==='Unassigned'?'unassigned':''} ${empty?'empty':''}" data-term="${esc(term)}"><div class="term-h">${esc(term)}${term==='Unassigned'?' <span class="hint" style="font-weight:400">· not counted toward requirements</span>':''}
         <span class="tu ${tot>cap?'over':''}" ${tot>cap?`title="Over the limit of ${limit} units per term"`:''}>${term==='Unassigned'?'':`${tot}u${tot>cap?` · over ${limit}u limit`:''}`}${halves}</span></div>${termNote(term)}<div class="term-body">`;
     for(const it of items){
       const req=!!it.required, lockTags=!!(it.base||it.required);  // base-plan categories are fixed
@@ -157,12 +158,12 @@ function renderTerms(res=evaluatePlan()){
           return `<span class="tagchip claim ${on?'on':'off'}" data-act="claim" data-id="${it.id}" data-list="${esc(lid)}" title="${on
             ?`Counting toward ${esc(l.claim_label)} on your own call: get it approved before you rely on it. Click to stop.`
             :`Not on the ${esc(l.claim_label)} list. Click to count it anyway (needs approval).`}">${on?`${esc(l.claim_label)} (your call) ✕`:`+ ${esc(l.claim_label)}?`}</span>`;}).join(""):"");
-      const termOpts=req?["Unassigned",...(it.allowedTerms||[])]:order;
+      const termOpts=order.filter(t=>canMove(it.id,t));
       const termsel=`<select data-act="term" data-id="${it.id}">${termOpts.map(t=>`<option ${t===it.term?'selected':''}>${esc(t)}</option>`).join("")}</select>`;
       const known=it.course&&CAT.get(it.course), design=known&&courseInfo(it.course).design;
       const half=halfOf(it);
       const placeholder=!it.number;
-      h+=`<div class="pitem ${it.audit?'audit':''} ${placeholder?'placeholder':''}">
+      h+=`<div class="pitem ${it.audit?'audit':''} ${placeholder?'placeholder':''}" draggable="true" data-item="${it.id}">
         <div class="pi-top">${known&&term!=="Unassigned"?badgeHtml(CAT.status(it.course,term)):''}<span class="pi-num">${placeholder?'TBD':esc(it.number)}</span>
           ${design?`<span class="dz dz-${design}" title="${design==='approved'?'Pre-approved design class':'Conditionally approved design class: check the LGO handbook'}">🎨</span>`:''}
           ${half?`<span class="chip half" title="Half-term course: ${half==='H1'?'first':'second'} half">${half}</span>`:''}
@@ -221,10 +222,14 @@ document.getElementById("plan-notice").addEventListener("click",e=>{if(e.target.
 
 // ---- plan event handling ----
 function itemById(id){return planItems.find(x=>x.id===id);}
+// The one move path: the term menu and drag and drop both come here. State decides what may go
+// where (required courses only to their allowed terms).
+const canMove=(id,term)=>State.canMoveTo(CTX,STATE,id,SLOT_OF[term]);
+function moveItem(id,term){ if(!State.moveTo(CTX,STATE,id,SLOT_OF[term])) return; planSave(); renderPlan(); }
 document.getElementById("termgrid").addEventListener("change",e=>{
   const t=e.target, id=t.getAttribute("data-id"), act=t.getAttribute("data-act"); if(!id)return;
   const it=itemById(id); if(!it)return;
-  if(act==="term"){ if(!State.moveTo(CTX,STATE,id,SLOT_OF[t.value])) return; }
+  if(act==="term"){ moveItem(id,t.value); return; }
   else if(act==="cat"){ if(it.base||it.required) return; State.setCategory(CTX,STATE,id,t.value||null); }   // category locked
   else if(it.required && act!=="units") return;
   else if(act==="units"){ State.setUnits(CTX,STATE,id,+t.value||0); }
@@ -241,6 +246,32 @@ document.getElementById("termgrid").addEventListener("click",e=>{
   else return;
   planSave(); renderPlan();
 });
+// Drag a card to another term (desktop; the term menu is the keyboard and touch path). While
+// dragging, the terms the course may go to are drop targets and the rest are dimmed.
+const termGrid=document.getElementById("termgrid");
+let dragId=null;
+// A card's own inputs and menus keep working: a press on one doesn't start a drag.
+termGrid.addEventListener("pointerdown",e=>{const c=e.target.closest(".pitem"); if(c) c.draggable=!e.target.closest("input,select,label");});
+termGrid.addEventListener("dragstart",e=>{
+  const card=e.target.closest(".pitem"); if(!card) return;
+  dragId=card.getAttribute("data-item");
+  e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",dragId);
+  // After the browser has taken the drag image: fade the card and mark the terms.
+  setTimeout(()=>{ if(!dragId) return; card.classList.add("dragged"); termGrid.classList.add("dragging");
+    for(const t of termGrid.querySelectorAll(".term")) t.classList.toggle("drop-ok",canMove(dragId,t.getAttribute("data-term"))); });
+});
+const dropTerm=e=>{const t=dragId&&e.target.closest(".term.drop-ok"); return t&&t.getAttribute("data-term");};
+termGrid.addEventListener("dragover",e=>{
+  const term=dropTerm(e);
+  for(const t of termGrid.querySelectorAll(".term.over")) if(t.getAttribute("data-term")!==term) t.classList.remove("over");
+  if(!term) return;                       // not a drop target: the browser refuses the drop
+  e.preventDefault(); e.dataTransfer.dropEffect="move";
+  e.target.closest(".term").classList.add("over");
+});
+function endDrag(){ dragId=null; termGrid.classList.remove("dragging");
+  for(const el of termGrid.querySelectorAll(".dragged,.drop-ok,.over")) el.classList.remove("dragged","drop-ok","over"); }
+termGrid.addEventListener("drop",e=>{ const term=dropTerm(e), id=dragId; endDrag(); if(!term) return; e.preventDefault(); moveItem(id,term); });
+document.addEventListener("dragend",endDrag);
 document.getElementById("hide-audit").addEventListener("change",e=>{hideAudit=e.target.checked; renderTerms();});
 
 // ---- modal (add course + settings) ----

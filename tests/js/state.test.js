@@ -99,8 +99,22 @@ test("required courses only move to their allowed terms and can't be removed", (
   const s = State.newState(program, 2028);
   const req = s.items.find(it => it.base === "ops-strategy");
   assert.equal(State.moveTo(ctx, s, req.id, "Y1 Fall"), false);
+  assert.equal(req.slot, "unassigned");                                   // a refused move changes nothing
   assert.equal(State.moveTo(ctx, s, req.id, "Y2 Spring"), true);
+  assert.equal(State.moveTo(ctx, s, req.id, State.UNASSIGNED), true);    // back to unassigned is always allowed
   assert.equal(State.removeItem(ctx, s, req.id), false);
+  const slots = program.terms.map(t => t.slot);
+  assert.deepEqual(slots.filter(slot => State.canMoveTo(ctx, s, req.id, slot)), ["Y1 Spring", "Y2 Spring"]);
+});
+
+test("any other course can move to any term, or to unassigned", () => {
+  const s = State.newState(program, 2028);
+  const base = s.items.find(it => it.course === "15.010"), added = State.addCourse(s, "6.5060", "Y1 Fall");
+  for (const it of [base, added])
+    for (const slot of [...program.terms.map(t => t.slot), State.UNASSIGNED]) {
+      assert.equal(State.moveTo(ctx, s, it.id, slot), true, `${it.course} -> ${slot}`);
+      assert.equal(it.slot, slot);
+    }
 });
 
 test("removing a base course is remembered; Start blank keeps only required courses", () => {
