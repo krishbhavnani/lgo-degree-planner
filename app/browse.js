@@ -15,7 +15,7 @@ const COLS = [
   {key:'title', label:'Title', get:c=>c.title, render:c=>esc(c.title)+
      (c.action_learning?` <span class="albadge" title="Action Learning lab · ${esc(c.al_term||'')}">🧪 ${esc(c.action_learning)}</span>`:'')+
      (c.design_approved?` <span class="dz dz-${c.design_approved}" title="${c.design_approved==='approved'?'LGO pre-approved design class: fulfills the Design requirement':'LGO conditionally approved design class: check the LGO handbook'}">🎨</span>`:'')+
-     (c.half_term?` <span class="chip half" title="Half-term course (${c.half_term==='H1'?'first':'second'} half)">${c.half_term}</span>`:'')+
+     perTerm(c,'half').filter(e=>e.value).map(({term,value})=>` <span class="chip half" title="Half-term course (${value==='H1'?'first':'second'} half${term?` in ${esc(term)}`:''})">${term?Catalog.shortTerm(term)+' ':''}${value}</span>`).join('')+
      (c.kind==='special'?` <span class="hint" title="Special subjects reuse their number for a different topic each term">· topic changes each term</span>`:'')},
   {key:'category',label:'Research area', get:c=>c.category||'', render:c=>esc(c.category||'')},
   {key:'terms', label:'Your terms', num:true, get:c=>{const f=summary(c).first;return f?CAT.termKey(f):null;}, render:renderTermChips},
@@ -23,8 +23,8 @@ const COLS = [
   {key:'units_raw',label:'Units', get:c=>c.units_raw||'', render:c=>esc(c.units_raw||'—')},
   {key:'units_total',label:'Total', num:true, get:c=>c.units_total, render:c=>
      c.units_total==null?'<span class="empty">—</span>':`<span class="num">${c.units_total}</span>`},
-  {key:'schedule_summary',label:'Schedule', get:c=>c.schedule_summary||'',
-     render:c=>esc(c.schedule_summary||'')||'<span class="empty">—</span>'},
+  {key:'schedule_summary',label:'Schedule', get:c=>perTerm(c,'schedule_summary')[0].value,
+     render:c=>perTermCell(c,'schedule_summary',esc)},
   {key:'prereqs',label:'Prerequisites', get:c=>c.prereq_raw||'', render:renderPrereqs},
   {key:'eval_hours_in', label:'Hrs in', num:true, get:c=>c.eval_hours_in, render:c=>hoursCell(c,c.eval_hours_in)},
   {key:'eval_hours_out',label:'Hrs out', num:true, get:c=>c.eval_hours_out, render:c=>hoursCell(c,c.eval_hours_out)},
@@ -33,8 +33,8 @@ const COLS = [
   {key:'rating',label:'Rating', num:true, get:c=>c.rating, render:renderRating},
   {key:'rating_rationale',label:'Why', get:c=>c.rating_rationale||'',
      render:c=>c.rating_rationale?`<span class="desc">${esc(c.rating_rationale)}</span>`:'<span class="empty">—</span>'},
-  {key:'instructor',label:'Instructor', get:c=>c.instructor||'',
-     render:c=>c.instructor?`<i>${esc(c.instructor)}</i>`:'<span class="empty">—</span>'},
+  {key:'instructor',label:'Instructor', get:c=>perTerm(c,'instructor')[0].value,
+     render:c=>perTermCell(c,'instructor',s=>`<i>${esc(s)}</i>`)},
   {key:'description',label:'Description', sort:false, get:c=>c.description||'', render:renderDesc},
 ];
 // No ratings in the data (public build) -> drop the Rating/Why columns entirely.
@@ -59,13 +59,22 @@ function renderStar(c){return `<span class="star ${stars.has(c.id)?'on':''}" dat
 // may be offered, e.g. "S27 ✓  F27 ~  S28 ?", with the plan's badges and tooltips. With none, the
 // cell says why instead ("Next offered Fall 2027"). CAT.termsSummary() is the rule; the column,
 // its sort, the row dimming and the CSV export all read it.
-const SEASON_SHORT={Fall:"F",IAP:"I",Spring:"S",Summer:"Su"};
 const summary=c=>CAT.termsSummary(c,PLAN_TERMS);
 function renderTermChips(c){
   const {chips,reason}=summary(c);
-  return chips.length?'<span class="tchips">'+chips.map(({term,badge:b})=>{const [s,y]=term.split(" ");
-    return `<span class="tchip tb-${b.code}" title="${esc(term)}: ${esc(b.label)}. ${esc(b.tip)}">${SEASON_SHORT[s]||s}${y.slice(2)} ${b.symbol}</span>`;}).join('')+'</span>'
+  return chips.length?'<span class="tchips">'+chips.map(({term,badge:b})=>
+    `<span class="tchip tb-${b.code}" title="${esc(term)}: ${esc(b.label)}. ${esc(b.tip)}">${Catalog.shortTerm(term)} ${b.symbol}</span>`).join('')+'</span>'
     :`<span class="empty">${esc(reason)}</span>`;
+}
+// Instructor, Schedule and the half-term chip can differ by term: CAT.byTerm() gives the values
+// for the same terms as the Your terms chips. One value shows as is; several, one line per term
+// ("F26: A. Jacquillat"). The cells, their sort (the first entry) and the CSV export read these.
+const perTerm=(c,field)=>CAT.byTerm(c,PLAN_TERMS,field);
+const perTermLines=(c,field)=>perTerm(c,field).filter(e=>e.term||e.value)
+  .map(({term,value})=>term?`${Catalog.shortTerm(term)}: ${value||'—'}`:value);
+function perTermCell(c,field,fmt){
+  const lines=perTermLines(c,field);
+  return lines.length?lines.map(fmt).join('<br>'):'<span class="empty">—</span>';
 }
 function diffTotal(c){return (c.eval_hours_in!=null||c.eval_hours_out!=null)?((c.eval_hours_in||0)+(c.eval_hours_out||0)):null;}
 function diffInfo(t){if(t==null)return null; if(t<8)return{l:'Light',c:'d-l'}; if(t<11)return{l:'Moderate',c:'d-m'}; if(t<15)return{l:'Heavy',c:'d-h'}; return{l:'Very Heavy',c:'d-x'};}
@@ -158,8 +167,7 @@ function passes(c,f){
   if(f.design && !c.design_approved) return false;
   if(f.al && !c.action_learning) return false;
   if(f.q){
-    const hay=(c.number+' '+c.title+' '+(c.instructor||'')+' '+(c.description||'')+' '+(c.category||'')+' '+(c.department||'')).toLowerCase();
-    if(!hay.includes(f.q)) return false;
+    if(!c.search.includes(f.q)) return false;
   }
   if(f.aags.length && !f.aags.includes(c.aags||'Not approved')) return false;
   if(f.cat.length && !f.cat.includes(c.category)) return false;
@@ -278,7 +286,7 @@ document.getElementById('export').addEventListener('click',()=>{
               ...(HAS_RATINGS?['rating','rating_rationale']:[]),'instructor','url'];
   const rows=COURSES.filter(c=>stars.has(c.id));
   const terms=c=>{const {chips,reason}=summary(c); return chips.length?chips.map(({term,badge})=>`${term} ${badge.label}`):reason;};
-  const field=(c,k)=>k==='terms'?terms(c):c[k];
+  const field=(c,k)=>k==='terms'?terms(c):k==='schedule_summary'||k==='instructor'?perTermLines(c,k).join(' | '):c[k];
   const csv=[cols.join(',')].concat(rows.map(c=>cols.map(k=>{
     let v=field(c,k); if(Array.isArray(v))v=v.join('; '); v=v==null?'':String(v);
     return '"'+v.replace(/"/g,'""')+'"';

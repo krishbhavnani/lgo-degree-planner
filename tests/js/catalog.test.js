@@ -93,9 +93,9 @@ test("what the rules read about a course", () => {
 
 test("Browse rows come from the current or next offering", () => {
   const r = cat.row(cat.get("6.5060"));
-  assert.deepEqual([r.units_total, r.instructor, r.schedule_summary, r.eval_hours_out, r.prereqs[0].name],
-    [12, "J. Shun", "MW 1-2:30", 7, "Design and Analysis of Algorithms"]);
-  assert.equal(cat.row(cat.get("15.005")).half_term, "H2");
+  assert.deepEqual([r.units_total, r.eval_hours_out, r.prereqs[0].name], [12, 7, "Design and Analysis of Algorithms"]);
+  assert.deepEqual(cat.byTerm(r, [], "instructor"), [{ term: null, value: "J. Shun" }]);   // no plan terms: reference offering
+  assert.deepEqual(cat.byTerm(cat.row(cat.get("15.005")), [], "half"), [{ term: null, value: "H2" }]);
   const lab = cat.row(cat.get("15.S04~generative-ai-lab"));
   assert.deepEqual([lab.units_raw, lab.units_total, lab.action_learning, lab.design_approved], ["arranged", null, "GENAI-LAB", "approved"]);
 });
@@ -162,6 +162,38 @@ test("Your terms: chips for the student's remaining terms, or why there are none
   const class28 = ["Summer 2026", "Fall 2026", "IAP 2027", "Spring 2027", "Summer 2027", "Fall 2027", "IAP 2028", "Spring 2028"];
   assert.deepEqual(s("15.010", class28).chips.map(x => x.term + " " + x.badge.symbol), ["Fall 2027 ~"]);
   assert.deepEqual(s("15.010", []).reason, "Next offered Fall 2027");          // nothing left: next from now
+});
+
+test("instructors and schedules per Your-terms term, collapsed when they agree", () => {
+  const db2 = JSON.parse(JSON.stringify(db));
+  db2.courses.push(
+    { id: "15.071", number: "15.071", kind: "regular", title: "The Analytics Edge", department: "Course 15 — Management",
+      offerings: { "Fall 2026": off("listed", 12, { instructor: "A. Jacquillat", schedule_summary: "Lecture: Mon/Wed 08:30–10:00" }),
+                   "Spring 2027": off("listed", 12, { instructor: "N. Golrezaei, S. Gupta, R. Ramakrishnan", schedule_summary: "Lecture: Tue/Thu 13:00–14:30" }),
+                   "Fall 2027": off("expected") } },
+    { id: "15.618", number: "15.618", kind: "regular", title: "Same teacher", department: "Course 15 — Management",
+      offerings: { "Fall 2026": off("listed", 6, { instructor: "J. Doe", schedule_summary: "Lecture: Wed 17:30–19:00" }),
+                   "Spring 2027": off("listed", 6, { instructor: "J. Doe", schedule_summary: "Lecture: Mon/Wed 16:00–17:30", half: "H2" }) } },
+    { id: "15.010", number: "15.010", kind: "regular", title: "Economic Analysis", department: "Course 15 — Management",
+      offerings: { "Fall 2027": off("listed", 12, { instructor: "R. Later" }), "Fall 2028": off("expected") } });
+  const c2 = Catalog.load(db2, { today: day("2026-12-01") }), row = id => c2.row(c2.get(id));
+  // Class of 2027 on Dec 1, 2026: Fall 2026, IAP 2027 and Spring 2027 remain.
+  const class27 = ["Summer 2025", "Fall 2025", "IAP 2026", "Spring 2026", "Summer 2026", "Fall 2026", "IAP 2027", "Spring 2027"];
+  const ae = row("15.071");
+  assert.deepEqual(c2.byTerm(ae, class27, "instructor"), [{ term: "Fall 2026", value: "A. Jacquillat" },
+    { term: "Spring 2027", value: "N. Golrezaei, S. Gupta, R. Ramakrishnan" }]);
+  assert.deepEqual(c2.byTerm(ae, class27, "schedule_summary").map(e => Catalog.shortTerm(e.term)), ["F26", "S27"]);
+  assert.ok(ae.search.includes("golrezaei") && ae.search.includes("jacquillat"));
+  // The same instructor every term: one entry, no label. Its schedule and half-term differ.
+  const same = row("15.618");
+  assert.deepEqual(c2.byTerm(same, class27, "instructor"), [{ term: null, value: "J. Doe" }]);
+  assert.deepEqual(c2.byTerm(same, class27, "half"), [{ term: "Fall 2026", value: "" }, { term: "Spring 2027", value: "H2" }]);
+  // No listed term among the student's remaining ones: the reference offering, as before.
+  assert.deepEqual(c2.byTerm(row("15.010"), class27, "instructor"), [{ term: null, value: "R. Later" }]);
+  // The search text has every term's instructor, shown or not: with only Fall 2026 left, the
+  // column shows Jacquillat alone, and searching Golrezaei still finds the course.
+  assert.deepEqual(c2.byTerm(ae, ["Fall 2026"], "instructor"), [{ term: null, value: "A. Jacquillat" }]);
+  assert.ok(ae.search.includes("golrezaei"));
 });
 
 test("departments and course numbers sort in MIT order, not as text", () => {

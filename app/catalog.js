@@ -10,6 +10,8 @@
 //   cat.coverage(term)      "before" | "after" | null   (why a term has no schedule data)
 //   cat.row(course)         the flat fields Browse renders
 //   cat.termsSummary(row, planTerms)  {chips, reason, first}: Browse's "Your terms"
+//   cat.byTerm(row, planTerms, field)  [{term, value}]: an offering field (instructor, schedule,
+//                           half-term) per Your-terms term, or one entry when they agree
 //   cat.inScope(row, scope, planTerms)  Browse's Term filter: "" your remaining terms, "all", or one term
 const Catalog = (() => {
   // Within a calendar year: IAP (January), Spring, Summer, Fall.
@@ -33,6 +35,9 @@ const Catalog = (() => {
     "Fall", "Fall", "Fall", "Fall"];
   const termOn = date => `${SEASON_BY_MONTH[date.getMonth()]} ${date.getFullYear()}`;
   // Academic year of a term: Fall 2026 .. Summer 2027 is "2026–27".
+  // The short term label Browse's chips and per-term values use: "F26", "S27", "I27", "Su27".
+  const SEASON_SHORT = { Fall: "F", IAP: "I", Spring: "S", Summer: "Su" };
+  const shortTerm = t => { const [s, y] = t.split(" "); return (SEASON_SHORT[s] || s) + y.slice(2); };
   const ayOf = t => { const [s, y] = t.split(" "); const start = s === "Fall" ? +y : +y - 1; return `${start}–${String(start + 1).slice(2)}`; };
 
   // One set of badges for Browse, the add-course search and the plan. Students see four marks
@@ -157,30 +162,47 @@ const Catalog = (() => {
     const OFFERED = new Set(["listed", "expected", "unverified", "ran"]);
     const inScope = (r, scope, planTerms) => !scope ? termsSummary(r, planTerms).chips.length > 0
       : scope === "all" || OFFERED.has(status(r.id, scope).code);
+    // What Browse shows for a field that can change from term to term (instructor,
+    // schedule_summary, half): the value in each Your-terms term where the course is on MIT's
+    // schedule, as [{term, value}] in term order. When every such term has the same value it's
+    // one entry with term null; with no such term, the reference offering's value (term null).
+    // Values are strings, "" when the offering has none (for half, "" is a full-term course).
+    function byTerm(r, planTerms, field) {
+      const c = get(r.id), val = o => (o && o[field]) || "";
+      const entries = termsSummary(r, planTerms).chips.filter(x => x.badge.code === "listed")
+        .map(({ term }) => ({ term, value: val(c.offerings[term]) }));
+      if (!entries.length) return [{ term: null, value: val(c.offerings[reference(c)]) }];
+      return entries.every(e => e.value === entries[0].value) ? [{ term: null, value: entries[0].value }] : entries;
+    }
 
+    // Instructor, schedule and half-term aren't here: they can differ by term, so Browse reads
+    // them through byTerm(). Units don't differ between a course's terms today.
     function row(c) {
       const o = c.offerings[reference(c)] || {}, u = o.units || {}, d = c.designations || {}, ev = c.evals || {};
       const al = d.action_learning;
+      // Browse's search text: every term's instructor, not just the ones shown, so searching
+      // any of them finds the course.
+      const instructors = [...new Set(Object.values(c.offerings).map(x => x.instructor).filter(Boolean))];
       return {
         id: c.id, number: c.number, kind: c.kind, title: c.title, department: c.department || "",
         category: c.category || "", description: c.description || "", url: c.url,
         prereq_raw: c.prereq_raw || "",
         prereqs: (c.prereq_numbers || []).map(n => ({ number: n, name: (byNumber(n)[0] || {}).title || "" })),
         units_raw: u.raw || (u.kind === "arranged" ? "arranged" : ""), units_total: u.total ?? null,
-        half_term: o.half || null, instructor: o.instructor || "", schedule_summary: o.schedule_summary || "",
         aags: aagsLabel(c), aags_note: d.aags_note ? d.aags_note.text : null,
         design_approved: d.design ? d.design.value : null,
         action_learning: al ? al.code : null, al_term: al ? al.term : null, al_name: al ? al.name : null,
         eval_hours_in: ev.hours_in ?? null, eval_hours_out: ev.hours_out ?? null, eval_responses: ev.responses ?? null,
         eval_term: ev.term || null, eval_instructor: ev.instructor || null,
         eval_instructor_match: ev.instructor_match ?? null, eval_status: c.evals ? "ok" : null,
+        search: [c.number, c.title, ...instructors, c.description, c.category, c.department].filter(Boolean).join(" ").toLowerCase(),
       };
     }
 
-    return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, addable, isPastTracked, tracked, coverage, claimable, row, remaining, termsSummary, inScope, termKey };
+    return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, addable, isPastTracked, tracked, coverage, claimable, row, remaining, termsSummary, inScope, byTerm, termKey };
   }
 
-  return { load, LEGEND, termKey, termOn, mitCompare };
+  return { load, LEGEND, termKey, termOn, shortTerm, mitCompare };
 })();
 
 if (typeof module !== "undefined") module.exports = Catalog;
