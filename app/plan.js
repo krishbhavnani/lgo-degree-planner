@@ -132,6 +132,12 @@ function renderReqPanel(res=evaluatePlan()){
 function renderTerms(res=evaluatePlan()){
   const grid=document.getElementById("termgrid");
   const order=["Unassigned",...PLAN_TERMS];
+  // A half-term course's chip: its half, or "H1 / H2" while a course offered in both halves has
+  // no section picked (Calendar.halfOf decides).
+  const HALF_NAME={H1:'first',H2:'second'};
+  const halfChip=({half,choices})=>half
+    ?`<span class="chip half" title="Half-term course: ${HALF_NAME[half]} half${choices.length>1?` (also offered in ${choices.filter(x=>x!==half).join(', ')})`:''}">${half}</span>`
+    :choices.length>1?`<span class="chip half" title="Offered in both halves of the term: pick a section in the Schedule tab">${choices.join(' / ')}</span>`:'';
   let h="";
   for(const term of order){
     const items=planItems.filter(it=>it.term===term && (!hideAudit||!it.audit));
@@ -140,10 +146,11 @@ function renderTerms(res=evaluatePlan()){
     const empty=term==="Unassigned" && items.length===0;
     const tot=(res.terms[term]||{units:0}).units;  // every unit counts
     const limit=PROGRAM.term_unit_limit, cap=term==="Unassigned"?Infinity:limit;
-    // Half-term courses load only their half; full-term courses load both.
-    const halfOf=it=>{const c=it.course&&CAT.get(it.course),o=c&&c.offerings[term];return o?o.half:null;};
+    // Half-term courses load only their half (the half of the section they use: Calendar.halfOf);
+    // full-term courses load both.
+    const halfOf=it=>Calendar.halfOf(it,CAT,term);
     const load={full:0,H1:0,H2:0}; let hasHalf=false;
-    for(const it of items){ if(it.audit) continue; const hh=halfOf(it); if(hh) hasHalf=true; load[hh||"full"]+=(+it.units||0); }
+    for(const it of items){ if(it.audit) continue; const hh=halfOf(it).effective; if(hh) hasHalf=true; load[hh||"full"]+=(+it.units||0); }
     const halves=hasHalf&&term!=="Unassigned"?` <span class="hint halfload" title="Half-term courses load only their half of the term">H1 ${load.full+load.H1}u · H2 ${load.full+load.H2}u</span>`:"";
     h+=`<div class="term ${term==='Unassigned'?'unassigned':''} ${empty?'empty':''}" data-term="${esc(term)}"><div class="term-h">${esc(term)}${term==='Unassigned'?' <span class="hint" style="font-weight:400">· not counted toward requirements</span>':''}
         <span class="tu ${tot>cap?'over':''}" ${tot>cap?`title="Over the limit of ${limit} units per term"`:''}>${term==='Unassigned'?'':`${tot}u${tot>cap?` · over ${limit}u limit`:''}`}${halves}</span></div>${termNote(term)}<div class="term-body">`;
@@ -161,12 +168,12 @@ function renderTerms(res=evaluatePlan()){
       const termOpts=order.filter(t=>canMove(it.id,t));
       const termsel=`<select data-act="term" data-id="${it.id}">${termOpts.map(t=>`<option ${t===it.term?'selected':''}>${esc(t)}</option>`).join("")}</select>`;
       const known=it.course&&CAT.get(it.course), design=known&&courseInfo(it.course).design;
-      const half=halfOf(it);
+      const itemHalf=halfOf(it);
       const placeholder=!it.number;
       h+=`<div class="pitem ${it.audit?'audit':''} ${placeholder?'placeholder':''}" draggable="true" data-item="${it.id}">
         <div class="pi-top">${known&&term!=="Unassigned"?badgeHtml(CAT.status(it.course,term)):''}<span class="pi-num">${placeholder?'TBD':esc(it.number)}</span>
           ${design?`<span class="dz dz-${design}" title="${design==='approved'?'Pre-approved design class':'Conditionally approved design class: check the LGO handbook'}">🎨</span>`:''}
-          ${half?`<span class="chip half" title="Half-term course: ${half==='H1'?'first':'second'} half">${half}</span>`:''}
+          ${halfChip(itemHalf)}
           <span class="pi-title" title="${esc(it.title)}">${placeholder?esc((it.tags[0]||'Any category')+' placeholder'):esc(it.title)}</span>
           <input class="pi-u" type="number" min="0" value="${it.units}" data-act="units" data-id="${it.id}">
           ${req?'':`<span class="pi-x" data-act="rm" data-id="${it.id}" title="remove">✕</span>`}</div>

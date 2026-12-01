@@ -22,6 +22,12 @@ const db = {
     course("15.014", [{ kind: "Lecture", sections: [sec("MW10-11.30", [mt(["Mon", "Wed"], "10:00", "11:30")], "E62-250")] }], { half: "H1" }),
     course("15.005", [{ kind: "Lecture", sections: [sec("MW10-11.30", [mt(["Mon", "Wed"], "10:00", "11:30")], "E62-276")] }], { half: "H2" }),
     course("15.S04", [{ kind: "Lecture", sections: [sec("TBA", [], null)], raw: "TBA" }]),
+    // MIT's header says "first half", but the sections run in both halves, the second-half ones first.
+    course("15.286", [{ kind: "Lecture", sections: [
+      sec("TR10-11.30", [mt(["Tue", "Thu"], "10:00", "11:30")], "E51-145", { date: "Begins Mar 29", half: "H2" }),
+      sec("MW1-2.30", [mt(["Mon", "Wed"], "13:00", "14:30")], "E51-151", { date: "Begins Mar 29", half: "H2" }),
+      sec("TR10-11.30", [mt(["Tue", "Thu"], "10:00", "11:30")], "E51-145", { date: "Ends Mar 12", half: "H1" }),
+      sec("MW1-2.30", [mt(["Mon", "Wed"], "13:00", "14:30")], "E51-151", { date: "Ends Mar 12", half: "H1" })] }], { half: "H1" }),
     course("15.THG", null),
   ],
 };
@@ -42,7 +48,7 @@ test("a component shows its first section by default, and the one the student ch
   assert.equal(chosen.courses[0].components[0].chosen, "MW10-11.30");
 });
 
-test("a saved section MIT no longer lists falls back to the first, and says so", () => {
+test("a saved section MIT no longer lists falls back to the default, and says so", () => {
   const res = week(item("15.401", { sections: { Lecture: "MW2.30-4" } }));
   const lec = res.courses[0].components[0];
   assert.deepEqual([lec.chosen, lec.missing], ["TR10-11.30", "MW2.30-4"]);
@@ -84,6 +90,24 @@ test("blocks carry the course title from the plan item, a custom title included"
   // A custom course has no catalog schedule: listed with its own title, never drawn.
   const custom = week({ id: "c1", course: null, number: "9.99", title: "Cross-registered at Harvard", term: T });
   assert.deepEqual([custom.blocks, custom.untimed.map(u => u.title)], [[], ["Cross-registered at Harvard"]]);
+});
+
+test("a half-term course offered in both halves: H1 / H2 until a section is picked", () => {
+  const half = it => Calendar.halfOf(it, cat, T);
+  // No choice: both halves on offer, undecided; the default section is in the header's half.
+  const none = item("15.286");
+  assert.deepEqual(half(none), { half: null, choices: ["H1", "H2"], effective: "H1" });
+  assert.equal(Calendar.sectionsOf(none, cat, T)[0].section.date, "Ends Mar 12");
+  assert.deepEqual(blocksOf(week(none), "15.286").slice(0, 1), ["Lec Tue 600-690 E51-145"]);
+  assert.deepEqual([...new Set(week(none).blocks.map(b => b.half))], ["H1"]);   // Schedule agrees with the Plan
+  // Picking a second-half section: H2 everywhere.
+  const h2 = item("15.286", { sections: { Lecture: "MW1-2.30 (Begins Mar 29)" } });
+  assert.deepEqual(half(h2), { half: "H2", choices: ["H1", "H2"], effective: "H2" });
+  assert.deepEqual(week(h2).blocks.map(b => `${b.day} ${b.half}`), ["Mon H2", "Wed H2"]);
+  // A normal half-term course and a full-term course are unchanged.
+  assert.deepEqual(half(item("15.014")), { half: "H1", choices: ["H1"], effective: "H1" });
+  assert.deepEqual(half(item("15.401")), { half: null, choices: [], effective: null });
+  assert.equal(Calendar.sectionsOf(item("15.401"), cat, T)[0].section.code, "TR10-11.30");   // first, as before
 });
 
 test("a section key names a section uniquely: its code, plus its own dates", () => {

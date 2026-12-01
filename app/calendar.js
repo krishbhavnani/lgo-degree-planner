@@ -7,7 +7,7 @@
 //     from/to the hours shown, in minutes from midnight (at least 8:00-18:00)
 //     courses the term's courses with meeting times, in plan order: {id, number, title, color,
 //             components: [{kind, options: [{key, label}], chosen, missing}]} (missing: a saved
-//             section MIT no longer lists, so the first one is shown instead)
+//             section MIT no longer lists, so the default one is shown instead)
 //     blocks  one per meeting per day: {id, number, title, kind, label, room, day, start, end,
 //             half, color, lane, lanes, conflict} (title: the course's, as on the plan item)
 //     conflicts  [{text}] ("15.401 Lec overlaps 6.7900 Lec, Tue/Thu 10:00–11:30")
@@ -17,6 +17,10 @@
 //   Calendar.clock(minutes)  "10:00"
 //   Calendar.sectionKey(section)  what a saved choice stores: the section's code, plus its own
 //     dates when it has any (one course can run TR10-11.30 in each half of the term)
+//   Calendar.sectionsOf(item, cat, term)  the section the item uses in each component:
+//     [{comp, section, picked, missing}] (see below)
+//   Calendar.halfOf(item, cat, term)  {half, choices, effective}: the Plan's half-term chip and
+//     load (see below)
 const Calendar = (() => {
   const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const LETTER = { Mon: "M", Tue: "T", Wed: "W", Thu: "R", Fri: "F", Sat: "S" };
@@ -32,6 +36,40 @@ const Calendar = (() => {
     const days = mt => mt.days.map(d => LETTER[d]).join("");
     const when = s.meetings.map(mt => mt.start ? `${days(mt)} ${mitClock(mt.start)}–${mitClock(mt.end)}` : days(mt)).join(", ") || s.code;
     return [when + (s.date ? ` (${s.date})` : ""), s.room].filter(Boolean).join(", ");
+  }
+
+  // The offering an item has in a term, if any.
+  const offeringOf = (it, cat, term) => { const c = it.course && cat.get(it.course); return (c && c.offerings[term]) || null; };
+
+  // The section an item uses in each component that lists sections: the one the student saved,
+  // else the default, which is the first section in the half the offering's header states, else
+  // the first section. (MIT's header can say "first half" for a course whose sections run in
+  // both halves: 15.286 lists its "Begins Mar 29" sections first.) picked: the student's own
+  // choice is in use; missing: a saved choice MIT no longer lists (so the default is used).
+  function sectionsOf(it, cat, term) {
+    const off = offeringOf(it, cat, term);
+    return ((off && off.schedule) || []).filter(comp => comp.sections.length).map(comp => {
+      const saved = (it.sections || {})[comp.kind];
+      const found = saved ? comp.sections.find(s => sectionKey(s) === saved) : null;
+      const section = found || comp.sections.find(s => off.half && s.half === off.half) || comp.sections[0];
+      return { comp, section, picked: !!found, missing: saved && !found ? saved : null };
+    });
+  }
+
+  // An item's half of the term, for the Plan. choices: the halves its sections run in (the
+  // offering's stated half when its sections carry none); half: the half of the section the
+  // student picked, else the only choice, else null (offered in both: not decided yet);
+  // effective: the half its units load, from the sections it uses (sectionsOf), so the term's
+  // H1/H2 load always adds up. null half/effective means full term.
+  function halfOf(it, cat, term) {
+    const off = offeringOf(it, cat, term), uses = sectionsOf(it, cat, term);
+    if (!off) return { half: null, choices: [], effective: null };
+    const halves = [...new Set(uses.flatMap(u => u.comp.sections.map(s => s.half)).filter(Boolean))].sort();
+    const choices = halves.length ? halves : off.half ? [off.half] : [];
+    const picked = uses.find(u => u.picked && u.section.half);
+    const used = uses.find(u => u.section.half);
+    return { half: picked ? picked.section.half : choices.length === 1 ? choices[0] : null, choices,
+      effective: used ? used.section.half : off.half || null };
   }
 
   // Side-by-side lanes for blocks that overlap on the same day (H1 and H2 courses in one slot too).
@@ -72,14 +110,11 @@ const Calendar = (() => {
     const courses = [], blocks = [], untimed = [];
     for (const it of items.filter(x => x.term === term)) {
       const c = it.course && cat.get(it.course), off = c && c.offerings[term];
-      const schedule = (off && off.schedule) || [], comps = schedule.filter(comp => comp.sections.length);
+      const schedule = (off && off.schedule) || [];
       const course = { id: it.id, number: it.number || "TBD", title: it.title, color: courses.length, components: [] };
       const mine = [];
-      for (const comp of comps) {
-        const saved = (it.sections || {})[comp.kind];
-        const found = saved ? comp.sections.find(s => sectionKey(s) === saved) : null;
-        const sec = found || comp.sections[0];
-        course.components.push({ kind: comp.kind, chosen: sectionKey(sec), missing: saved && !found ? saved : null,
+      for (const { comp, section: sec, missing } of sectionsOf(it, cat, term)) {
+        course.components.push({ kind: comp.kind, chosen: sectionKey(sec), missing,
           options: comp.sections.map(s => ({ key: sectionKey(s), label: sectionLabel(s) })) });
         for (const mt of sec.meetings) if (mt.start) for (const day of mt.days)
           mine.push({ id: it.id, number: course.number, title: course.title, kind: comp.kind, label: SHORT[comp.kind] || comp.kind, room: sec.room || "",
@@ -97,7 +132,7 @@ const Calendar = (() => {
     return { days, from, to, courses, blocks, conflicts, untimed };
   }
 
-  return { layout, sectionKey, sectionLabel, clock };
+  return { layout, sectionsOf, halfOf, sectionKey, sectionLabel, clock };
 })();
 
 if (typeof module !== "undefined") module.exports = Calendar;

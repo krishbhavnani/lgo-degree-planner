@@ -52,7 +52,7 @@ function renderSchedule(){
       ${c.components.map(k=>`<div class="sc-comp"><span class="sc-kind">${esc(k.kind)}</span>${k.options.length>1
         ?`<select data-id="${esc(c.id)}" data-kind="${esc(k.kind)}">${k.options.map(o=>`<option value="${esc(o.key)}" ${o.key===k.chosen?'selected':''}>${esc(o.label)}</option>`).join("")}</select>`
         :`<span>${esc(k.options[0].label)}</span>`}
-        ${k.missing?`<div class="sc-missing">The section you picked (${esc(k.missing)}) isn't listed any more, so the first one is shown.</div>`:''}</div>`).join("")}
+        ${k.missing?`<div class="sc-missing">The section you picked (${esc(k.missing)}) isn't listed any more, so the default one is shown.</div>`:''}</div>`).join("")}
     </div>`).join("")
     :`<div class="hint">No course in ${esc(schedTerm)} has meeting times.</div>`;
 
