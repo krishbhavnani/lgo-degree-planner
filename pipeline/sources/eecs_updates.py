@@ -17,6 +17,7 @@ Headings can carry extra facts kept for later identity work:
 import re
 
 from .. import config
+from . import catalog
 from .common import strip_tags
 
 SEASONS = {"IAP": 0, "Spring": 1, "Summer": 2, "Fall": 3}
@@ -95,6 +96,68 @@ def _expand_numbers(token):
         else:
             out.append(out[0][:-len(p)] + p)
     return out
+
+
+# ---------------------------------------------------------------------------
+# Schedule text -> the catalog's schedule shape
+# ---------------------------------------------------------------------------
+# EECS writes meeting times by hand: "W11-1, room 32-144", "TR 9:30-11, room 4-237; Recitation
+# F11, room 4-265", "Lecture: Tuesdays 2:30-4, room 37-212 Lab: Thursdays 2:30-4, 32-044",
+# "W7-10pm". Each component's times are rewritten as catalog codes ("TR9.30-11 ( 4-237 )",
+# "W EVE (7-10 PM)") and parsed by the catalog's own parser.
+_LABEL_RE = re.compile(r"\b(Lecture|Lab|Recitation)s?\b:?")   # capitalized: "lectures and recitations" in prose isn't a label
+_DAY_WORD = r"(?:Mon|Tues?|Wednes|Thurs|Fri)days?"
+_DAYS = r"(?:" + _DAY_WORD + r"|[MTWRF]{1,5})"
+_HM = r"\d{1,2}(?:[.:]\d{2})?"
+_TIME_RE = re.compile(r"(?<![\w.])(" + _DAYS + r"(?:\s*/\s*" + _DAYS + r")*)\s*(" + _HM + r"(?:\s*-\s*" + _HM
+                      + r")?)\s*(pm\b)?", re.I)
+_ROOM_RES = (re.compile(r"\broom\s+([\w-]+)", re.I), re.compile(r"\(\s*([\w-]+)\s*\)"),
+             re.compile(r"\b([A-Z]{0,2}\d{1,3}-[A-Z]?\d{2,4}[A-Z]?)\b"))
+
+
+def _day_letters(days):
+    """'Thursdays/Fridays' -> 'RF', 'TR' -> 'TR'."""
+    out = ""
+    for part in re.split(r"\s*/\s*", days):
+        word = part.lower()
+        out += {"mon": "M", "tue": "T", "wed": "W", "thu": "R", "fri": "F"}.get(word[:3], "") \
+            if re.fullmatch(_DAY_WORD, part, re.I) else part.upper()
+    return out
+
+
+def _catalog_section(text):
+    """One component's text as a catalog section ("TR9.30-11 ( 4-237 )"), or None when it names
+    no meeting time."""
+    codes = []
+    for m in _TIME_RE.finditer(text):
+        time = re.sub(r"\s+", "", m.group(2)).replace(":", ".")
+        days = _day_letters(m.group(1))
+        codes.append("%s EVE (%s PM)" % (days, time) if m.group(3) else days + time)
+    if not codes:
+        return None
+    rest = _TIME_RE.sub(" ", text)   # rooms are looked for outside the times ("11-12" isn't a room)
+    room = next((m.group(1) for r in _ROOM_RES for m in [r.search(rest)] if m), None)
+    return ",".join(codes) + (" ( %s )" % room if room else "")
+
+
+def parse_schedule(text):
+    """EECS's schedule text -> [{kind, sections, raw}], the shape catalog.parse_schedule gives.
+    Components split on "Lecture", "Lab" and "Recitation"; text before any label is a Lecture.
+    A component with no time it can read keeps its text in raw and has no sections."""
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if not text:
+        return []
+    parts = _LABEL_RE.split(text)   # [before, kind, body, kind, body, ...]
+    pieces = ([("Lecture", parts[0])] if parts[0].strip(" ;,.") else []) + \
+        [(parts[i], parts[i + 1]) for i in range(1, len(parts), 2)]
+    comps = []
+    for kind, body in pieces:
+        raw = body.strip(" ;,")
+        section = _catalog_section(raw)
+        comp = catalog.parse_component(kind, section) if section else {"kind": kind, "sections": []}
+        comp["raw"] = raw
+        comps.append(comp)
+    return comps
 
 
 def parse_fragment(fragment_html, term, page_url, page_key):

@@ -7,7 +7,7 @@ import unittest
 import scrape
 from pipeline import config
 from pipeline.fetch import FetchResult
-from pipeline.sources import action_learning, catalog_index, design, eecs_updates, evals
+from pipeline.sources import action_learning, catalog, catalog_index, design, eecs_updates, evals
 
 
 def ok(body, url="https://example.mit.edu/"):
@@ -326,6 +326,49 @@ class EvalsTest(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class EecsScheduleTest(unittest.TestCase):
+    """EECS's hand-written schedules, parsed into the catalog's schedule shape."""
+
+    def meetings(self, text):
+        """[(kind, [(days, start, end)], room)] for each component's first section."""
+        out = []
+        for comp in eecs_updates.parse_schedule(text):
+            s = comp["sections"][0] if comp["sections"] else {"meetings": [], "room": None}
+            out.append((comp["kind"], [("/".join(m["days"]), m["start"], m["end"]) for m in s["meetings"]], s["room"]))
+        return out
+
+    def test_examples(self):
+        cases = {
+            "W11-1, room 32-144": [("Lecture", [("Wed", "11:00", "13:00")], "32-144")],              # 6.S978
+            "MW 11-12:30, room 4-270": [("Lecture", [("Mon/Wed", "11:00", "12:30")], "4-270")],
+            "TR11-12.30, room 56-114": [("Lecture", [("Tue/Thu", "11:00", "12:30")], "56-114")],
+            "Lecture: TR1-2.30 (24-121)": [("Lecture", [("Tue/Thu", "13:00", "14:30")], "24-121")],
+            "Lecture: W1-4, Lab: F12-1.30": [("Lecture", [("Wed", "13:00", "16:00")], None),
+                                             ("Lab", [("Fri", "12:00", "13:30")], None)],
+            "W7-10pm, room 36-144": [("Lecture", [("Wed", "19:00", "22:00")], "36-144")],            # 6.S952
+            "Lecture: Tuesdays 2:30-4, room 37-212 Lab: Thursdays 2:30-4, 32-044":                     # 6.S950
+                [("Lecture", [("Tue", "14:30", "16:00")], "37-212"), ("Lab", [("Thu", "14:30", "16:00")], "32-044")],
+            "TR 9:30-11, room 4-237; Recitation F11, room 4-265":                                      # 6.S964
+                [("Lecture", [("Tue/Thu", "09:30", "11:00")], "4-237"), ("Recitation", [("Fri", "11:00", "12:00")], "4-265")],
+            "Thursdays/Fridays 1-2:30, room 24-115": [("Lecture", [("Thu/Fri", "13:00", "14:30")], "24-115")],  # 6.S980
+        }
+        for text, expected in cases.items():
+            self.assertEqual(self.meetings(text), expected, text)
+
+    def test_a_note_keeps_its_text(self):
+        text = ("S102/S180 meet together TR3-5, room 56-114. Students in S102 should also go to "
+                "6.102 lectures and recitations.")
+        [comp] = eecs_updates.parse_schedule(text)
+        self.assertEqual(self.meetings(text), [("Lecture", [("Tue/Thu", "15:00", "17:00")], "56-114")])
+        self.assertEqual(comp["raw"], text)   # the rest of the note isn't lost
+
+    def test_text_without_a_time_has_no_sections_and_keeps_its_text(self):
+        self.assertEqual(eecs_updates.parse_schedule("Time TBA, see the class site"),
+                         [{"kind": "Lecture", "sections": [], "raw": "Time TBA, see the class site"}])
+        self.assertEqual(catalog.schedule_summary(eecs_updates.parse_schedule("TBA")), "Lecture: TBA")
+        self.assertEqual(eecs_updates.parse_schedule(""), [])
+
+
 class PublishHelpersTest(unittest.TestCase):
     def test_units(self):
         self.assertEqual(scrape._units("3–0–9")[2], 12)
@@ -334,12 +377,12 @@ class PublishHelpersTest(unittest.TestCase):
         self.assertEqual(scrape._units("12")[2], 12)
         self.assertEqual(scrape._units(None)[2], None)
 
-    def test_pretty_schedule(self):
-        self.assertEqual(scrape.pretty_schedule("W11-1, room 32-144"),
-                         "Lecture: Wed 11:00–13:00 (32-144)")
-        self.assertEqual(scrape.pretty_schedule("W7-10pm, room 36-144"),
-                         "Lecture: Wed 19:00–22:00 (36-144)")
-        self.assertEqual(scrape.pretty_schedule("Thursdays 1-2:30"), "Thursdays 1-2:30")
+    def test_special_subject_schedule_is_parsed_like_the_catalog(self):
+        rec = {"numbers": ["6.S978"], "title": "Engineering AI", "term": "Fall 2026",
+               "schedule_raw": "W11-1, room 32-144"}
+        c = scrape.special_subject_course(rec, [])
+        self.assertEqual(c["schedule"][0]["sections"][0]["code"], "W11-1")
+        self.assertEqual(c["schedule_summary"], "Lecture: Wed 11:00–13:00")
 
     def test_clean_instructors_and_area(self):
         self.assertEqual(scrape.clean_instructors("Nir N. Shavit (EECS) Alex Matveev (Outside)"),

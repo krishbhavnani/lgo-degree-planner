@@ -171,27 +171,6 @@ def _units(raw):
     return (m.group(1), empty, int(m.group(1))) if m else (None, empty, None)
 
 
-_SCHED_RE = re.compile(r"^(?:(Lecture|Lab|Recitation):\s*)?([MTWRF]+)\s*(\d{1,2}(?:[.:]\d{2})?)\s*-\s*"
-                       r"(\d{1,2}(?:[.:]\d{2})?)\s*(pm)?\s*(?:,\s*room\s+([\w-]+)|\(([\w-]+)\))?",
-                       re.I)
-
-
-def pretty_schedule(raw):
-    """'W11-1, room 32-144' -> 'Lecture: Wed 11:00–13:00 (32-144)'; anything else stays raw."""
-    raw = (raw or "").strip()
-    m = _SCHED_RE.match(raw)
-    if not m:
-        return raw
-    kind, days, start, end, pm, room1, room2 = m.groups()
-    days = "/".join(catalog.DAY_NAMES.get(d, d) for d in days.upper())
-    out = "%s: %s %s–%s" % (kind or "Lecture", days, catalog.to_24h(start.replace(":", "."), bool(pm)),
-                                            catalog.to_24h(end.replace(":", "."), bool(pm)))
-    if room1 or room2:
-        out += " (%s)" % (room1 or room2)
-    rest = raw[m.end():].strip(" ;,")
-    return out + (" | " + rest if rest else "")
-
-
 def clean_instructors(raw):
     """'Omar Khattab (EECS) Alex Matveev (Outside lecturer)' -> 'Omar Khattab, Alex Matveev'."""
     names = re.findall(r"\s*([^()]+?)\s*\([^)]*\)", raw or "")
@@ -216,6 +195,7 @@ def special_subject_course(rec, index_records, areas=()):
     number = nums[-1] if paired else nums[0]
     prefix = number.split(".")[0]
     instructor = clean_instructors(rec.get("instructors"))   # EECS lists one set for the term
+    schedule = eecs_updates.parse_schedule(rec.get("schedule_raw"))
     return {
         "number": number, "title": rec["title"], "same_as": [] if paired else nums[1:],
         "department": catalog_index.department_name(prefix, index_records),
@@ -225,7 +205,7 @@ def special_subject_course(rec, index_records, areas=()):
         "prereq_raw": rec.get("prereq_raw", ""),
         "prereq_numbers": dedupe(catalog.NUM_RE.findall(rec.get("prereq_raw", "") or "")),
         "prereqs": [], "units_raw": units_raw, "units": units, "units_total": total,
-        "schedule": [], "schedule_summary": pretty_schedule(rec.get("schedule_raw")),
+        "schedule": schedule, "schedule_summary": catalog.schedule_summary(schedule),
         "description": rec.get("description", ""),
         "instructors": {"": instructor} if instructor else {},
         "source_page": rec.get("_page") or (rec.get("_src") or {}).get("page"),

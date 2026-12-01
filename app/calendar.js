@@ -11,8 +11,9 @@
 //     blocks  one per meeting per day: {id, number, kind, label, room, day, start, end, half,
 //             color, lane, lanes, conflict}
 //     conflicts  [{text}] ("15.401 Lec overlaps 6.7900 Lec, Tue/Thu 10:00–11:30")
-//     untimed the term's other items: {id, number, title} (TBA, special subjects, terms MIT
-//             hasn't posted times for, placeholders)
+//     untimed the term's other items: {id, number, title, note} (TBA, times that couldn't be
+//             read, terms MIT hasn't posted times for, placeholders); note is the schedule's
+//             own text when it has one ("TBA", "see the class site")
 //   Calendar.clock(minutes)  "10:00"
 //   Calendar.sectionKey(section)  what a saved choice stores: the section's code, plus its own
 //     dates when it has any (one course can run TR10-11.30 in each half of the term)
@@ -71,7 +72,7 @@ const Calendar = (() => {
     const courses = [], blocks = [], untimed = [];
     for (const it of items.filter(x => x.term === term)) {
       const c = it.course && cat.get(it.course), off = c && c.offerings[term];
-      const comps = ((off && off.schedule) || []).filter(comp => comp.sections.length);
+      const schedule = (off && off.schedule) || [], comps = schedule.filter(comp => comp.sections.length);
       const course = { id: it.id, number: it.number || "TBD", title: it.title, color: courses.length, components: [] };
       const mine = [];
       for (const comp of comps) {
@@ -86,7 +87,7 @@ const Calendar = (() => {
             lane: 0, lanes: 1, conflict: false });
       }
       if (mine.length) { courses.push(course); blocks.push(...mine); }
-      else untimed.push({ id: it.id, number: course.number, title: it.title });
+      else untimed.push({ id: it.id, number: course.number, title: it.title, note: schedule.map(comp => comp.raw).filter(Boolean).join("; ") });
     }
     const conflicts = findConflicts(blocks);
     for (const day of WEEK) assignLanes(blocks.filter(b => b.day === day));

@@ -203,13 +203,15 @@ def observe(ctx):
             "offerings": {},
         }
         rec = special_by_num.get(n) if row.get("is_special") else None
-        if rec:   # EECS subject-update course: one listed offering in the term it names
+        if rec:   # EECS subject-update course: one listed offering in the term it names, and
+            # its schedule is that term's (whichever terms the catalog lists now)
             course["aliases"] = list(rec.get("was") or [])
+            season = terms.season(rec["term"])
             course["offerings"][rec["term"]] = {
                 "status": "listed", "title": topic, "units": _units(row),
-                "half": None, "instructor": _instructor(row, rec["term"].split()[0]),
-                "schedule_summary": row.get("schedule_summary") if rec["term"] in listed else None,
-                "schedule": None, "date_note": None}
+                "half": None, "instructor": _instructor(row, season),
+                "schedule_summary": row.get("schedule_summary") or None,
+                "schedule": schedule_for(row.get("schedule"), season), "date_note": None}
         else:
             this, nxt = _statuses(row, special)
             for season in row.get("terms") or []:

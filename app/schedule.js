@@ -49,7 +49,7 @@ function renderSchedule(){
     </div></div>`;
 
   document.getElementById("sched-untimed").innerHTML=L.untimed.length?
-    `<h4>No meeting times listed</h4><ul>${L.untimed.map(u=>`<li><b>${esc(u.number)}</b> ${esc(u.title)}</li>`).join("")}</ul>`:"";
+    `<h4>No meeting times listed</h4><ul>${L.untimed.map(u=>`<li><b>${esc(u.number)}</b> ${esc(u.title)}${u.note?` <span class="hint">· ${esc(u.note)}</span>`:''}</li>`).join("")}</ul>`:"";
 }
 document.getElementById("sched-term").addEventListener("change",e=>{schedTerm=e.target.value; renderSchedule();});
 document.getElementById("sched-courses").addEventListener("change",e=>{

@@ -146,6 +146,19 @@ class ObserveTest(unittest.TestCase):
         self.assertEqual(list(obs["6.S978~engineering-ai"]["offerings"]), ["Fall 2026"])
         self.assertEqual(obs["6.7980"]["aliases"], ["6.S890"])
 
+    def test_eecs_record_keeps_its_terms_schedule_whatever_the_catalog_lists(self):
+        # The catalog has moved on to IAP/Spring 2027; a Fall 2026 EECS record's schedule is
+        # still Fall 2026's.
+        special = [{"numbers": ["6.S978"], "number": "6.S978", "title": "Engineering AI",
+                    "term": "Fall 2026", "was": []}]
+        sched = [catalog.parse_component("Lecture", "W11-1 ( 32-144 )")]
+        rows = [row("6.S978", "Engineering AI", is_special=True, schedule=sched,
+                    schedule_summary=catalog.schedule_summary(sched))]
+        years = dict(YEARS, term="IAP 2027", listed=["IAP 2027", "Spring 2027"])
+        off = cdb.observe(ctx(rows, special=special, years=years))["6.S978~engineering-ai"]["offerings"]["Fall 2026"]
+        self.assertEqual(off["schedule_summary"], "Lecture: Wed 11:00–13:00")
+        self.assertEqual(off["schedule"][0]["sections"][0]["room"], "32-144")
+
     def test_eecs_aags_wording_is_a_note_never_approval(self):
         special = [{"numbers": ["6.S978"], "number": "6.S978", "title": "Engineering AI",
                     "term": "Fall 2026", "was": [],

@@ -96,8 +96,9 @@ Each lecture, recitation and lab is a block with its room, one color per course.
   MIT later drops the section you picked, the first one is shown and the list says so.
 - **Overlaps** are outlined in red and listed above the week. Half-term courses (H1/H2) in
   different halves don't clash.
-- **No meeting times listed:** courses without times (TBA, most special subjects, and terms MIT
-  hasn't posted a schedule for yet) are listed under the week.
+- **No meeting times listed:** courses without times (TBA, terms MIT hasn't posted a schedule for
+  yet, or times written in a way the site can't read, shown as written) are listed under the week.
+  EECS special subjects get their times from the EECS subject-updates page.
 
 ### Your data
 

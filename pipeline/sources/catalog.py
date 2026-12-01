@@ -132,8 +132,8 @@ def schedule_summary(comps):
     out = []
     for c in comps:
         secs = c["sections"]
-        if not secs:
-            out.append(c["kind"])
+        if not secs:   # no time it could read: the text as given ("Lecture: TBA")
+            out.append("%s: %s" % (c["kind"], c["raw"]) if c.get("raw") else c["kind"])
             continue
         more = " (+%d more section%s)" % (len(secs) - 1, "s" if len(secs) > 2 else "") if len(secs) > 1 else ""
         out.append("%s: %s%s" % (c["kind"], _when(secs[0]), more))

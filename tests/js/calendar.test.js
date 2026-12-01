@@ -21,7 +21,7 @@ const db = {
     course("6.7900", [{ kind: "Lecture", sections: [sec("TR10-11.30", [mt(["Tue", "Thu"], "10:00", "11:30")], "45-230")] }]),
     course("15.014", [{ kind: "Lecture", sections: [sec("MW10-11.30", [mt(["Mon", "Wed"], "10:00", "11:30")], "E62-250")] }], { half: "H1" }),
     course("15.005", [{ kind: "Lecture", sections: [sec("MW10-11.30", [mt(["Mon", "Wed"], "10:00", "11:30")], "E62-276")] }], { half: "H2" }),
-    course("15.S04", [{ kind: "Lecture", sections: [sec("TBA", [], null)] }]),
+    course("15.S04", [{ kind: "Lecture", sections: [sec("TBA", [], null)], raw: "TBA" }]),
     course("15.THG", null),
   ],
 };
@@ -73,7 +73,7 @@ test("half-term courses in different halves don't conflict; a full-term course c
 test("courses without meeting times are listed, not drawn; the grid fits the courses shown", () => {
   const res = week(item("15.401"), item("15.S04"), item("15.THG"), { id: "ph", course: null, number: "", title: "MBA Elective placeholder", term: T },
     item("6.7900", { term: "Fall 2027" }));
-  assert.deepEqual(res.untimed.map(u => u.number), ["15.S04", "15.THG", "TBD"]);
+  assert.deepEqual(res.untimed.map(u => [u.number, u.note]), [["15.S04", "TBA"], ["15.THG", ""], ["TBD", ""]]);
   assert.deepEqual(res.courses.map(c => c.number), ["15.401"]);   // other terms aren't shown
   assert.deepEqual([res.days, res.from, res.to], [["Mon", "Tue", "Wed", "Thu", "Fri"], 480, 1080]);
 });
