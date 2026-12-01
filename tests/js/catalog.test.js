@@ -107,19 +107,22 @@ test("titles and offerings by term", () => {
   assert.equal(cat.get("nope"), null);
 });
 
-test("EECS's AAGS wording reads 'Needs approval' and makes a course claimable; approval doesn't", () => {
+test("an AAGS designation from the EECS Subject Updates reads Approved; only unapproved special subjects are claimable", () => {
   const db2 = JSON.parse(JSON.stringify(db));
   db2.courses.push({ id: "6.S978~engineering-ai", number: "6.S978", kind: "special", title: "Engineering AI", department: "Course 6 — EECS",
-    designations: { aags_note: { text: "AUS, AAGS in Computer Systems", source: "EECS subject updates", scope: "Fall 2026" } },
+    designations: { aags: { value: "Approved", source: "EECS subject updates", scope: "Fall 2026", text: "AUS, AAGS in Computer Systems" } },
     offerings: { "Fall 2026": off("listed") } });
   const c2 = Catalog.load(db2, NOV2);
   const r = c2.row(c2.get("6.S978~engineering-ai"));
-  assert.deepEqual([r.aags, r.aags_note], ["Needs approval", "AUS, AAGS in Computer Systems"]);
-  assert.equal(c2.info("6.S978~engineering-ai").aags, "Needs approval");     // not "Approved…": rules won't count it
-  assert.equal(c2.claimable("6.S978~engineering-ai"), true);
-  assert.equal(c2.claimable("15.S04~special-seminar-in-management"), true);   // any special subject
-  assert.equal(c2.claimable("6.5060"), false);                                  // already approved
-  assert.equal(c2.claimable("6.1220"), false);                                  // regular, no EECS wording
+  assert.deepEqual([r.aags, r.aags_source], ["Approved", 'EECS subject updates, Fall 2026: "AUS, AAGS in Computer Systems"']);
+  assert.equal(c2.row(c2.get("6.5060")).aags_source, "On the EECS AAGS list");
+  assert.equal(c2.row(c2.get("6.1220")).aags_source, null);
+  assert.deepEqual(Catalog.AAGS_FILTER.map(([, label]) => label), ["AAGS approved", "Not approved"]);
+  assert.equal(c2.info("6.S978~engineering-ai").aags, "Approved");           // the rules count it
+  assert.equal(c2.claimable("6.S978~engineering-ai"), false);                  // approved: nothing to claim
+  assert.equal(c2.claimable("15.S04~special-seminar-in-management"), true);   // any other special subject
+  assert.equal(c2.claimable("6.5060"), false);                                  // regular, approved
+  assert.equal(c2.claimable("6.1220"), false);                                  // regular, not approved
 });
 
 test("Term scope: your remaining terms by default; 'all' or the term itself shows the rest", () => {

@@ -77,6 +77,21 @@ test("a special subject counts toward AAGS only when the student claims it, with
   assert.deepEqual([approved.value, approved.notes], [12, []]);
 });
 
+test("a course the EECS Subject Updates approve counts toward AAGS without a claim", () => {
+  const db = readJson(path.join(GOLDEN, "db.json"));
+  db.courses.push({ id: "6.S978~engineering-ai", number: "6.S978", kind: "special", title: "Engineering AI",
+    department: "Course 6 — EECS", offerings: { "Fall 2026": { status: "listed", units: { total: 12 } } },
+    designations: { aags: { value: "Approved", source: "EECS subject updates", scope: "Fall 2026",
+      text: "AUS, AAGS in Computer Systems and Artificial Intelligence" } } });
+  const cat2 = Catalog.load(db, { today: new Date(2026, 10, 2) });
+  const it = (id, number) => ({ id, course: cat2.resolve(number, "Fall 2026"), number, title: number, units: 12,
+    tags: ["Eng Elective"], term: "Fall 2026", audit: false });
+  const res = Engine.evaluate(program, [it("a", "6.5060"), it("b", "6.5080"), it("c", "6.S978")],
+    key => cat2.get(key) ? cat2.info(key) : {}).requirements.find(r => r.id === "aags");
+  assert.deepEqual([res.value, res.courses, res.met, res.notes], [36, 3, true, []]);
+  assert.ok(res.counted.includes("6.S978"));
+});
+
 test("listMembers names a list's current members in catalog order", () => {
   const nums = ["SCM.C51", "6.C51", "15.C51", "6.C511", "2.C51", "1.C53", "15.C51"];
   assert.deepEqual(Engine.listMembers(program, "c51_modules", nums, info), ["2.C51", "6.C511", "15.C51", "SCM.C51"]);

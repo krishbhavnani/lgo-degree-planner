@@ -36,10 +36,13 @@ description, and:
   | ~ | Likely offered: usually offered then, but MIT hasn't posted that term's schedule yet |
   | ? | Check with the department: offered irregularly |
 
-- **AAGS** status, taken only from the EECS AAGS list: every course on the list shows **"AAGS ✓"**
-  (whether it's offered is the *Your terms* column's job). EECS special subjects whose EECS page says
-  "AAGS in …" but that aren't on the list show **"AAGS ? needs approval"**: you decide whether to count
-  them (see Plan). The AAGS filter has three choices: AAGS approved, Needs approval, Not approved.
+- **AAGS** status: **"AAGS ✓"** for every course on the official
+  [EECS AAGS list](https://eecsis.mit.edu/degree_requirements.pcgi?program=AAGS), and for every
+  course the [EECS Subject Updates](https://www.eecs.mit.edu/academics/subject-updates/) list as
+  satisfying AAGS (with or without a concentration). EECS's educational officers confirmed in
+  December 2026 that both count toward LGO's AAGS units; the official list is updated by hand and
+  lags the updates. Whether it's offered is the *Your terms* column's job. The AAGS filter has two
+  choices: AAGS approved, Not approved.
 - **Workload:** average weekly hours in and out of class from MIT subject evaluations, with a
   Light → Very Heavy label (about 360 courses). *Eval match* flags when the evaluation was for a
   different instructor; `*` marks fewer than 5 responses.
@@ -71,8 +74,7 @@ show only them with *★ Starred only*, and download them with *Export starred (
   explains them). Pick which requirement it counts toward (one
   category per course), toggle **LGO Design**, change its units, move it (drag it to another term,
   or use its term menu), or mark it **audit** (shown, not counted). Courses in *Unassigned* don't count until you place them.
-- **AAGS on your own call.** A special subject (or a course EECS describes as AAGS but that isn't
-  on the list) has a **"+ AAGS?"** toggle. Turn it on to count the course toward the AAGS core; it's
+- **AAGS on your own call.** A special subject that isn't approved has a **"+ AAGS?"** toggle. Turn it on to count the course toward the AAGS core; it's
   marked *AAGS (your call)*, and the AAGS requirement reminds you to get it approved.
 - **Terms** show their total units and flag anything over **72 units**. Terms with half-term courses
   also show the load in each half (H1 / H2).

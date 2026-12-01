@@ -57,6 +57,8 @@ const Catalog = (() => {
     not_projected: { symbol: "", label: "No data", tip: "MIT hasn't published schedules this far ahead." },
   };
   const badge = code => ({ code, ...LEGEND[code] });
+  // Browse's AAGS filter: the labels aagsLabel gives an AAGS department's courses.
+  const AAGS_FILTER = [["Approved", "AAGS approved"], ["Not approved", "Not approved"]];
   const AVAILABLE = new Set(["listed", "expected", "unverified"]);
 
   // `today` sets "now". meta.current_term is a different thing: the term MIT's online catalog
@@ -102,17 +104,18 @@ const Catalog = (() => {
       const d = c.designations || {};
       return { aags: aagsLabel(c), design: d.design ? d.design.value : null, department: c.department };
     }
-    // On the AAGS list: "Approved" (only listed courses carry the designation, so its presence
+    // AAGS: "Approved" when the course has an aags designation (the official AAGS list, or the
+    // EECS Subject Updates saying it satisfies AAGS; the pipeline decides which, so its presence
     // is enough; older data stored one of three "Approved-..." values, which all read as this).
-    // EECS's "Satisfies: AAGS in ..." wording on a subject that isn't on the AAGS list reads
-    // "Needs approval": the student decides whether to count it (never automatic).
     const aagsLabel = c => (c.designations && c.designations.aags) ? "Approved"
-      : (c.designations && c.designations.aags_note) ? "Needs approval"
       : aagsDepts.has(c.department) ? "Not approved" : "N/A";
-    // Courses a student may count toward AAGS on their own call: special subjects and courses
-    // with EECS's AAGS wording, unless already on the AAGS list.
+    // Where an approval comes from, for the badge's tooltip.
+    const aagsSource = a => a.source === "EECS subject updates" ? `EECS subject updates, ${a.scope}: "${a.text}"`
+      : "On the EECS AAGS list";
+    // Courses a student may count toward AAGS on their own call: special subjects (their topic
+    // changes each term), unless already approved.
     const claimable = id => { const c = get(id), d = (c && c.designations) || {};
-      return !!c && !d.aags && (c.kind === "special" || !!d.aags_note); };
+      return !!c && !d.aags && c.kind === "special"; };
 
     function status(id, term) {
       const k = termKey(term);
@@ -189,7 +192,7 @@ const Catalog = (() => {
         prereq_raw: c.prereq_raw || "",
         prereqs: (c.prereq_numbers || []).map(n => ({ number: n, name: (byNumber(n)[0] || {}).title || "" })),
         units_raw: u.raw || (u.kind === "arranged" ? "arranged" : ""), units_total: u.total ?? null,
-        aags: aagsLabel(c), aags_note: d.aags_note ? d.aags_note.text : null,
+        aags: aagsLabel(c), aags_source: d.aags ? aagsSource(d.aags) : null,
         design_approved: d.design ? d.design.value : null,
         action_learning: al ? al.code : null, al_term: al ? al.term : null, al_name: al ? al.name : null,
         eval_hours_in: ev.hours_in ?? null, eval_hours_out: ev.hours_out ?? null, eval_responses: ev.responses ?? null,
@@ -202,7 +205,7 @@ const Catalog = (() => {
     return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, addable, isPastTracked, tracked, coverage, claimable, row, remaining, termsSummary, inScope, byTerm, termKey };
   }
 
-  return { load, LEGEND, termKey, termOn, shortTerm, mitCompare };
+  return { load, LEGEND, AAGS_FILTER, termKey, termOn, shortTerm, mitCompare };
 })();
 
 if (typeof module !== "undefined") module.exports = Catalog;

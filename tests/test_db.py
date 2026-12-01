@@ -159,25 +159,34 @@ class ObserveTest(unittest.TestCase):
         self.assertEqual(off["schedule_summary"], "Lecture: Wed 11:00–13:00")
         self.assertEqual(off["schedule"][0]["sections"][0]["room"], "32-144")
 
-    def test_eecs_aags_wording_is_a_note_never_approval(self):
+    def test_eecs_subject_updates_saying_aags_count_as_aags(self):
         special = [{"numbers": ["6.S978"], "number": "6.S978", "title": "Engineering AI",
                     "term": "Fall 2026", "was": [],
-                    "satisfies": "AUS, AAGS in Computer Systems and Artificial Intelligence"},
+                    "satisfies": "AUS, AAGS in Artificial Intelligence"},
                    {"numbers": ["6.S950"], "number": "6.S950", "title": "Agency with AI",
                     "term": "Fall 2026", "was": [], "satisfies": "EECS elective"}]
         rows = [row("6.S978", "Engineering AI", is_special=True),
                 row("6.S950", "Agency with AI", is_special=True)]
         obs = cdb.observe(ctx(rows, special=special))
-        d = obs["6.S978~engineering-ai"]["designations"]
-        self.assertNotIn("aags", d)
-        self.assertEqual(d["aags_note"]["text"],
-                         "AUS, AAGS in Computer Systems and Artificial Intelligence")
-        self.assertNotIn("aags_note", obs["6.S950~agency-with-ai"]["designations"])
-        # A course already on the AAGS list needs no note.
+        self.assertEqual(obs["6.S978~engineering-ai"]["designations"]["aags"],
+                         {"value": "Approved", "source": "EECS subject updates", "scope": "Fall 2026",
+                          "text": "AUS, AAGS in Artificial Intelligence"})
+        self.assertNotIn("aags", obs["6.S950~agency-with-ai"]["designations"])
+        # On the official AAGS list too: the list's designation wins.
         rows = [row("6.S978", "Engineering AI", is_special=True, aags="Approved")]
         d = cdb.observe(ctx(rows, special=special[:1]))["6.S978~engineering-ai"]["designations"]
-        self.assertIn("aags", d)
-        self.assertNotIn("aags_note", d)
+        self.assertEqual(d["aags"]["source"], "EECS AAGS list")
+
+    def test_aags_limited_to_named_numbers_of_a_cross_listing(self):
+        text = "II; 6-3 Computers & Society track; (for 14.C896 only) AAGS in Artificial Intelligence"
+        special = [{"numbers": ["14.C396", "14.C896"], "number": "14.C396", "title": "AI Policy",
+                    "term": "Spring 2027", "was": [], "satisfies": text}]
+        obs = cdb.observe(ctx([row("14.C396", "AI Policy"), row("14.C896", "AI Policy")],
+                              special=special))
+        self.assertEqual(obs["14.C896"]["designations"]["aags"]["text"], text)
+        self.assertNotIn("aags", obs["14.C396"]["designations"])
+        # The qualifier covers only the item right after it.
+        self.assertTrue(cdb.update_satisfies_aags({"satisfies": "(for 6.3930 only) AUS; AAGS"}, "6.3932"))
 
 
 class UndergraduateTest(unittest.TestCase):

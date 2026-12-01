@@ -88,11 +88,9 @@ function hoursCell(c,v){
 function renderAags(c){
   const a=c.aags||'Not approved';
   // Whether it's offered is the Your terms column's job, so an approved course has one badge.
-  const map={'Approved':['b-blue','AAGS ✓'],'Not approved':['b-none','— not approved'],
-             'N/A':['b-none','—'],'Needs approval':['b-warn','AAGS ? needs approval']};
+  const map={'Approved':['b-blue','AAGS ✓'],'Not approved':['b-none','— not approved'],'N/A':['b-none','—']};
   const [cls,txt]=map[a]||['b-none',a];
-  const tip=c.aags_note?`EECS lists it as: "${c.aags_note}". Not on the AAGS list: you can count it in your plan, but get it approved first.`:'';
-  return `<span class="badge ${cls}" ${tip?`title="${esc(tip)}"`:''}>${esc(txt)}</span>`;
+  return `<span class="badge ${cls}" ${c.aags_source?`title="${esc(c.aags_source)}"`:''}>${esc(txt)}</span>`;
 }
 function renderPrereqs(c){
   if(!c.prereqs || !c.prereqs.length){
@@ -127,7 +125,6 @@ function renderDesc(c){
 
 // ---- build sidebar filters ----------------------------------------------
 function uniq(arr){return [...new Set(arr)].filter(x=>x!=null&&x!=='');}
-const AAGS=[['Approved','AAGS approved'],['Needs approval','Needs approval'],['Not approved','Not approved']];
 const CATS=uniq(COURSES.map(c=>c.category)).sort();
 const DEPTS=uniq(COURSES.map(c=>c.department)).sort(Catalog.mitCompare);
 
@@ -137,7 +134,7 @@ function checkList(host,items,name){
     return `<label><input type="checkbox" data-${name}="${esc(v)}">${esc(label)}</label>`;}).join('');
 }
 checkList('f_dept',DEPTS,'dept');
-checkList('f_aags',AAGS,'aags');
+checkList('f_aags',Catalog.AAGS_FILTER,'aags');
 checkList('f_cat',CATS,'cat');
 
 // column toggles

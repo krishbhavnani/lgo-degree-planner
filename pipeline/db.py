@@ -232,21 +232,39 @@ def observe(ctx):
         for rec2 in (special_by_num.get(x) for x in [n]):
             if rec2 and not rec:   # EECS "(was X)" notes also apply to catalog rows
                 course["aliases"] = list(rec2.get("was") or [])
-        # EECS's "Satisfies: AAGS in ..." is the department's note, not approval (it changes and
-        # is a judgment call): kept so Browse can show "needs approval" and a student can count
-        # the course on their own call. Never an aags designation.
-        note_rec = rec or (special_by_num.get(n) if not special else None)
-        if (note_rec and re.search(r"\bAAGS\b", note_rec.get("satisfies") or "")
-                and "aags" not in course["designations"]):
-            course["designations"]["aags_note"] = {"text": note_rec["satisfies"].strip(),
-                                                   "source": "EECS subject updates",
-                                                   "scope": note_rec["term"]}
+        # A course the EECS Subject Updates list as satisfying AAGS (with or without a
+        # concentration) counts as AAGS: EECS's educational officers confirmed in Dec 2026 that
+        # these are acceptable toward LGO's AAGS units alongside the official AAGS list, which is
+        # updated by hand and lags the updates. The official list's designation wins when both
+        # apply. A catalog special subject that isn't the update's own record reuses its number
+        # for other topics, so only the record itself carries it.
+        update = rec or (special_by_num.get(n) if not special else None)
+        if update and "aags" not in course["designations"] and update_satisfies_aags(update, n):
+            course["designations"]["aags"] = {"value": aags_source.APPROVED,
+                                              "source": "EECS subject updates",
+                                              "scope": update["term"],
+                                              "text": update["satisfies"].strip()}
         if cid not in out:
             out[cid] = course
         if lab_elsewhere:
             lab = _lab_course(row, this_ay, current, ctx)
             out.setdefault(lab["id"], lab)
     return out
+
+
+# "(for 14.C896 only) AAGS in Artificial Intelligence": AAGS for those numbers of the
+# cross-listing only (the qualifier applies to the item right after it).
+_FOR_ONLY_AAGS = re.compile(r"\(for ([^)]*?) only\)\s*AAGS\b")
+
+
+def update_satisfies_aags(update, number):
+    """Whether an EECS subject-update record says `number` satisfies AAGS: "AAGS" as a word in
+    its Satisfies text, unless the text limits AAGS to other numbers of the cross-listing."""
+    text = update.get("satisfies") or ""
+    if not re.search(r"\bAAGS\b", text):
+        return False
+    only = _FOR_ONLY_AAGS.search(text)
+    return not only or number in re.findall(r"\b\w+\.\w+\b", only.group(1))
 
 
 def _lab_course(row, this_ay, current, ctx):
