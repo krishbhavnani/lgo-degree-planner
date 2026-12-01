@@ -62,7 +62,7 @@ for (const major of majors) {
       else if (l.pattern != null) assert.doesNotThrow(() => new RegExp(l.pattern), id);
       else {
         assert.ok(DESIGNATIONS.includes(l.designation), `${id}: designation ${l.designation}`);
-        assert.ok((l.prefix != null) !== (l.value != null), `${id}: needs prefix or value`);
+        assert.ok(l.value != null, `${id}: needs a value`);
       }
     }
     for (const r of p.classify) {

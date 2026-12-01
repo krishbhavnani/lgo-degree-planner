@@ -230,16 +230,14 @@ class InstructorTest(unittest.TestCase):
 
 
 class AagsTest(unittest.TestCase):
-    def test_link_colors(self):
+    def test_every_listed_subject_is_approved_whatever_its_color(self):
         html = ('<a style="color:blue;" href="x?search=6.7900">a</a>'
                 '<a href="x?search=6.5950" style="color:grey;">b</a>'
                 '<a style="color:black;" href="x?search=15.C51">c</a>')
         ex = aags.extract(html)
-        self.assertEqual(ex["records"], [
-            {"number": "15.C51", "status": "Approved-NotInCatalog"},
-            {"number": "6.5950", "status": "Approved-NotThisYear"},
-            {"number": "6.7900", "status": "Approved-Offered"},
-        ])
+        self.assertEqual(ex["records"], [{"number": "15.C51", "status": "Approved"},
+                                         {"number": "6.5950", "status": "Approved"},
+                                         {"number": "6.7900", "status": "Approved"}])
 
 
 class ExtractFileTest(unittest.TestCase):

@@ -36,9 +36,10 @@ description, and:
   | ~ | Likely offered: usually offered then, but MIT hasn't posted that term's schedule yet |
   | ? | Check with the department: offered irregularly |
 
-- **AAGS** status, taken only from the EECS AAGS list. EECS special subjects whose EECS page says
+- **AAGS** status, taken only from the EECS AAGS list: every course on the list shows **"AAGS ✓"**
+  (whether it's offered is the *Your terms* column's job). EECS special subjects whose EECS page says
   "AAGS in …" but that aren't on the list show **"AAGS ? needs approval"**: you decide whether to count
-  them (see Plan).
+  them (see Plan). The AAGS filter has three choices: AAGS approved, Needs approval, Not approved.
 - **Workload:** average weekly hours in and out of class from MIT subject evaluations, with a
   Light → Very Heavy label (about 360 courses). *Eval match* flags when the evaluation was for a
   different instructor; `*` marks fewer than 5 responses.

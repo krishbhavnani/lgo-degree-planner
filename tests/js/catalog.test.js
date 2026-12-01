@@ -84,7 +84,8 @@ test("a special subject's number resolves to the topic running that term", () =>
 });
 
 test("what the rules read about a course", () => {
-  assert.deepEqual(cat.info("6.5060"), { aags: "Approved-Offered", design: null, department: "Course 6 — EECS" });
+  // On the AAGS list: "Approved" (this fixture holds an older stored value, which reads the same).
+  assert.deepEqual(cat.info("6.5060"), { aags: "Approved", design: null, department: "Course 6 — EECS" });
   assert.equal(cat.info("6.1220").aags, "Not approved");          // AAGS department, not on the list
   assert.equal(cat.info("15.005").aags, "N/A");                    // not a department the list covers
   assert.equal(cat.info("15.S04~generative-ai-lab").design, "approved");

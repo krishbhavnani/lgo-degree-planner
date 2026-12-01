@@ -78,8 +78,8 @@ function hoursCell(c,v){
 }
 function renderAags(c){
   const a=c.aags||'Not approved';
-  const map={'Approved-Offered':['b-blue','AAGS ✓ offered'],'Approved-NotThisYear':['b-grey','AAGS ✓ (not this yr)'],
-             'Approved-NotInCatalog':['b-grey','AAGS ✓ (not in catalog)'],'Not approved':['b-none','— not approved'],
+  // Whether it's offered is the Your terms column's job, so an approved course has one badge.
+  const map={'Approved':['b-blue','AAGS ✓'],'Not approved':['b-none','— not approved'],
              'N/A':['b-none','—'],'Needs approval':['b-warn','AAGS ? needs approval']};
   const [cls,txt]=map[a]||['b-none',a];
   const tip=c.aags_note?`EECS lists it as: "${c.aags_note}". Not on the AAGS list: you can count it in your plan, but get it approved first.`:'';
@@ -118,13 +118,14 @@ function renderDesc(c){
 
 // ---- build sidebar filters ----------------------------------------------
 function uniq(arr){return [...new Set(arr)].filter(x=>x!=null&&x!=='');}
-const AAGS=['Approved-Offered','Approved-NotThisYear','Approved-NotInCatalog','Needs approval','Not approved'];
+const AAGS=[['Approved','AAGS approved'],['Needs approval','Needs approval'],['Not approved','Not approved']];
 const CATS=uniq(COURSES.map(c=>c.category)).sort();
 const DEPTS=uniq(COURSES.map(c=>c.department)).sort(Catalog.mitCompare);
 
+// items: values, or [value, label] pairs.
 function checkList(host,items,name){
-  document.getElementById(host).innerHTML=items.map(v=>
-    `<label><input type="checkbox" data-${name}="${esc(v)}">${esc(v)}</label>`).join('');
+  document.getElementById(host).innerHTML=items.map(x=>{const [v,label]=Array.isArray(x)?x:[x,x];
+    return `<label><input type="checkbox" data-${name}="${esc(v)}">${esc(label)}</label>`;}).join('');
 }
 checkList('f_dept',DEPTS,'dept');
 checkList('f_aags',AAGS,'aags');

@@ -97,9 +97,11 @@ const Catalog = (() => {
       const d = c.designations || {};
       return { aags: aagsLabel(c), design: d.design ? d.design.value : null, department: c.department };
     }
+    // On the AAGS list: "Approved" (only listed courses carry the designation, so its presence
+    // is enough; older data stored one of three "Approved-..." values, which all read as this).
     // EECS's "Satisfies: AAGS in ..." wording on a subject that isn't on the AAGS list reads
     // "Needs approval": the student decides whether to count it (never automatic).
-    const aagsLabel = c => (c.designations && c.designations.aags) ? c.designations.aags.value
+    const aagsLabel = c => (c.designations && c.designations.aags) ? "Approved"
       : (c.designations && c.designations.aags_note) ? "Needs approval"
       : aagsDepts.has(c.department) ? "Not approved" : "N/A";
     // Courses a student may count toward AAGS on their own call: special subjects and courses

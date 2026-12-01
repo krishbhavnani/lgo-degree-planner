@@ -57,10 +57,7 @@ const Engine = (() => {
     if (!l) throw new Error("unknown list: " + listId);
     if (Array.isArray(l)) return l.includes(number);
     if (l.pattern != null) return new RegExp(l.pattern).test(number) && !(l.except || []).includes(number);
-    if (l.designation) {
-      const v = (infoOf() || {})[l.designation];
-      return l.prefix != null ? String(v || "").startsWith(l.prefix) : v === l.value;
-    }
+    if (l.designation) return (infoOf() || {})[l.designation] === l.value;
     throw new Error("list " + listId + " has no numbers, pattern or designation");
   }
 

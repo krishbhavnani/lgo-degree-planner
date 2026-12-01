@@ -26,7 +26,7 @@ import os
 import re
 
 from . import identity, terms
-from .sources import catalog
+from .sources import aags as aags_source, catalog
 
 # Format 2: a schedule component lists every section (format 1 kept only the first time code).
 FORMAT = 2
@@ -275,7 +275,7 @@ def _lab_course(row, this_ay, current, ctx):
 
 def _designations(row, special, topic, ctx, this_ay, lab=True, aags=True, design=True):
     d = {}
-    if aags and row.get("aags") and row["aags"].startswith("Approved"):
+    if aags and row.get("aags") == aags_source.APPROVED:
         d["aags"] = {"value": row["aags"], "source": "EECS AAGS list", "scope": this_ay}
     dz = row.get("design_approved") if design else None
     if dz and special:

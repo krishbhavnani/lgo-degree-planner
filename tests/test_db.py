@@ -174,7 +174,7 @@ class ObserveTest(unittest.TestCase):
                          "AUS, AAGS in Computer Systems and Artificial Intelligence")
         self.assertNotIn("aags_note", obs["6.S950~agency-with-ai"]["designations"])
         # A course already on the AAGS list needs no note.
-        rows = [row("6.S978", "Engineering AI", is_special=True, aags="Approved-Offered")]
+        rows = [row("6.S978", "Engineering AI", is_special=True, aags="Approved")]
         d = cdb.observe(ctx(rows, special=special[:1]))["6.S978~engineering-ai"]["designations"]
         self.assertIn("aags", d)
         self.assertNotIn("aags_note", d)
