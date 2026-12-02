@@ -2,7 +2,10 @@
 // lookup. No DOM and no globals, so the same file runs in the page (<script>) and in node (tests).
 //
 //   resolve(base, major)        one program: the major's entries placed at the {"program": true}
-//                               markers in the base (lgo.json); lists and bundles merged
+//                               markers in the base (lgo.json); lists and bundles merged. The
+//                               base's major_requirements (every major has them) go at the
+//                               major's {"shared": true} marker, and all of the major's
+//                               requirements are grouped under its name (major.major).
 //   termLabels(program, year)   ["Summer 2026", "Fall 2026", ...] for a plan starting in `year`
 //   classify(program, number, courseInfo)          default category for a newly added course
 //   evaluate(program, items, courseInfo, targets, known)  {requirements, terms}
@@ -15,15 +18,15 @@
 const Engine = (() => {
   const UNASSIGNED = "Unassigned";
 
-  // Base entries in order, with the major's entries where the base has {"program": true}
-  // (or at the end if it has no marker).
-  function placeAt(base, major) {
+  // Entries in order, with `inner` where `outer` has the marker {[key]: true} (or at the end if
+  // it has none).
+  function placeAt(outer, inner, key = "program") {
     const out = [];
     let placed = false;
-    for (const x of base || []) {
-      if (x && x.program) { out.push(...(major || [])); placed = true; } else out.push(x);
+    for (const x of outer || []) {
+      if (x && x[key]) { out.push(...(inner || [])); placed = true; } else out.push(x);
     }
-    if (!placed) out.push(...(major || []));
+    if (!placed) out.push(...(inner || []));
     return out;
   }
 
@@ -38,7 +41,8 @@ const Engine = (() => {
       lists: { ...base.lists, ...major.lists },
       classify: placeAt(base.classify, major.classify),
       bundles: [...(base.bundles || []), ...(major.bundles || [])],
-      requirements: placeAt(base.requirements, major.requirements),
+      requirements: placeAt(base.requirements, placeAt(major.requirements, base.major_requirements, "shared")
+        .map(r => ({ ...r, group: major.major }))),
       base_plan: base.base_plan || [],
     };
   }

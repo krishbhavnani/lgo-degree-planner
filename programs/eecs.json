@@ -2,25 +2,23 @@
   "id": "eecs",
   "extends": "lgo",
   "name": "EECS SM (LGO)",
+  "major": "EECS",
   "source": "LGO EECS handbook section and EECS AAGS list; Krish's Excel model (2026-06)",
   "status": "draft",
   "verified_by": null,
 
   "categories": [
-    {"id": "LGO Required Eng", "kind": "primary", "style": "lgo"},
-    {"id": "Eng Elective",     "kind": "primary", "style": "elec"}
+    {"id": "Eng Elective", "kind": "primary", "style": "elec"}
   ],
 
   "lists": {
     "aags": {"designation": "aags", "value": "Approved",
              "claimable": true, "claim_label": "AAGS",
              "claim_note": "Counted toward AAGS on your own call: {courses}. Get approval from the EECS graduate office before you rely on it."},
-    "c51_modules": {"pattern": "^[0-9A-Z]+\\.C51\\d*$", "except": ["6.C51"]},
-    "lgo_required_eng": ["15.066", "15.087"]
+    "c51_modules": {"pattern": "^[0-9A-Z]+\\.C51\\d*$", "except": ["6.C51"]}
   },
 
   "classify": [
-    {"if": {"in": "lgo_required_eng"},        "then": "LGO Required Eng"},
     {"if": {"in": "c51_modules"},             "then": "Eng Elective"},
     {"if": {"dept": ["Course 6", "Course 2"]}, "then": "Eng Elective"}
   ],
@@ -36,13 +34,13 @@
   ],
 
   "requirements": [
-    {"id": "aags", "group": "EECS", "label": "AAGS Core (3 AAGS courses)", "type": "from_set",
+    {"id": "aags", "label": "AAGS Core (3 AAGS courses)", "type": "from_set",
      "pool": ["Eng Elective", "LGO Required Eng"], "exclude": ["LGO Required Eng"], "list": "aags", "bundles": ["c51"],
      "min_units": 36, "min_courses": 3},
-    {"id": "eng_lgo",   "group": "EECS", "label": "LGO Required Eng", "type": "sum", "pool": ["LGO Required Eng"], "min_units": 24},
-    {"id": "eng_elec",  "group": "EECS", "label": "Eng Electives (beyond AAGS core)", "type": "sum", "pool": ["Eng Elective"],
+    {"shared": true},
+    {"id": "eng_elec",  "label": "Eng Electives (beyond AAGS core)", "type": "sum", "pool": ["Eng Elective"],
      "exclude_claimed": "aags", "min_units": 6},
-    {"id": "eng_total", "group": "EECS", "label": "EECS Total Coursework", "type": "sum", "pool": ["LGO Required Eng", "Eng Elective"],
+    {"id": "eng_total", "label": "EECS Total Coursework", "type": "sum", "pool": ["LGO Required Eng", "Eng Elective"],
      "min_units": 66, "headline": true}
   ]
 }

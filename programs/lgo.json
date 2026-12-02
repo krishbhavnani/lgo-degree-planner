@@ -28,6 +28,7 @@
     {"id": "MBA Core",         "kind": "primary", "style": "core"},
     {"id": "LGO Required MBA", "kind": "primary", "style": "lgo"},
     {"id": "MBA Elective",     "kind": "primary", "style": "elec"},
+    {"id": "LGO Required Eng", "kind": "primary", "style": "lgo"},
     {"program": true},
     {"id": "Thesis",           "kind": "special", "style": "thesis"},
     {"id": "Python",           "kind": "special", "style": "python"},
@@ -39,7 +40,8 @@
     "lgo_required_mba": ["15.316", "15.317", "15.761", "15.876", "15.S21", "15.086", "15.792", "15.766", "15.S23", "15.794", "15.769"],
     "python": {"pattern": "^6\\.S090"},
     "thesis": {"pattern": "THG"},
-    "design_approved": {"designation": "design", "value": "approved"}
+    "design_approved": {"designation": "design", "value": "approved"},
+    "lgo_required_eng": ["15.066", "15.087"]
   },
 
   "classify": [
@@ -47,6 +49,7 @@
     {"if": {"in": "lgo_required_mba"}, "then": "LGO Required MBA"},
     {"if": {"in": "python"},           "then": "Python"},
     {"if": {"in": "thesis"},           "then": "Thesis"},
+    {"if": {"in": "lgo_required_eng"}, "then": "LGO Required Eng"},
     {"program": true},
     {"if": {"dept": ["Course 15"]},    "then": "MBA Elective"}
   ],
@@ -61,6 +64,10 @@
     {"id": "thesis", "group": "Thesis & extras", "label": "SM Thesis",       "type": "sum",   "pool": ["Thesis"], "min_units": 24},
     {"id": "python", "group": "Thesis & extras", "label": "Python (6.S090)", "type": "count", "pool": ["Python"], "min_courses": 1},
     {"id": "design", "group": "Thesis & extras", "label": "LGO Design",      "type": "count", "pool": ["LGO Design"], "or_in": "design_approved", "min_courses": 1}
+  ],
+
+  "major_requirements": [
+    {"id": "eng_lgo", "label": "LGO Required Eng", "type": "sum", "pool": ["LGO Required Eng"], "min_units": 24}
   ],
 
   "base_plan": [

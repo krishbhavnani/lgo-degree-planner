@@ -46,6 +46,12 @@ for (const major of majors) {
   const hasList = id => Object.prototype.hasOwnProperty.call(p.lists, id);
   const hasCat = id => cats.includes(id);
 
+  test(`${major.id}: names its major and places the shared requirements once`, () => {
+    assert.ok(typeof major.major === "string" && major.major, `${major.id}: "major" (its name in the requirements panel)`);
+    assert.equal((major.requirements || []).filter(r => r && r.shared === true).length, 1, `${major.id}: one {"shared": true}`);
+    for (const r of base.major_requirements || []) assert.equal(p.requirements.find(x => x.id === r.id).group, major.major);
+  });
+
   test(`${major.id}: ids are unique and lists aren't redefined`, () => {
     assert.deepEqual(dupes(cats), []);
     assert.deepEqual(dupes(reqIds), []);
