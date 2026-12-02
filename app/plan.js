@@ -1,18 +1,29 @@
 // ===========================================================================
 // PLAN VIEW — schedule sandbox + degree-requirement tracker
 // ===========================================================================
-// The degree rules come from programs/*.json (loaded as programs.js): the major, plus the shared
-// LGO file it extends. The student's plan is saved as State v2 (app/state.js).
-const MAJOR=Object.values(window.PROGRAMS||{}).find(p=>p.extends);
-const PROGRAM=Engine.resolve(window.PROGRAMS[MAJOR.extends],MAJOR);
-const CATEGORIES=PROGRAM.categories.filter(c=>c.kind!=="addon");   // one per course
-const ADDONS=PROGRAM.categories.filter(c=>c.kind==="addon");        // on top of the category
-const ADDON_IDS=new Set(ADDONS.map(c=>c.id));
-// Lists a student may count a course toward on their own call (each says which courses).
-const CLAIMABLE=Object.entries(PROGRAM.lists).filter(([,l])=>l.claimable);
-const TAGCLASS=Object.fromEntries(PROGRAM.categories.map(c=>[c.id,c.style?"t-"+c.style:""]));
+// The degree rules come from programs/*.json (loaded as programs.js): the student's major, plus
+// the shared LGO file it extends. The student's plan is saved as State v2 (app/state.js), with
+// the major as its program.
+// Every major (each program file that extends another), resolved, in file order: the first is
+// the default for a new plan.
+const MAJORS=Object.fromEntries(Object.values(window.PROGRAMS||{}).filter(p=>p.extends)
+  .map(m=>[m.id,Engine.resolve(window.PROGRAMS[m.extends],m)]));
+const DEFAULT_MAJOR=Object.keys(MAJORS)[0];
+// The program the whole app reads (Plan, Schedule, Browse), and what follows from it. useMajor()
+// is the one place that sets them.
+let PROGRAM,CATEGORIES,ADDONS,ADDON_IDS,CLAIMABLE,TAGCLASS,CTX;
+function useMajor(id){
+  PROGRAM=MAJORS[id]||MAJORS[DEFAULT_MAJOR];
+  CATEGORIES=PROGRAM.categories.filter(c=>c.kind!=="addon");   // one per course
+  ADDONS=PROGRAM.categories.filter(c=>c.kind==="addon");        // on top of the category
+  ADDON_IDS=new Set(ADDONS.map(c=>c.id));
+  // Lists a student may count a course toward on their own call (each says which courses).
+  CLAIMABLE=Object.entries(PROGRAM.lists).filter(([,l])=>l.claimable);
+  TAGCLASS=Object.fromEntries(PROGRAM.categories.map(c=>[c.id,c.style?"t-"+c.style:""]));
+  CTX={program:PROGRAM,cat:CAT,majors:MAJORS};
+}
+useMajor(DEFAULT_MAJOR);
 const courseInfo=key=>CAT.get(key)?CAT.info(key):{};   // what the rules read about a course
-const CTX={program:PROGRAM,cat:CAT};
 const CATALOG_NUMBERS=CAT.courses.map(c=>c.number);   // lets notes name a list's current members
 const PLS={state:"lgo-dp.state",unreadable:"lgo-dp.state-unreadable",view:"lgo-dp.view",
   v1plan:"lgo-dp.plan",v1reqs:"lgo-dp.reqs",v1backup:"lgo-dp.v1-backup"};
@@ -24,8 +35,8 @@ let notices=[];  // shown once above the term grid
 function loadPlanState(){
   const saved=load(PLS.state,null);
   if(saved){
-    try{ const s=State.validate(CTX,saved); State.fixCourseIds(CTX,s); notices.push(...State.reconcile(CTX,s)); return s; }
-    catch(e){ save(PLS.unreadable,saved);
+    try{ const s=State.validate(CTX,saved); useMajor(s.program); State.fixCourseIds(CTX,s); notices.push(...State.reconcile(CTX,s)); return s; }
+    catch(e){ useMajor(DEFAULT_MAJOR); save(PLS.unreadable,saved);
       notices.push(`Your saved plan couldn't be read (${e.message}), so the planner started again from the LGO base plan. The old copy is kept in this browser.`); }
   }
   // A plan saved by the earlier version: convert it once, keep the original as a backup.
@@ -200,6 +211,7 @@ function yearOptions(){
 }
 const yearSpan=()=>`Starts ${PLAN_TERMS[0]} · Graduates ${PLAN_TERMS[PLAN_TERMS.length-1]}`;
 function renderGradYear(){
+  document.getElementById("major").innerHTML=majorOptions();
   document.getElementById("grad-year").innerHTML=yearOptions();
   document.getElementById("grad-span").textContent=yearSpan();
 }
@@ -208,18 +220,29 @@ function setGradYear(year){
   STATE.gradYear=year; STATE.yearChosen=true; planSave(); renderPlan(); renderSchedule();   // the year is asked on either tab
 }
 document.getElementById("grad-year").addEventListener("change",e=>setGradYear(+e.target.value));
-// The first time someone opens Plan, ask which class they're in (once; the header picker stays).
+// The major: every program file that extends lgo.json, by its own name ("major").
+const majorOptions=()=>Object.values(MAJORS).map(p=>
+  `<option value="${esc(p.id)}" ${p.id===PROGRAM.id?'selected':''}>${esc(p.major)}</option>`).join("");
+// Switching keeps every course (the base plan is shared); only the rules, and Browse's
+// major-specific columns, change.
+function setMajor(id){
+  STATE.program=id; useMajor(id); planSave(); renderPlan(); renderSchedule(); renderAll();
+}
+document.getElementById("major").addEventListener("change",e=>setMajor(e.target.value));
+// The first time someone opens Plan, ask for their major and class (once; the header pickers stay).
 function askGradYearOnce(){
-  if(STATE.yearChosen){ track("gradyear/"+STATE.gradYear); return; }
+  if(STATE.yearChosen){ track("gradyear/"+STATE.gradYear); track("major/"+STATE.program); return; }
   STATE.yearChosen=true; planSave();
-  openModal("Which class are you in?",
-    `<div class="setrow">Graduating: <select id="ask-year">${yearOptions()}</select></div>
+  openModal("Your major and class",
+    `<div class="setrow">Major: <select id="ask-major">${majorOptions()}</select></div>
+     <div class="setrow">Graduating: <select id="ask-year">${yearOptions()}</select></div>
      <div class="hint" id="ask-span" style="margin:4px 0 12px">${esc(yearSpan())}</div>
-     <div class="hint" style="margin-bottom:12px">Every term in your plan follows this year. You can change it any time from the Plan header.</div>
+     <div class="hint" style="margin-bottom:12px">Your major sets the engineering requirements, and every term in your plan follows the year. You can change both any time from the Plan header.</div>
      <button class="primary" id="ask-done">Done</button>`);
+  document.getElementById("ask-major").addEventListener("change",e=>setMajor(e.target.value));
   document.getElementById("ask-year").addEventListener("change",e=>{
     setGradYear(+e.target.value); document.getElementById("ask-span").textContent=yearSpan();});
-  document.getElementById("ask-done").addEventListener("click",()=>{track("gradyear/"+STATE.gradYear); closeModal();});
+  document.getElementById("ask-done").addEventListener("click",()=>{track("gradyear/"+STATE.gradYear); track("major/"+STATE.program); closeModal();});
 }
 function renderPlan(){ const res=evaluatePlan(); renderGradYear(); renderReqPanel(res); renderTerms(res); renderNotice(); }
 document.getElementById("plan-notice").addEventListener("click",e=>{if(e.target.closest(".notice-x")){notices=[]; renderNotice();}});
@@ -361,7 +384,8 @@ document.getElementById("plan-import").addEventListener("click",()=>{
   inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>{let d;
       try{d=JSON.parse(r.result);}catch(err){alert("Could not read that file: it isn't a plan export (JSON).");return;}
-      try{const m=State.fromFile(CTX,d); notices=[...m.notes,...State.reconcile(CTX,m.state)]; STATE=m.state; planSave(); renderPlan();}
+      try{const m=State.fromFile(CTX,d); STATE=m.state; useMajor(STATE.program);
+        notices=[...m.notes,...State.reconcile(CTX,STATE)]; planSave(); renderPlan(); renderSchedule(); renderAll();}
       catch(err){alert("Could not import that plan: "+err.message+".");}};
     r.readAsText(f);};
   inp.click();

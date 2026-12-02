@@ -35,6 +35,7 @@ const Engine = (() => {
     return {
       id: major.id,
       name: major.name,
+      major: major.major,
       terms: base.terms,
       term_unit_limit: base.term_unit_limit,
       grad_year_options: base.grad_year_options,

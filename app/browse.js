@@ -19,7 +19,7 @@ const COLS = [
      (c.kind==='special'?` <span class="hint" title="Special subjects reuse their number for a different topic each term">· topic changes each term</span>`:'')},
   {key:'category',label:'Research area', get:c=>c.category||'', render:c=>esc(c.category||'')},
   {key:'terms', label:'Your terms', num:true, get:c=>{const f=summary(c).first;return f?CAT.termKey(f):null;}, render:renderTermChips},
-  {key:'aags', label:'AAGS', get:c=>c.aags||'', render:renderAags},
+  {key:'aags', label:'AAGS', get:c=>c.aags||'', render:renderAags, when:()=>majorHasAags()},
   {key:'units_raw',label:'Units', get:c=>c.units_raw||'', render:c=>esc(c.units_raw||'—')},
   {key:'units_total',label:'Total', num:true, get:c=>c.units_total, render:c=>
      c.units_total==null?'<span class="empty">—</span>':`<span class="num">${c.units_total}</span>`},
@@ -39,6 +39,10 @@ const COLS = [
 ];
 // No ratings in the data (public build) -> drop the Rating/Why columns entirely.
 if(!HAS_RATINGS){ for(let i=COLS.length-1;i>=0;i--) if(COLS[i].key==='rating'||COLS[i].key==='rating_rationale') COLS.splice(i,1); }
+// AAGS shows only for a major whose rules have an AAGS list (EECS does, MechE doesn't): its
+// column (when), its filter and its CSV column. PROGRAM is the student's major (plan.js).
+const majorHasAags=()=>Object.values(PROGRAM.lists).some(l=>l.designation==='aags');
+const shownCols=()=>COLS.filter(c=>!c.when||c.when());
 const DEFAULT_HIDDEN = []; // all visible by default
 
 // ---- persisted state ----------------------------------------------------
@@ -138,7 +142,7 @@ checkList('f_aags',Catalog.AAGS_FILTER,'aags');
 checkList('f_cat',CATS,'cat');
 
 // column toggles
-document.getElementById('coltoggle').innerHTML=COLS.filter(c=>!c.fixed).map(c=>
+const renderColToggle=()=>document.getElementById('coltoggle').innerHTML=shownCols().filter(c=>!c.fixed).map(c=>
   `<label style="display:block"><input type="checkbox" data-col="${c.key}" ${hidden.has(c.key)?'':'checked'}> ${esc(c.label)}</label>`).join('');
 
 // ---- filtering / sorting -------------------------------------------------
@@ -149,7 +153,7 @@ function getFilters(){
     q:document.getElementById('search').value.trim().toLowerCase(),
     starred:document.getElementById('f_starred').checked,
     term:document.getElementById('f_term').value,
-    aags:checkedVals('aags'), cat:checkedVals('cat'), dept:checkedVals('dept'),
+    aags:majorHasAags()?checkedVals('aags'):[], cat:checkedVals('cat'), dept:checkedVals('dept'),
     design:document.getElementById('f_design').checked,
     al:document.getElementById('f_al').checked,
     umin:numOrNull('u_min'), umax:numOrNull('u_max'),
@@ -180,7 +184,7 @@ function passes(c,f){
 }
 
 function sorted(list){
-  const col=COLS.find(c=>c.key===sort.key)||COLS[1];
+  const col=shownCols().find(c=>c.key===sort.key)||COLS[1];
   const dir=sort.dir;
   return list.slice().sort((a,b)=>{
     let va=col.get(a), vb=col.get(b);
@@ -197,7 +201,7 @@ function sorted(list){
 
 // ---- render --------------------------------------------------------------
 function renderHead(){
-  document.getElementById('headrow').innerHTML=COLS.map(c=>{
+  document.getElementById('headrow').innerHTML=shownCols().map(c=>{
     const arr=sort.key===c.key?`<span class="arrow">${sort.dir>0?'▲':'▼'}</span>`:'';
     const hc=hidden.has(c.key)?'hcol':'';
     return `<th class="${hc}" data-col="${c.key}">${esc(c.label)} ${arr}</th>`;
@@ -221,7 +225,7 @@ function renderRows(){
   for(const c of COURSES){ if(!passes(c,f)) continue; if(CAT.inScope(c,f.term,PLAN_TERMS)) inScope.push(c); else if(!f.term) outside++; }
   const list=sorted(inScope);
   document.getElementById('rows').innerHTML=list.map(c=>
-    '<tr>'+COLS.map(col=>{
+    '<tr>'+shownCols().map(col=>{
       const hc=hidden.has(col.key)?'hcol':'';
       return `<td class="${hc} ${col.key==='number'?'cnum':''}">${col.render(c)}</td>`;
     }).join('')+'</tr>').join('');
@@ -234,7 +238,10 @@ function renderRows(){
   document.getElementById('total').textContent=COURSES.length;
   document.getElementById('export').textContent=`Export starred (${stars.size})`;
 }
-function renderAll(){renderHead();renderRows();}
+function renderAll(){
+  document.getElementById('f_aags_box').hidden=!majorHasAags();
+  renderColToggle(); renderHead(); renderRows();
+}
 
 // ---- events --------------------------------------------------------------
 document.addEventListener('input',e=>{
@@ -278,7 +285,7 @@ document.getElementById('resetf').addEventListener('click',()=>{
   renderRows();
 });
 document.getElementById('export').addEventListener('click',()=>{
-  const cols=['number','title','department','category','terms','aags','units_raw','units_total',
+  const cols=['number','title','department','category','terms',...(majorHasAags()?['aags']:[]),'units_raw','units_total',
               'schedule_summary','prereq_raw','eval_hours_in','eval_hours_out','eval_instructor_match',
               ...(HAS_RATINGS?['rating','rating_rationale']:[]),'instructor','url'];
   const rows=COURSES.filter(c=>stars.has(c.id));

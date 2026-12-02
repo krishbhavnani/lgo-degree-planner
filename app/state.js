@@ -7,6 +7,8 @@ function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;'
 // Saved plan, v2: only the student's own choices. Everything else comes from the program files
 // (base plan, rules) and the course data (titles, units), so fixes reach returning users.
 //   {v:2, program, gradYear, yearChosen?, items, removedBase, targets}
+// program: the student's major (a program file that extends lgo.json, e.g. EECS). Every major
+// shares the base plan, so switching keeps the courses and only the rules change.
 //   item: {id, course|null, slot ("Y1 Fall" ... or "unassigned"), base?, units?, category?,
 //          addons?, claims?, audit?, sections?, custom?: {number?, title, units}}
 // claims: list ids (e.g. "aags") the student counts this course toward on their own call.
@@ -16,7 +18,8 @@ function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;'
 // course typed in by hand; one without a number is a placeholder ("MBA Elective — TBD").
 // units/category are stored only when they differ from the default; targets only when edited.
 //
-// ctx = {program (resolved), cat (Catalog.load(db.js))}
+// ctx = {program (resolved: the plan's major), cat (Catalog.load(db.js)),
+//        majors? ({id: resolved program} for every major, the default first; else just program)}
 const State = (() => {
   const E = typeof Engine !== "undefined" ? Engine : require("./engine.js");
   const V = 2;
@@ -26,6 +29,7 @@ const State = (() => {
   const baseOf = (ctx, it) => it.base ? ctx.program.base_plan.find(b => b.id === it.base) || null : null;
   const numberOf = it => it.course || (it.custom && it.custom.number) || "";
   const find = (state, id) => state.items.find(x => x.id === id);
+  const majorsOf = ctx => Object.values(ctx.majors || { [ctx.program.id]: ctx.program });
   const newId = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   // The plan's first summer is (grad year - the last term's year offset).
@@ -195,15 +199,19 @@ const State = (() => {
       ...(added.length ? [`Added from the LGO base plan: ${added.join("; ")}.`] : [])];
   }
 
-  // Check a saved or imported v2 plan; throws an Error saying what's wrong.
+  // Check a saved or imported v2 plan; throws an Error saying what's wrong. A plan keeps what the
+  // student chose under any major (categories, claims, targets), so switching majors and back
+  // loses nothing: those are checked against every major.
   function validate(ctx, obj) {
     const fail = m => { throw new Error(m); };
     if (!obj || typeof obj !== "object" || obj.v !== V) fail("this isn't a saved plan (v2)");
-    if (obj.program !== ctx.program.id) fail(`this plan is for a different program (${obj.program})`);
+    const majors = majorsOf(ctx);
+    if (!majors.some(p => p.id === obj.program)) fail(`this plan is for a different program (${obj.program})`);
     if (!Number.isInteger(obj.gradYear)) fail("the graduation year is missing");
     if (!Array.isArray(obj.items)) fail("the plan has no course list");
     const slots = new Set([UNASSIGNED, ...ctx.program.terms.map(t => t.slot)]);
-    const cats = new Set(ctx.program.categories.map(c => c.id));
+    const cats = new Set(majors.flatMap(p => p.categories.map(c => c.id)));
+    const claimable = l => majors.some(p => (p.lists[l] || {}).claimable);
     const seen = new Set();
     for (const it of obj.items) {
       if (!it || typeof it.id !== "string" || seen.has(it.id)) fail("course ids must be unique");
@@ -214,14 +222,14 @@ const State = (() => {
       if (it.units != null && typeof it.units !== "number") fail(`units for ${numberOf(it)} aren't a number`);
       if (it.category != null && !cats.has(it.category)) fail(`unknown category: ${it.category}`);
       for (const a of it.addons || []) if (!cats.has(a)) fail(`unknown category: ${a}`);
-      for (const l of it.claims || []) if (!(ctx.program.lists[l] || {}).claimable) fail(`can't count a course toward ${l} by hand`);
+      for (const l of it.claims || []) if (!claimable(l)) fail(`can't count a course toward ${l} by hand`);
       if (it.sections != null && (typeof it.sections !== "object" || Array.isArray(it.sections) ||
           Object.values(it.sections).some(v => typeof v !== "string"))) fail(`the sections chosen for ${numberOf(it)} aren't readable`);
     }
     const targets = {};
     for (const [k, v] of Object.entries(obj.targets || {})) {
       if (typeof v !== "number") fail(`the target for ${k} isn't a number`);
-      if (ctx.program.requirements.some(r => r.id === k)) targets[k] = v;
+      if (majors.some(p => p.requirements.some(r => r.id === k))) targets[k] = v;
     }
     return { v: V, program: obj.program, gradYear: obj.gradYear, ...(obj.yearChosen ? { yearChosen: true } : {}),
       items: obj.items, removedBase: Array.isArray(obj.removedBase) ? obj.removedBase : [], targets };
@@ -233,7 +241,8 @@ const State = (() => {
   // order. Returns {state, notes}: notes say what the student should know.
   const V1_GRAD_YEAR = 2028;
   function migrateV1(ctx, { plan, reqs }) {
-    const program = ctx.program;
+    const program = majorsOf(ctx)[0];   // v1 had one major, the default (EECS)
+    ctx = { ...ctx, program };
     const state = newState(program, V1_GRAD_YEAR);   // no saved plan = the base plan
     const notes = [];
     const v1Labels = slotLabels(program, V1_GRAD_YEAR);

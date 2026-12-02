@@ -58,6 +58,10 @@ show only them with *★ Starred only*, and download them with *Export starred (
 
 ### Plan
 
+- **Your major.** EECS or Mechanical Engineering, picked from the Plan header (and asked once,
+  with your class, the first time you open Plan). The base plan is the same for both, so switching
+  keeps every course and only changes the engineering requirements. Browse's AAGS column and
+  filter appear for EECS only (MechE has no AAGS). Saved plans from before the choice existed are EECS.
 - **Your graduation year.** The first time you open Plan it asks which class you're in
   ("Graduating 2028" = Summer 2026 → Spring 2028). Change it any time from the Plan header; every
   term relabels and your courses move with them. Years on offer: the incoming class and the three
@@ -74,8 +78,10 @@ show only them with *★ Starred only*, and download them with *Export starred (
   explains them). Pick which requirement it counts toward (one
   category per course), toggle **LGO Design**, change its units, move it (drag it to another term,
   or use its term menu), or mark it **audit** (shown, not counted). Courses in *Unassigned* don't count until you place them.
-- **AAGS on your own call.** A special subject that isn't approved has a **"+ AAGS?"** toggle. Turn it on to count the course toward the AAGS core; it's
-  marked *AAGS (your call)*, and the AAGS requirement reminds you to get it approved.
+- **Counting a course on your own call.** EECS: a special subject that isn't approved has a
+  **"+ AAGS?"** toggle. MechE: a Course 2 subject cross-listed with Management (15) has a
+  **"+ MechE subject?"** toggle, since it counts only with your advisor's approval. Turn it on to
+  count the course; it's marked *(your call)*, and the requirement reminds you to get it approved.
 - **Terms** show their total units and flag anything over **72 units**. Terms with half-term courses
   also show the load in each half (H1 / H2).
 - **Requirements tracker,** live as you edit:
@@ -83,6 +89,12 @@ show only them with *★ Starred only*, and download them with *Export starred (
   - **EECS SM:** AAGS core (3 AAGS courses, 36u) + LGO-required engineering (24u) + engineering
     electives beyond the AAGS core (≥6u) = **≥66u**. 6.C51 taken with one 6u co-requisite module
     (e.g. 15.C51) counts as a single 12u AAGS course.
+  - **Mechanical Engineering SM** (from the MechE section of the
+    [MIT degree chart](https://catalog.mit.edu/degree-charts/mba-sm-leaders-global-operations/)):
+    LGO-required engineering (24u) + three 12u graduate Course 2 subjects chosen with your advisor
+    (36u; subjects cross-listed with Management count only if your advisor approves) + 12u of
+    graduate engineering electives (Course 2, 6, 16, and engineering departments' .C51 modules)
+    = **72u**.
   - **SM thesis** (24u), **Python** (6.S090), and **LGO Design** (a pre-approved design course
     fulfills it automatically).
   - Targets are editable under *⚙ Requirements* (and reset to the defaults).
@@ -117,8 +129,10 @@ anonymously (GoatCounter, no cookies).
 - **It isn't an official audit.** Rules are modeled from the LGO handbook and program material and
   can be incomplete; a few details are still being confirmed with LGO staff (for example, whether
   pass/fail classes count toward credits, and the exact MBA free-elective total).
-- **One major:** the requirement tracker models **EECS SM + MBA**. Other engineering majors can browse
-  and plan courses as electives, but their requirements aren't modeled yet.
+- **Two majors:** the requirement tracker models **EECS SM + MBA** and **Mechanical Engineering SM +
+  MBA**. Other engineering majors can browse and plan courses as electives, but their requirements
+  aren't modeled yet. Course 16 (Aero/Astro) isn't scraped: only 16.460 is in the data (from the
+  EECS subject updates), so a MechE student's Course 16 electives must be typed in by hand.
 - **Course coverage:** Course 6 subjects listed only on catalog page m6e (about 84, e.g. Gordon
   Engineering Leadership) aren't included yet. The EECS IAP offerings page and next spring's EECS
   subject updates aren't read yet; IAP courses come from the MIT catalog only.
@@ -143,7 +157,7 @@ anonymously (GoatCounter, no cookies).
 3. **More EECS courses:** the m6e catalog page, the spring EECS subject updates and the EECS IAP
    list as soon as MIT publishes them.
 4. **Handoff:** a maintainer guide (refreshes, the once-a-term evaluation run, adding a major).
-5. **A second major.**
+5. **More majors** (each is one program file that extends `programs/lgo.json`).
 
 ---
 
@@ -156,7 +170,7 @@ generated files:
 |---|---|---|
 | `db.js` | every course and its term offerings, statuses, designations, eval hours | the course database on the [`data` branch](https://github.com/krishbhavnani/lgo-degree-planner/tree/data) |
 | `changes.js` | the recent change feed (courses added, dropped, changed) | the same branch |
-| `programs.js` | the degree rules | `programs/lgo.json` (shared LGO rules, base plan, terms) and `programs/eecs.json` |
+| `programs.js` | the degree rules | `programs/lgo.json` (shared LGO rules, base plan, terms, the LGO-required engineering) and one file per major: `programs/eecs.json`, `programs/meche.json` |
 
 Code: `app/catalog.js` reads `db.js`; `app/engine.js` evaluates requirements from the program files
 (pure functions, tested in node); `app/state.js` is the saved plan; `app/calendar.js` lays out the
@@ -173,8 +187,8 @@ checks it, archives it and merges it into the course database. Nothing is mainta
 |---|---|
 | [MIT Subject Listing](https://student.mit.edu/catalog/) | every graduate subject: terms, units, schedule, offering status; the academic year is read from the pages |
 | MIT Subject Listing index | department names for subjects outside the scraped departments |
-| EECS [AAGS](https://eecsis.mit.edu/degree_requirements.pcgi?program=AAGS) list | AAGS approval (the only source for it) |
-| EECS [subject updates](https://www.eecs.mit.edu/academics/subject-updates/) | this and next term's EECS special subjects; their "AAGS in …" wording is kept as a note, never as approval |
+| EECS [AAGS](https://eecsis.mit.edu/degree_requirements.pcgi?program=AAGS) list | AAGS approval |
+| EECS [subject updates](https://www.eecs.mit.edu/academics/subject-updates/) | this and next term's EECS special subjects; a subject they list as satisfying AAGS is AAGS-approved too (per EECS's educational officers) |
 | LGO handbook, Appendix 2 | pre-approved and conditionally approved design classes |
 | MIT Sloan [Action Learning](https://mitsloan.mit.edu/action-learning) booklet | which courses are Action Learning labs |
 | MIT subject evaluations | workload hours (refreshed once per term by a logged-in run; only the extracted hours are published) |

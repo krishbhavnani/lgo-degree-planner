@@ -34,8 +34,10 @@
     <h3>Term</h3>
     <div class="frow"><select id="f_term" style="width:100%"><option value="">Your remaining terms</option></select></div>
 
-    <h3>AAGS approval</h3>
-    <div class="checks" id="f_aags"></div>
+    <div id="f_aags_box">
+      <h3>AAGS approval</h3>
+      <div class="checks" id="f_aags"></div>
+    </div>
 
     <h3>Design</h3>
     <div class="frow"><label><input type="checkbox" id="f_design"> 🎨 Pre-approved design only</label></div>
@@ -91,6 +93,7 @@
     </aside>
     <main class="plan-main">
       <div class="plan-headbar">
+        <label class="gradyear">Major <select id="major"></select></label>
         <label class="gradyear">Graduating <select id="grad-year"></select></label>
         <span class="hint" id="grad-span"></span>
         <label class="hint" style="margin-left:auto"><input type="checkbox" id="hide-audit"> hide audit</label>

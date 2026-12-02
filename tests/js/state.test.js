@@ -151,7 +151,7 @@ test("validation accepts a saved plan and rejects broken ones with a reason", ()
     assert.throws(() => State.validate(ctx, x), msg);
   };
   bad(x => { x.v = 1; }, /isn't a saved plan/);
-  bad(x => { x.program = "meche"; }, /different program/);
+  bad(x => { x.program = "chemistry"; }, /different program/);
   bad(x => { delete x.gradYear; }, /graduation year/);
   bad(x => { x.items[0].slot = "Y3 Fall"; }, /unknown term/);
   bad(x => { x.items.push({ ...x.items[0] }); }, /unique/);
@@ -255,4 +255,24 @@ test("a chosen section is stored by component, reaches the items and survives sa
   const bad = clone(s);
   bad.items.find(x => x.id === it.id).sections = { Lecture: 2 };
   assert.throws(() => State.validate(ctx, bad), /sections chosen for 6\.5060/);
+});
+
+test("a plan's major: any LGO major loads, and switching keeps what was chosen under the other", () => {
+  const meche = Engine.resolve(readJson("programs/lgo.json"), readJson("programs/meche.json"));
+  const majors = { eecs: program, meche };
+  const s = State.newState(program, 2028);
+  const it = State.addCourse(s, "6.5060", "Y1 Fall");
+  State.toggleClaim(s, it.id, "aags");
+  s.targets = { aags: 24, meche_elec: 18, nope: 1 };
+  // Switching to MechE: the same plan, read with MechE's rules; the AAGS claim and target stay.
+  const asMeche = State.validate({ program: meche, cat, majors }, { ...clone(s), program: "meche" });
+  assert.equal(asMeche.program, "meche");
+  assert.deepEqual(asMeche.items.find(x => x.id === it.id).claims, ["aags"]);
+  assert.deepEqual(asMeche.targets, { aags: 24, meche_elec: 18 });
+  assert.equal(State.toItems({ program: meche, cat }, asMeche).length, State.toItems(ctx, s).length);   // same courses
+  // Without the list of majors, only the plan's own program is known (as before).
+  assert.throws(() => State.validate(ctx, { ...clone(s), program: "meche" }), /different program/);
+  // A v1 plan (one major then) migrates into the default major, whatever is chosen now.
+  const v1 = State.migrateV1({ program: meche, cat, majors }, { plan: [], reqs: null });
+  assert.equal(v1.state.program, "eecs");
 });
