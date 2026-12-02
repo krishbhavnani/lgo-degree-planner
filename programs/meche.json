@@ -1,0 +1,35 @@
+{
+  "id": "meche",
+  "extends": "lgo",
+  "name": "Mechanical Engineering SM (LGO)",
+  "major": "Mechanical Engineering",
+  "source": "MIT degree chart, Mechanical Engineering section: https://catalog.mit.edu/degree-charts/mba-sm-leaders-global-operations/",
+  "status": "draft",
+  "verified_by": null,
+
+  "categories": [
+    {"id": "Eng Elective", "kind": "primary", "style": "elec"}
+  ],
+
+  "lists": {
+    "engineering": {"pattern": "^(2|6|16)\\.|^(1|3|22)\\.C51\\d*$"},
+    "course_2": {"pattern": "^2\\."},
+    "meche_subjects": {"pattern": "^2\\.", "not_same_as": "^15\\.",
+                       "claimable": "course_2", "claim_label": "MechE subject",
+                       "claim_note": "Counted as a MechE subject on your own call: {courses}. It's cross-listed with a Management (15) subject, so it counts only if your advisor approves; confirm with them before you rely on it."}
+  },
+
+  "classify": [
+    {"if": {"in": "engineering"}, "then": "Eng Elective"}
+  ],
+
+  "requirements": [
+    {"shared": true},
+    {"id": "meche_subjects", "label": "MechE Subjects (3 graduate Course 2, 12u each)", "type": "from_set",
+     "pool": ["Eng Elective"], "list": "meche_subjects", "min_courses": 3, "min_course_units": 12, "min_units": 36},
+    {"id": "meche_elec",  "label": "Eng Electives (beyond MechE subjects)", "type": "sum", "pool": ["Eng Elective"],
+     "exclude_claimed": "meche_subjects", "min_units": 12},
+    {"id": "meche_total", "label": "MechE Total Coursework", "type": "sum", "pool": ["LGO Required Eng", "Eng Elective"],
+     "min_units": 72, "headline": true}
+  ]
+}

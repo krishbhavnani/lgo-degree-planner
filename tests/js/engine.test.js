@@ -122,6 +122,42 @@ test("from_set: a per-course unit minimum, and a list leaving out cross-listings
   assert.deepEqual(res.rest.counted, ["2.S01"]);
 });
 
+test("Mechanical Engineering: three 12u Course 2 subjects, 12u of electives, 72u in all", () => {
+  const meche = Engine.resolve(readJson(path.join(ROOT, "programs/lgo.json")), readJson(path.join(ROOT, "programs/meche.json")));
+  const facts = { "2.907": { same_as: ["10.807", "15.371"] } };
+  const infoOf = n => facts[n] || {};
+  const it = (id, number, units, extra = {}) => ({ id, number, title: number, units, term: "Fall 2026", audit: false,
+    tags: Engine.classify(meche, number, infoOf), ...extra });
+  const run = items => Object.fromEntries(Engine.evaluate(meche, items, infoOf).requirements.map(r => [r.id, r]));
+  const lgo = [it("r1", "15.066", 12), it("r2", "15.087", 12)];
+  assert.deepEqual(lgo.map(x => x.tags), [["LGO Required Eng"], ["LGO Required Eng"]]);   // the shared rule matches first
+  assert.deepEqual(it("x", "16.460", 12).tags, ["Eng Elective"]);
+
+  let res = run([...lgo, it("a", "2.29", 12), it("b", "2.140", 12), it("c", "2.71", 12)]);
+  assert.deepEqual([res.eng_lgo.value, res.eng_lgo.met], [24, true]);
+  assert.deepEqual([res.meche_subjects.value, res.meche_subjects.courses, res.meche_subjects.met], [36, 3, true]);
+  assert.deepEqual([res.meche_elec.value, res.meche_elec.met], [0, false]);
+  assert.equal(res.aags, undefined);                                   // no AAGS for MechE
+
+  // A 9u Course 2 subject doesn't count toward MechE Subjects but does as an elective.
+  res = run([...lgo, it("a", "2.29", 12), it("b", "2.140", 12), it("c", "2.S01", 9)]);
+  assert.deepEqual([res.meche_subjects.courses, res.meche_subjects.met, res.meche_elec.value], [2, false, 9]);
+  // 2.907 (= 15.371) doesn't count unless the student claims it (with the advisor's approval).
+  res = run([...lgo, it("a", "2.29", 12), it("b", "2.140", 12), it("c", "2.907", 12)]);
+  assert.deepEqual([res.meche_subjects.courses, res.meche_subjects.met], [2, false]);
+  assert.equal(Engine.canClaim(meche, "meche_subjects", "2.907", () => infoOf("2.907")), true);
+  res = run([...lgo, it("a", "2.29", 12), it("b", "2.140", 12), it("c", "2.907", 12, { claims: ["meche_subjects"] })]);
+  assert.equal(res.meche_subjects.met, true);
+  assert.match(res.meche_subjects.notes[0], /^Counted as a MechE subject on your own call: 2\.907\./);
+
+  // 12u of Course 16 meets the electives; the total is 72.
+  res = run([...lgo, it("a", "2.29", 12), it("b", "2.140", 12), it("c", "2.71", 12), it("d", "16.460", 12)]);
+  assert.deepEqual([res.meche_elec.value, res.meche_elec.met], [12, true]);
+  assert.deepEqual([res.meche_total.value, res.meche_total.target, res.meche_total.met], [72, 72, true]);
+  assert.deepEqual([...new Set(Engine.evaluate(meche, [], infoOf).requirements.filter(r => /^(eng_lgo|meche)/.test(r.id)).map(r => r.group))],
+    ["Mechanical Engineering"]);
+});
+
 test("listMembers names a list's current members in catalog order", () => {
   const nums = ["SCM.C51", "6.C51", "15.C51", "6.C511", "2.C51", "1.C53", "15.C51"];
   assert.deepEqual(Engine.listMembers(program, "c51_modules", nums, info), ["2.C51", "6.C511", "15.C51", "SCM.C51"]);
