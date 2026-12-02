@@ -12,7 +12,8 @@ Checks
                  differ from each other.
   page_count     subjects on a page fell more than MAX_DROP below baseline
   page_courses   graduate courses parsed from a page fell more than MAX_DROP below baseline
-  page_fields    title/units/description share on a page fell sharply below baseline
+  page_fields    title/units/description share on a page fell sharply below baseline (when the
+                 baseline page had enough courses for a share to mean something)
   total_courses  parsed graduate courses fell more than MAX_DROP below baseline
   fields         run-wide required fields: every course has a number; title/units/description
                  shares above calibrated floors
@@ -190,6 +191,8 @@ def evaluate(sources, results, pages, courses_info, baseline, parse_error=None):
         for page, cur in sorted(courses_info["pages"].items()):
             key = "catalog/%s" % page
             base = base_pages.get(key, {})
+            if base.get("grad", 0) < config.MIN_FIELD_SHARE_BASE:
+                continue
             drops = []
             for field in ("title_share", "units_share", "desc_share"):
                 if field in base and cur[field] < base[field] - config.MAX_FIELD_SHARE_DROP:

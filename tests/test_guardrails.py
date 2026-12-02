@@ -128,6 +128,16 @@ class GuardrailsTest(unittest.TestCase):
                            baseline=self.baseline)
         self.assertIn(("page_fields", M6A.key), failed(checks))
 
+    def test_page_that_grows_from_a_handful_of_courses_passes(self):
+        # m6e: 2 Common Ground courses (all with units) the run before every section was read,
+        # then 80 courses whose units share is 56%. More courses is never a drop, and a share
+        # over 2 courses is no baseline.
+        checks, pages, info = run(courses=fx.courses(2, "m6a") + fx.courses(40, "m6b"))
+        small = baseline_from(checks, pages, info)
+        checks, _, _ = run(courses=fx.courses(80, "m6a", with_units=0.56) + fx.courses(40, "m6b"),
+                           baseline=small)
+        self.assertTrue(guardrails.passed(checks), [c for c in checks if not c.ok])
+
     def test_parse_error_fails(self):
         checks, _, _ = run(parse_error="AttributeError: boom")
         self.assertIn(("parse", "run"), failed(checks))

@@ -139,6 +139,19 @@ class IdentityTest(unittest.TestCase):
         self.assertEqual(ex["records"], [])
         self.assertEqual(ex["all_titles"]["15.010"], "Undergrad Econ")
 
+    def test_m6e_sections_are_course_6_and_its_common_ground_is_read_once(self):
+        html = page([block("6.9230", "Critical Conversations"),
+                     '<h2>Special Subjects</h2>', block("6.S985", "Special Subject in EECS"),
+                     '<h2>Common Ground for Computing Education</h2>',
+                     block("6.C51", "Modeling with Machine Learning")])
+        ex = catalog.extract({"m6e": html})
+        by_num = {r["number"]: r for r in ex["records"]}
+        self.assertEqual(sorted(by_num), ["6.9230", "6.C51", "6.S985"])
+        self.assertEqual(by_num["6.S985"]["department"], "Course 6 — EECS")
+        self.assertEqual(by_num["6.S985"]["category"], "Special Subjects")
+        self.assertTrue(by_num["6.C51"].get("common_ground"))
+        self.assertEqual(ex["counts"], {"departments": 2, "common_ground": 1})
+
     def test_duplicate_numbers_reported_as_failure(self):
         ex = catalog.extract(m15([block("15.S10", "A"), block("15.S10", "B")]))
         self.assertIn("fail", [lvl for lvl, _ in ex["problems"]])

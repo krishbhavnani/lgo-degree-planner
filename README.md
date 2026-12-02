@@ -133,9 +133,8 @@ anonymously (GoatCounter, no cookies).
   MBA**. Other engineering majors can browse and plan courses as electives, but their requirements
   aren't modeled yet. Course 16 (Aero/Astro) isn't scraped: only 16.460 is in the data (from the
   EECS subject updates), so a MechE student's Course 16 electives must be typed in by hand.
-- **Course coverage:** Course 6 subjects listed only on catalog page m6e (about 84, e.g. Gordon
-  Engineering Leadership) aren't included yet. The EECS IAP offerings page and next spring's EECS
-  subject updates aren't read yet; IAP courses come from the MIT catalog only.
+- **Course coverage:** the EECS IAP offerings page isn't read yet; IAP courses come from the MIT
+  catalog only.
 - **Terms before Fall 2026** have no catalog record (tracking began then), and MIT hasn't published
   terms beyond the current catalog. Courses in those terms get no badge; the term's header says why.
 - **6.C51 pairing** is simplified: a module without 6.C51 still counts as an engineering elective.
@@ -154,8 +153,7 @@ anonymously (GoatCounter, no cookies).
    the totals. Their corrections come first.
 2. **One-category model, finished:** LGO Design only alongside an elective; conditionally approved
    design courses shown as an indicator only.
-3. **More EECS courses:** the m6e catalog page, the spring EECS subject updates and the EECS IAP
-   list as soon as MIT publishes them.
+3. **More EECS courses:** the EECS IAP list as soon as MIT publishes it.
 4. **Handoff:** a maintainer guide (refreshes, the once-a-term evaluation run, adding a major).
 5. **More majors** (each is one program file that extends `programs/lgo.json`).
 

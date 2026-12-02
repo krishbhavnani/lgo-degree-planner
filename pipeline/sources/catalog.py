@@ -426,6 +426,13 @@ def _blocks(page_html):
         yield m.start(), h.group(1), h.group(2), h.group(3), body
 
 
+def in_common_ground(page, category):
+    """Whether a block on `page` under heading `category` is Common Ground, which only
+    parse_common_ground reads (m6e is a Course 6 page whose last section is Common Ground)."""
+    sections = dict(config.CG_SOURCES)
+    return page in sections and sections[page] in (None, category)
+
+
 def parse_departments(pages, years, own_numbers=()):
     """Graduate subjects on the department pages, plus the undergraduate numbers skipped.
     `own_numbers` are numbers known to have a listing of their own elsewhere (e.g. EECS subject
@@ -437,7 +444,9 @@ def parse_departments(pages, years, own_numbers=()):
         for page in dept["pages"]:
             if page not in pages:
                 continue  # a missing page is reported by the fetch checks
-            blocks[page] = list(_blocks(pages[page]))
+            cats = categories_by_pos(pages[page])
+            blocks[page] = [b for b in _blocks(pages[page])
+                            if not in_common_ground(page, category_for(cats, b[0]))]
             for pos, first, last, title, body in blocks[page]:
                 if last:
                     for n in expand_range(first, last):
@@ -480,7 +489,7 @@ def parse_departments(pages, years, own_numbers=()):
 # Common Ground for Computing Education (cross-department "X.C##" subjects)
 # ---------------------------------------------------------------------------
 # These live on their own catalog page (mCGa) under CG.### anchors, plus a
-# "Common Ground" section of m6e. Each block names its real subject number in
+# "Common Ground" section of m6e (see in_common_ground). Each block names its real subject number in
 # the <h3>. A class can be jointly listed under several departments ("Same
 # subject as ..."). Like other joint classes in this dataset, we keep one row per
 # covered department; a class with no covered-department number gets one row.
@@ -493,7 +502,7 @@ def parse_common_ground(pages, existing_numbers, years):
     seen = set(existing_numbers)
     out = []
     undergrad = []   # undergraduate numbers skipped
-    for page, section in config.CG_SOURCES:
+    for page, _ in config.CG_SOURCES:
         if page not in pages:
             continue
         page_html = pages[page]
@@ -501,7 +510,7 @@ def parse_common_ground(pages, existing_numbers, years):
         for m in re.finditer(r'<a name="([^"]+)"></a>(.*?)' + BLOCK_END, page_html, re.I | re.S):
             anchor, body = m.group(1), m.group(2)
             cat = category_for(cats, m.start())
-            if section and cat != section:
+            if not in_common_ground(page, cat):
                 continue
             mh = re.search(r"<h3[^>]*>\s*([0-9A-Z]+\.[0-9A-Z]+)", body)
             if not mh or ".C" not in mh.group(1):

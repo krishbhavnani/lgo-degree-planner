@@ -28,8 +28,11 @@ AL_LABS_URL = "https://mitsloan.mit.edu/action-learning/explore-our-labs"
 
 # Departments to scrape. `code` is the subject-number prefix and the OSE department id;
 # `aags` flags the EECS AAGS approved-subject list (only meaningful for Course 6).
+# Every section of a department page is read, except a Common Ground section (CG_SOURCES), which
+# only the Common Ground parser reads.
 CATALOG_DEPARTMENTS = [
-    {"code": "6", "name": "Course 6 — EECS", "pages": ["m6a", "m6b", "m6c", "m6d"], "aags": True},
+    {"code": "6", "name": "Course 6 — EECS", "pages": ["m6a", "m6b", "m6c", "m6d", "m6e"],
+     "aags": True},
     {"code": "15", "name": "Course 15 — Management", "pages": ["m15a", "m15b", "m15c"],
      "aags": False},
     {"code": "2", "name": "Course 2 — MechE", "pages": ["m2a", "m2b", "m2c"], "aags": False},
@@ -64,6 +67,11 @@ MIN_DESC_SHARE = 0.90
 # Per page: fail if a field share drops more than this (absolute) below the last passing run.
 # Some pages are legitimately low on units (m2c 51%, m15c 62%: thesis / "arranged").
 MAX_FIELD_SHARE_DROP = 0.25
+# ... compared only when the last passing run parsed at least this many graduate courses from the
+# page: a share over a handful moves by a third or more per course (m6e had 2 when it was read
+# for Common Ground only; its units share then fell to 56% once its thesis and research
+# subjects, "Units arranged", were read too).
+MIN_FIELD_SHARE_BASE = 10
 
 # Signs that a public URL returned a login / single-sign-on page instead of content.
 LOGIN_HOSTS = ("idp.mit.edu", "idp.touchstonenetwork.net", "login.mit.edu", "okta.mit.edu")
