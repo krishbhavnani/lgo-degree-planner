@@ -187,6 +187,7 @@ checks it, archives it and merges it into the course database. Nothing is mainta
 | MIT Subject Listing index | department names for subjects outside the scraped departments |
 | EECS [AAGS](https://eecsis.mit.edu/degree_requirements.pcgi?program=AAGS) list | AAGS approval |
 | EECS [subject updates](https://www.eecs.mit.edu/academics/subject-updates/) | this and next term's EECS special subjects; a subject they list as satisfying AAGS is AAGS-approved too (per EECS's educational officers) |
+| EECS [Who's Teaching What](https://eecsis.mit.edu/who_is_teaching_what.pcgi) | each semester's EECS lecturers, and the real titles of special subjects the catalog lists under MIT's placeholder; it only corroborates, so a problem with it never blocks a refresh |
 | LGO handbook, Appendix 2 | pre-approved and conditionally approved design classes |
 | MIT Sloan [Action Learning](https://mitsloan.mit.edu/action-learning) booklet | which courses are Action Learning labs |
 | MIT subject evaluations | workload hours (refreshed once per term by a logged-in run; only the extracted hours are published) |

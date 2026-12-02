@@ -30,3 +30,8 @@ def key(t):
 
 def season(t):
     return t.split()[0]
+
+
+def slug(t):
+    """'Spring 2027' -> 'spring-2027' (page names, identities)."""
+    return t.lower().replace(" ", "-")

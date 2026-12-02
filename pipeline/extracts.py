@@ -83,7 +83,7 @@ def _generic_doc(ex, prov):
 
 
 BUILDERS = {"catalog": _catalog_doc, "aags": _aags_doc, "catalog_index": _generic_doc,
-            "eecs_updates": _generic_doc, "design": _generic_doc,
+            "eecs_updates": _generic_doc, "whos_teaching_what": _generic_doc, "design": _generic_doc,
             "action_learning": _generic_doc}
 
 

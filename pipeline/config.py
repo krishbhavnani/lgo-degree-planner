@@ -16,11 +16,15 @@ CATALOG_URL = "https://student.mit.edu/catalog/{}.html"
 AAGS_URL = "https://eecsis.mit.edu/degree_requirements.pcgi?program=AAGS"
 CATALOG_INDEX_URL = "https://student.mit.edu/catalog/index.cgi"
 EECS_UPDATES_URL = "https://www.eecs.mit.edu/academics/subject-updates/"
-# The earliest subject-updates semester read. Every semester on the index from this one on is
-# read (past, current and future), and new ones are picked up automatically.
+# EECS Who's Teaching What: one page per semester (?semester=S&year=2027); without parameters
+# it shows the latest semester and a menu of all of them.
+WTW_URL = "https://eecsis.mit.edu/who_is_teaching_what.pcgi"
+# The earliest semester read from the EECS sources (subject updates, Who's Teaching What). Every
+# semester they list from this one on is read (past, current and future), and new ones are
+# picked up automatically.
 # TODO: don't set it earlier than the first term the catalog tracks until meta.terms comes from
 # catalog coverage (an earlier term would make every course read "not offered" there).
-EECS_UPDATES_FIRST_TERM = "Fall 2026"
+EECS_FIRST_TERM = "Fall 2026"
 DESIGN_URL = ("https://lgo-handbook.mit.edu/students/academic-guide/"
               "overview-of-academic-requirements/appendix-2-preapproved-design-classes/")
 AL_URL = "https://mitsloan.mit.edu/action-learning"
@@ -122,11 +126,14 @@ def catalog_source(page):
 AAGS_SOURCE = Source("aags", "aags", AAGS_URL, "aags.html")
 
 # Secondary sources (B30 ticket 2b). Pages found by following links are added at run time
-# by each source module's discover() (EECS semester pages + fragments, the AL booklet PDF).
+# by each source module's discover() (EECS semester pages + fragments, Who's Teaching What
+# semester pages, the AL booklet PDF).
 CATALOG_INDEX_SOURCE = Source("catalog-index", "index", CATALOG_INDEX_URL, min_bytes=5 * 1024,
                               secondary=True)
 EECS_UPDATES_SOURCE = Source("eecs-updates", "index", EECS_UPDATES_URL, normalize="html",
                              secondary=True)
+WTW_SOURCE = Source("whos-teaching-what", "index", WTW_URL, normalize="html",
+                    min_bytes=10 * 1024, secondary=True)
 DESIGN_SOURCE = Source("design", "appendix-2", DESIGN_URL, normalize="html", secondary=True)
 AL_PAGE_SOURCE = Source("action-learning", "index", AL_URL, normalize="html", secondary=True)
 AL_LABS_SOURCE = Source("action-learning", "labs", AL_LABS_URL, normalize="html",
@@ -143,6 +150,6 @@ def build_sources(catalog_pages, secondary=True):
             out.append(catalog_source(p))
     out.append(AAGS_SOURCE)
     if secondary:
-        out += [CATALOG_INDEX_SOURCE, EECS_UPDATES_SOURCE, DESIGN_SOURCE, AL_PAGE_SOURCE,
-                AL_LABS_SOURCE]
+        out += [CATALOG_INDEX_SOURCE, EECS_UPDATES_SOURCE, WTW_SOURCE, DESIGN_SOURCE,
+                AL_PAGE_SOURCE, AL_LABS_SOURCE]
     return out

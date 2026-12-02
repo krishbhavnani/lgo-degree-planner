@@ -3,7 +3,7 @@
 The index page links one page per semester ("Subject Updates Fall 2026"); the term is taken
 from the link text because the URLs are inconsistent. Each semester page is an empty shell
 that loads its content from an eecsis.mit.edu fragment (subj_2027FA.html = Fall 2026), so we
-follow index -> semester page -> fragment. Every semester from config.EECS_UPDATES_FIRST_TERM on
+follow index -> semester page -> fragment. Every semester from config.EECS_FIRST_TERM on
 is followed (past, current and future), so corrections to a past term are still picked up and
 new semesters appear without a code change.
 
@@ -16,9 +16,9 @@ Headings can carry extra facts kept for later identity work:
 
 import re
 
-from .. import config
+from .. import config, terms
 from . import catalog
-from .common import strip_tags
+from .common import expand_numbers, strip_tags
 
 SEASONS = {"IAP": 0, "Spring": 1, "Summer": 2, "Fall": 3}
 _LINK_RE = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.I | re.S)
@@ -56,14 +56,9 @@ def semester_links(index_html):
     return out
 
 
-def term_page_name(term):
-    season, year = term.split()
-    return "%s-%s" % (season.lower(), year)
-
-
 def followed_links(index_html):
-    """The semesters we read: every (term, url) on the index from EECS_UPDATES_FIRST_TERM on."""
-    first = term_key(config.EECS_UPDATES_FIRST_TERM)
+    """The semesters we read: every (term, url) on the index from config.EECS_FIRST_TERM on."""
+    first = term_key(config.EECS_FIRST_TERM)
     return [(t, u) for t, u in semester_links(index_html) if term_key(t) >= first]
 
 
@@ -74,7 +69,7 @@ def discover(sources, results):
     if not idx or not idx.ok:
         return out
     for term, url in followed_links(idx.text()):
-        shell = config.Source("eecs-updates", term_page_name(term), url, normalize="html",
+        shell = config.Source("eecs-updates", terms.slug(term), url, normalize="html",
                               min_bytes=2048, secondary=True)
         out.append(shell)
         res = results.get(shell.key)
@@ -83,18 +78,6 @@ def discover(sources, results):
             if m:
                 out.append(config.Source("eecs-updates", m.group(1), m.group(0),
                                          normalize="html", min_bytes=1024, secondary=True))
-    return out
-
-
-def _expand_numbers(token):
-    """'6.3930/2' -> ['6.3930', '6.3932']; '6.S043/6.S983' -> both."""
-    parts = token.split("/")
-    out = [parts[0]]
-    for p in parts[1:]:
-        if "." in p:
-            out.append(p)
-        else:
-            out.append(out[0][:-len(p)] + p)
     return out
 
 
@@ -169,7 +152,7 @@ def parse_fragment(fragment_html, term, page_url, page_key):
             continue
         fields = {k.strip().lower(): strip_tags(v) for k, v in _ROW_RE.findall(body)}
         desc = re.findall(r'<div[^>]*white-space:\s*pre-line[^>]*>(.*?)</div>', body, re.I | re.S)
-        numbers = _expand_numbers(m.group(2).upper())
+        numbers = expand_numbers(m.group(2).upper())
         records.append({
             "number": "/".join(numbers),
             "numbers": numbers,
@@ -194,7 +177,7 @@ def parse_fragment(fragment_html, term, page_url, page_key):
 
 def extract(sources, results):
     """Parse every fetched fragment. Problems are (level, message)."""
-    problems, records, terms = [], [], []
+    problems, records, semesters = [], [], []
     idx = results.get(config.EECS_UPDATES_SOURCE.key)
     if not idx or not idx.ok:
         return {"records": [], "terms": [], "problems": [("fail", "subject-updates index "
@@ -204,7 +187,7 @@ def extract(sources, results):
         problems.append(("fail", "no semester links found on the subject-updates index"))
     by_page = {s.page: s for s in sources if s.kind == "eecs-updates"}
     for term, url in links:
-        shell = by_page.get(term_page_name(term))
+        shell = by_page.get(terms.slug(term))
         res = results.get(shell.key) if shell else None
         if not res or not res.ok:
             problems.append(("fail", "%s page not fetched" % term))
@@ -221,7 +204,7 @@ def extract(sources, results):
         recs = parse_fragment(frag.text(), term, url, "eecs-updates/%s" % fm.group(1))
         if not recs:
             problems.append(("fail", "%s: no subjects found in %s" % (term, fm.group(1))))
-        terms.append({"term": term, "page": url, "fragment": fm.group(0),
-                      "subjects": len(recs)})
+        semesters.append({"term": term, "page": url, "fragment": fm.group(0),
+                          "subjects": len(recs)})
         records += recs
-    return {"records": records, "terms": terms, "problems": problems}
+    return {"records": records, "terms": semesters, "problems": problems}

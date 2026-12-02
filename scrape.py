@@ -6,8 +6,9 @@ Pipeline (see pipeline/):
   1. collect   fetch every registered source politely (or read the .scratch/ cache)
   2. extract   each source module in pipeline/sources/ parses its pages into an extract:
                catalog + AAGS (primary: any failure blocks publishing), and the secondary
-               sources catalog index, EECS subject updates, LGO design list, Action Learning
-               booklet (a failure keeps that source's last good extract, exit 2)
+               sources catalog index, EECS subject updates, EECS Who's Teaching What, LGO
+               design list, Action Learning booklet (a failure keeps that source's last good
+               extract, exit 2)
   3. check     guardrails; any failure -> nothing written, exit 1
   4. archive   with --refresh: raw pages saved change-only, gzipped, into .data/ (a worktree of
                the public `data` branch), plus extracts/ written from passing runs. Never
@@ -46,7 +47,7 @@ from pipeline import db as course_db
 from pipeline import extracts, guardrails, identity, publish, snapshots
 from pipeline.fetch import Fetcher, FetchResult
 from pipeline.sources import (aags, action_learning, catalog, catalog_index, design,
-                              eecs_updates, evals)
+                              eecs_updates, evals, whos_teaching_what)
 from pipeline import terms
 from pipeline.sources.common import dedupe
 
@@ -84,7 +85,8 @@ def _get(source, refresh, fetcher, results):
 
 def collect(sources, refresh, fetcher=None):
     """Fetch every source (live with --refresh, else from .scratch/ cache when present), then
-    follow discovered links (EECS semester pages and fragments, the Action Learning booklet).
+    follow discovered links (EECS semester pages and fragments, Who's Teaching What semester
+    pages, the Action Learning booklet).
 
     Returns (all sources including discovered ones, results by source key). Fetched pages are
     not written to the .scratch/ cache here; main() does that only after the guardrails pass.
@@ -96,6 +98,7 @@ def collect(sources, refresh, fetcher=None):
     all_sources = list(sources)
     for _ in range(3):  # index -> semester page -> fragment needs two rounds
         found = eecs_updates.discover(all_sources, results) + \
+            whos_teaching_what.discover(all_sources, results) + \
             action_learning.discover(all_sources, results)
         new = [s for s in dict.fromkeys(found) if s.key not in results]
         if not new:
@@ -114,9 +117,11 @@ def _page_ok(source, res):
             not guardrails.is_login_page(res))
 
 
-def secondary(name, kind, sources, results, parse, archive_dir, drop_check=True):
+def secondary(name, kind, sources, results, parse, archive_dir, drop_check=True, blocking=True):
     """Run parse(last_good) for one secondary source; on failure return the last good extract
-    (marked _fallback) with a warning, or a failing extract if there is none."""
+    (marked _fallback) with a warning. With none to fall back on, the failure blocks publishing,
+    unless blocking=False: a source that only corroborates others (Who's Teaching What) then
+    gives what it parsed, with a warning."""
     last = extracts.load(archive_dir, name) if archive_dir else None
     try:
         fresh = parse(last)
@@ -142,7 +147,8 @@ def secondary(name, kind, sources, results, parse, archive_dir, drop_check=True)
             [p for p in keep if p[0] == "info"]
         last["_fallback"] = True
         return last
-    fresh["problems"] = [("fail", "%s: %s (no earlier extract to fall back on)" %
+    fresh["problems"] = [("fail" if blocking else "warn",
+                          "%s: %s (no earlier extract to fall back on)" %
                           (name, "; ".join(reasons)))] + keep
     return fresh
 
@@ -249,6 +255,10 @@ def build(sources, results, archive_dir=None):
         "eecs_updates", "eecs-updates", sources, results,
         lambda last: eecs_updates.extract(sources, results), archive_dir, drop_check=False)
     special = [r for r in ex["eecs_updates"]["records"] if "Graduate" in (r.get("level") or "")]
+    ex["whos_teaching_what"] = secondary(
+        "whos_teaching_what", whos_teaching_what.KIND, sources, results,
+        lambda last: whos_teaching_what.extract(sources, results, last), archive_dir,
+        drop_check=False, blocking=False)
 
     print("Parsing catalog...")
     cat_pages = {s.page: results[s.key].text() for s in sources if s.kind == "catalog"}

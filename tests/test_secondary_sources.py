@@ -143,7 +143,7 @@ class EecsUpdatesTest(unittest.TestCase):
         sources = [cat, config.EECS_UPDATES_SOURCE]
         results = {cat.key: ok("<title>IAP/Spring\n2027 Course 6</title>"),
                    config.EECS_UPDATES_SOURCE.key: ok(index)}
-        self.assertEqual(config.EECS_UPDATES_FIRST_TERM, "Fall 2026")
+        self.assertEqual(config.EECS_FIRST_TERM, "Fall 2026")
         shells = eecs_updates.discover(sources, results)
         self.assertEqual([s.key for s in shells], ["eecs-updates/spring-2027", "eecs-updates/fall-2026"])
         codes = {"spring-2027": "subj_2027SP", "fall-2026": "subj_2027FA"}
