@@ -19,7 +19,7 @@ from . import config, terms
 FEED_PATH = os.path.join("db", "changes.jsonl")
 RECENT_DAYS = 180
 _COURSE_KEYS = ("id", "number", "kind", "title", "department", "category", "description", "url",
-                "prereq_raw", "prereq_numbers", "meets_with", "group", "aliases",
+                "prereq_raw", "prereq_numbers", "meets_with", "same_as", "group", "aliases",
                 "range_numbers", "designations", "evals", "first_seen", "last_seen", "removed",
                 "renumbered_to")
 _OFFERING_KEYS = ("status", "units", "half", "instructor", "schedule_summary", "schedule", "first_seen",

@@ -4,7 +4,7 @@
 //   const cat = Catalog.load(window.COURSE_DB)       ({today} for tests; default: the clock)
 //   cat.currentTerm / cat.today   the term students are in today ("now" everywhere in the app)
 //   cat.get(id) / cat.byNumber(number) / cat.resolve(number, term)
-//   cat.info(id)            {aags, design, department}  (what the degree rules read)
+//   cat.info(id)            {aags, design, department, kind, same_as}  (what the degree rules read)
 //   cat.offering(id, term)  that term's offering, or the course's reference offering
 //   cat.status(id, term)    {code, symbol, label, tip}  (see LEGEND)
 //   cat.coverage(term)      "before" | "after" | null   (why a term has no schedule data)
@@ -102,7 +102,8 @@ const Catalog = (() => {
       const c = get(id);
       if (!c) return {};
       const d = c.designations || {};
-      return { aags: aagsLabel(c), design: d.design ? d.design.value : null, department: c.department };
+      return { aags: aagsLabel(c), design: d.design ? d.design.value : null, department: c.department,
+        kind: c.kind, same_as: c.same_as || [] };
     }
     // AAGS: "Approved" when the course has an aags designation (the official AAGS list, or the
     // EECS Subject Updates saying it satisfies AAGS; the pipeline decides which, so its presence
@@ -112,10 +113,6 @@ const Catalog = (() => {
     // Where an approval comes from, for the badge's tooltip.
     const aagsSource = a => a.source === "EECS subject updates" ? `EECS subject updates, ${a.scope}: "${a.text}"`
       : "On the EECS AAGS list";
-    // Courses a student may count toward AAGS on their own call: special subjects (their topic
-    // changes each term), unless already approved.
-    const claimable = id => { const c = get(id), d = (c && c.designations) || {};
-      return !!c && !d.aags && c.kind === "special"; };
 
     function status(id, term) {
       const k = termKey(term);
@@ -202,7 +199,7 @@ const Catalog = (() => {
       };
     }
 
-    return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, addable, isPastTracked, tracked, coverage, claimable, row, remaining, termsSummary, inScope, byTerm, termKey };
+    return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, addable, isPastTracked, tracked, coverage, row, remaining, termsSummary, inScope, byTerm, termKey };
   }
 
   return { load, LEGEND, AAGS_FILTER, termKey, termOn, shortTerm, mitCompare };

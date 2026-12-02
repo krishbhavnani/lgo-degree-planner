@@ -8,7 +8,7 @@ const files = programFiles();
 const BASE = "lgo";
 const KINDS = ["primary", "addon", "special"];
 const TYPES = ["sum", "count", "from_set"];
-const DESIGNATIONS = ["aags", "design"];
+const DESIGNATIONS = ["aags", "design", "kind"];
 const majors = Object.values(files).filter(p => p.id !== BASE);
 const isMarker = x => x && x.program === true;
 const dupes = ids => ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -64,11 +64,14 @@ for (const major of majors) {
     for (const c of p.categories) assert.ok(KINDS.includes(c.kind), `${c.id}: kind ${c.kind}`);
     for (const [id, l] of Object.entries(p.lists)) {
       if (l.claimable) assert.ok(l.claim_label && /\{courses\}/.test(l.claim_note || ""), `${id}: claimable lists need claim_label and a claim_note with {courses}`);
+      if (l.claimable) assert.ok(hasList(l.claimable) && l.claimable !== id, `${id}: claimable names the list of courses that may be claimed`);
+      if (l.not_same_as != null) assert.doesNotThrow(() => new RegExp(l.not_same_as), `${id}: not_same_as`);
       if (Array.isArray(l)) assert.ok(l.every(n => typeof n === "string"), id);
       else if (l.pattern != null) assert.doesNotThrow(() => new RegExp(l.pattern), id);
       else {
         assert.ok(DESIGNATIONS.includes(l.designation), `${id}: designation ${l.designation}`);
         assert.ok(l.value != null, `${id}: needs a value`);
+        assert.ok(l.not_same_as == null, `${id}: not_same_as goes with a pattern`);
       }
     }
     for (const r of p.classify) {

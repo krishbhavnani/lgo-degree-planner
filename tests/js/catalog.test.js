@@ -85,7 +85,7 @@ test("a special subject's number resolves to the topic running that term", () =>
 
 test("what the rules read about a course", () => {
   // On the AAGS list: "Approved" (this fixture holds an older stored value, which reads the same).
-  assert.deepEqual(cat.info("6.5060"), { aags: "Approved", design: null, department: "Course 6 — EECS" });
+  assert.deepEqual(cat.info("6.5060"), { aags: "Approved", design: null, department: "Course 6 — EECS", kind: "regular", same_as: [] });
   assert.equal(cat.info("6.1220").aags, "Not approved");          // AAGS department, not on the list
   assert.equal(cat.info("15.005").aags, "N/A");                    // not a department the list covers
   assert.equal(cat.info("15.S04~generative-ai-lab").design, "approved");
@@ -107,7 +107,7 @@ test("titles and offerings by term", () => {
   assert.equal(cat.get("nope"), null);
 });
 
-test("an AAGS designation from the EECS Subject Updates reads Approved; only unapproved special subjects are claimable", () => {
+test("an AAGS designation from the EECS Subject Updates reads Approved, with its source", () => {
   const db2 = JSON.parse(JSON.stringify(db));
   db2.courses.push({ id: "6.S978~engineering-ai", number: "6.S978", kind: "special", title: "Engineering AI", department: "Course 6 — EECS",
     designations: { aags: { value: "Approved", source: "EECS subject updates", scope: "Fall 2026", text: "AUS, AAGS in Computer Systems" } },
@@ -119,10 +119,6 @@ test("an AAGS designation from the EECS Subject Updates reads Approved; only una
   assert.equal(c2.row(c2.get("6.1220")).aags_source, null);
   assert.deepEqual(Catalog.AAGS_FILTER.map(([, label]) => label), ["AAGS approved", "Not approved"]);
   assert.equal(c2.info("6.S978~engineering-ai").aags, "Approved");           // the rules count it
-  assert.equal(c2.claimable("6.S978~engineering-ai"), false);                  // approved: nothing to claim
-  assert.equal(c2.claimable("15.S04~special-seminar-in-management"), true);   // any other special subject
-  assert.equal(c2.claimable("6.5060"), false);                                  // regular, approved
-  assert.equal(c2.claimable("6.1220"), false);                                  // regular, not approved
 });
 
 test("Term scope: your remaining terms by default; 'all' or the term itself shows the rest", () => {

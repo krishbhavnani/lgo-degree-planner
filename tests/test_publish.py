@@ -13,7 +13,7 @@ class PublishTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="lgo-dp-test-")
         self.db = cdb.empty()
-        run(self.db, [row("15.100", "Strategy", terms=("Fall", "Spring"))])
+        run(self.db, [row("15.100", "Strategy", terms=("Fall", "Spring"), same_as=["2.100"])])
 
     def tearDown(self):
         shutil.rmtree(self.dir)
@@ -25,6 +25,7 @@ class PublishTest(unittest.TestCase):
                                               "Spring 2028"])
         (c,) = p["courses"]
         self.assertEqual(c["id"], "15.100")
+        self.assertEqual(c["same_as"], ["2.100"])           # cross-listings: the rules read them
         self.assertNotIn("history", c)
         off = c["offerings"]["Fall 2026"]
         self.assertEqual(off["status"], "listed")

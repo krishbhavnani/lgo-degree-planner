@@ -10,9 +10,10 @@
 //   classify(program, number, courseInfo)          default category for a newly added course
 //   evaluate(program, items, courseInfo, targets, known)  {requirements, terms}
 //   listMembers(program, listId, numbers, courseInfo)  which of `numbers` are on a list
+//   canClaim(program, listId, number, courseInfo)  may the student count it toward a list?
 //
-// courseInfo(key) -> {aags, design, department} (fields may be missing). key is an item's course
-// id when it has one (a special subject's topics differ), else its number.
+// courseInfo(key) -> {aags, design, department, kind, same_as} (fields may be missing). key is an
+// item's course id when it has one (a special subject's topics differ), else its number.
 // targets: requirement id -> the user's own target, replacing min_units (min_courses for "count").
 // known: every course number in the catalog, so notes can name a list's current members.
 const Engine = (() => {
@@ -54,13 +55,16 @@ const Engine = (() => {
   }
   const termLabels = (program, year) => program.terms.map(t => slotLabel(program, t.slot, year));
 
-  // A list is explicit numbers, a number pattern, or a course designation from the data.
-  // infoOf() returns the course's designations; only designation lists call it.
+  // A list is explicit numbers, a number pattern, or a course fact from the data ("designation":
+  // a courseInfo field such as aags, design or kind, and the value it must have). A pattern list
+  // can leave out numbers (except) and courses cross-listed with numbers matching not_same_as.
+  // infoOf() returns the course's courseInfo; only lists that need data call it.
   function inList(program, listId, number, infoOf) {
     const l = program.lists[listId];
     if (!l) throw new Error("unknown list: " + listId);
     if (Array.isArray(l)) return l.includes(number);
-    if (l.pattern != null) return new RegExp(l.pattern).test(number) && !(l.except || []).includes(number);
+    if (l.pattern != null) return new RegExp(l.pattern).test(number) && !(l.except || []).includes(number) &&
+      !(l.not_same_as && ((infoOf() || {}).same_as || []).some(n => new RegExp(l.not_same_as).test(n)));
     if (l.designation) return (infoOf() || {})[l.designation] === l.value;
     throw new Error("list " + listId + " has no numbers, pattern or designation");
   }
@@ -69,6 +73,14 @@ const Engine = (() => {
   const listMembers = (program, listId, numbers, info) => [...new Set(numbers)]
     .filter(n => inList(program, listId, n, () => info(n)))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  // A claimable list names, in `claimable`, the list of courses a student may count toward it on
+  // their own call (with an approval the data can't show); a course already on the list counts
+  // anyway, so it isn't claimable.
+  function canClaim(program, listId, number, infoOf) {
+    const l = program.lists[listId];
+    return !!(l && l.claimable) && inList(program, l.claimable, number, infoOf) && !inList(program, listId, number, infoOf);
+  }
 
   function classify(program, number, info) {
     const infoOf = () => info(number) || {};
@@ -91,8 +103,10 @@ const Engine = (() => {
   const defaultTarget = r => r.type === "count" ? r.min_courses : r.min_units;
 
   // from_set: candidates are bundles plus single courses on the list (bundle courses and the
-  // `exclude` categories never count singly). The largest fill the requirement until it has both
-  // its minimum courses and units; ties keep plan order. The courses used are claimed.
+  // `exclude` categories never count singly), each at least min_course_units when the requirement
+  // sets one (smaller ones stay free for other requirements). The largest fill the requirement
+  // until it has both its minimum courses and units; ties keep plan order. The courses used are
+  // claimed.
   function fromSet(program, r, scheduled, info, target, claimed, known) {
     const items = scheduled.filter(it => inPool(it, r.pool));
     const bundles = (r.bundles || []).map(id => program.bundles.find(b => b.id === id));
@@ -114,7 +128,7 @@ const Engine = (() => {
       }
     }
     const inBundle = it => bundles.some(b => it.number === b.lead || inList(program, b.partners, it.number, () => info(keyOf(it))));
-    // A claimable list (AAGS) also takes courses the student counts on their own call.
+    // A claimable list also takes courses the student counts on their own call.
     const list = program.lists[r.list];
     for (const it of items) {
       if (inBundle(it) || inPool(it, r.exclude)) continue;
@@ -122,10 +136,11 @@ const Engine = (() => {
       const claimed = !listed && !!list.claimable && (it.claims || []).includes(r.list);
       if (listed || claimed) cands.push({ ids: [it.id], label: it.number, units: unitsOf(it), claimed });
     }
-    cands.sort((a, b) => b.units - a.units);
+    const big = cands.filter(c => c.units >= (r.min_course_units || 0));
+    big.sort((a, b) => b.units - a.units);
     const core = [];
     let total = 0;
-    for (const c of cands) {
+    for (const c of big) {
       if (core.length >= r.min_courses && total >= target) break;
       core.push(c);
       total += c.units;
@@ -179,7 +194,7 @@ const Engine = (() => {
     return { requirements, terms };
   }
 
-  return { resolve, termLabels, classify, evaluate, listMembers, defaultTarget, UNASSIGNED };
+  return { resolve, termLabels, classify, evaluate, listMembers, canClaim, defaultTarget, UNASSIGNED };
 })();
 
 if (typeof module !== "undefined") module.exports = Engine;

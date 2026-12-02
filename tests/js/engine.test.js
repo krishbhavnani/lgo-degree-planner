@@ -92,6 +92,36 @@ test("a course the EECS Subject Updates approve counts toward AAGS without a cla
   assert.ok(res.counted.includes("6.S978"));
 });
 
+test("a claimable list offers its claim only to the courses it names, minus those already on it", () => {
+  // EECS: special subjects not on the AAGS list, as before the rule moved into the program file.
+  const kinds = { "6.S978": { kind: "special" }, "6.S979": { kind: "special", aags: "Approved" }, "6.1220": { kind: "regular" } };
+  const can = n => Engine.canClaim(program, "aags", n, () => kinds[n]);
+  assert.deepEqual(["6.S978", "6.S979", "6.1220"].map(can), [true, false, false]);
+  assert.equal(Engine.canClaim(program, "c51_modules", "6.S978", () => kinds["6.S978"]), false);   // not claimable
+});
+
+test("from_set: a per-course unit minimum, and a list leaving out cross-listings", () => {
+  const p = { ...program, lists: { ...program.lists,
+      c2: { pattern: "^2\\.", not_same_as: "^15\\.", claimable: "c2_all", claim_label: "C2", claim_note: "Yours: {courses}." },
+      c2_all: { pattern: "^2\\." } },
+    requirements: [{ id: "c2", group: "X", label: "C2", type: "from_set", pool: ["Eng Elective"], list: "c2",
+      min_courses: 2, min_course_units: 12, min_units: 24 },
+      { id: "rest", group: "X", label: "Rest", type: "sum", pool: ["Eng Elective"], exclude_claimed: "c2", min_units: 0 }] };
+  const facts = { "2.907": { same_as: ["10.807", "15.371"] }, "2.29": { same_as: [] }, "2.140": {}, "2.S01": {} };
+  const it = (id, number, units, extra = {}) => ({ id, number, title: number, units, tags: ["Eng Elective"], term: "Fall 2026", audit: false, ...extra });
+  const run = items => Object.fromEntries(Engine.evaluate(p, items, n => facts[n] || {}).requirements.map(r => [r.id, r]));
+  // A 9u subject doesn't count toward C2 but stays an elective; 2.907 (= 15.371) isn't on the list.
+  let res = run([it("a", "2.29", 12), it("b", "2.S01", 9), it("c", "2.907", 12)]);
+  assert.deepEqual([res.c2.value, res.c2.courses, res.c2.met, res.c2.counted], [12, 1, false, ["2.29"]]);
+  assert.deepEqual(res.rest.counted, ["2.S01", "2.907"]);
+  assert.equal(Engine.canClaim(p, "c2", "2.907", () => facts["2.907"]), true);
+  assert.equal(Engine.canClaim(p, "c2", "2.29", () => facts["2.29"]), false);    // already on it
+  // Claimed, 2.907 counts, with the claim note.
+  res = run([it("a", "2.29", 12), it("b", "2.S01", 9), it("c", "2.907", 12, { claims: ["c2"] })]);
+  assert.deepEqual([res.c2.value, res.c2.met, res.c2.notes], [24, true, ["Yours: 2.907."]]);
+  assert.deepEqual(res.rest.counted, ["2.S01"]);
+});
+
 test("listMembers names a list's current members in catalog order", () => {
   const nums = ["SCM.C51", "6.C51", "15.C51", "6.C511", "2.C51", "1.C53", "15.C51"];
   assert.deepEqual(Engine.listMembers(program, "c51_modules", nums, info), ["2.C51", "6.C511", "15.C51", "SCM.C51"]);
