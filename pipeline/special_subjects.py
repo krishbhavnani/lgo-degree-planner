@@ -27,6 +27,10 @@ Each field comes from the first source that has it:
                             older subject-updates page; no title is taken from it)
 The offering records which sources confirm it ("sources": ["websis", "wtw", ...]).
 
+A range row of special subjects ("6.S963-6.S967 Special Studies: EECS") follows the same rule as
+one number: a source naming any of its numbers for a term is evidence for the row. (A number
+the EECS updates list leaves the range for a row of its own: catalog.parse_departments.)
+
 EECS update listings that WebSIS doesn't have at all (a new number, a non-EECS cross-listing) go
 through the same merge, so each is one listed offering in the term the updates name.
 """
@@ -40,8 +44,9 @@ from .sources.common import dedupe
 SOURCE_NAMES = ("websis", "eecs_updates", "wtw", "action_learning")
 WTW_DEPARTMENT = "6."   # Who's Teaching What covers EECS: only its numbers are checked against it
 def handles(number):
-    """Numbers merged term by term: special subjects (not range rows)."""
-    return identity.is_special(number) and not identity.is_range(number)
+    """Numbers merged term by term: special subjects, and range rows of them ("6.S963-6.S967",
+    numbers WebSIS lists together under one placeholder)."""
+    return identity.is_special(number)
 
 
 # ---------------------------------------------------------------------------
@@ -237,10 +242,13 @@ def rows(catalog_records, update_records, wtw_records, labs, years, index_record
     out, left_out, timed_not_in_wtw = [], [], []
     for n in dedupe(numbers):
         row = websis.get(n)
+        nums = (row or {}).get("range_numbers") or [n]   # a range row's numbers, else just n
+        find = lambda source, t: next((source[(m, t)] for m in nums if (m, t) in source), None)
         kept = 0
-        for t in _candidate_terms(row, named.get(n, ()), years):
-            update = updates.get((n, t))
-            facts = merge(n, t, years, row, update, wtw.get((n, t)), labs.get(n))
+        for t in _candidate_terms(row, set().union(*(named.get(m, ()) for m in nums)), years):
+            update = find(updates, t)
+            facts = merge(n, t, years, row, update, find(wtw, t),
+                          next((labs[m] for m in nums if m in labs), None))
             if not facts:
                 continue
             kept += 1

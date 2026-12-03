@@ -118,6 +118,22 @@ class InclusionTest(unittest.TestCase):
         self.assertIn("special subjects left out, no times or source for any term (MIT "
                       "placeholders): 2: 6.S890, 2.S999", notes)
 
+    def test_a_range_row_follows_the_same_rule(self):
+        # "6.S963-6.S967 Special Studies: EECS": no times, and no source names any of its numbers.
+        members = ["6.S963", "6.S965", "6.S966", "6.S967"]   # 6.S964 left for its own row
+        rng = websis("6.S963-6.S967", "Special Studies: EECS", terms=("Fall",),
+                     range_numbers=members)
+        rows, notes = merged([rng])
+        self.assertEqual(rows, {})
+        self.assertIn("6.S963-6.S967", notes[0])
+        # A source naming one of its numbers for a term is evidence for the row.
+        rows, _ = merged([rng], wtw_rows=[wtw(["6.S966"], "Grid Control", ["A. B."],
+                                              term="Fall 2027")])
+        self.assertEqual(list(rows), [("6.S963-6.S967", "Fall 2027")])
+        obs = observe(list(rows.values()))
+        self.assertEqual((obs["6.S963-6.S967"]["kind"], list(obs["6.S963-6.S967"]["offerings"])),
+                         ("range", ["Fall 2027"]))
+
     def test_a_real_catalog_title_needs_no_other_evidence(self):
         rows, _ = merged([websis("15.S99", "Topics in Supply Chains", terms=("Spring",))])
         self.assertEqual({t: r["term_status"] for (n, t), r in rows.items()},
