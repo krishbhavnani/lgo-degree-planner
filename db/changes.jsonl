@@ -1015,3 +1015,509 @@
 {"date": "2026-12-01", "run_id": "2026-12-01T171333Z", "id": "6.S978~engineering-ai-systems-and-agents", "number": "6.S978", "kind": "changed", "field": "designations", "old": {"aags_note": {"text": "AUS, AAGS in Computer Systems and Artificial Intelligence", "source": "EECS subject updates", "scope": "Fall 2026"}}, "new": {"aags": {"value": "Approved", "source": "EECS subject updates", "scope": "Fall 2026", "text": "AUS, AAGS in Computer Systems and Artificial Intelligence"}}}
 {"date": "2026-12-01", "run_id": "2026-12-01T171333Z", "id": "6.S979~introduction-to-llm-inference-systems", "number": "6.S979", "kind": "changed", "field": "designations", "old": {"aags_note": {"text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration", "source": "EECS subject updates", "scope": "Fall 2026"}}, "new": {"aags": {"value": "Approved", "source": "EECS subject updates", "scope": "Fall 2026", "text": "AAGS in Computer Systems concentration and Artificial Intelligence concentration"}}}
 {"date": "2026-12-01", "run_id": "2026-12-01T171333Z", "id": "6.S980~quantum-error-correction", "number": "6.S980", "kind": "changed", "field": "designations", "old": {"aags_note": {"text": "AUS, AAGS in Applied Physics", "source": "EECS subject updates", "scope": "Fall 2026"}}, "new": {"aags": {"value": "Approved", "source": "EECS subject updates", "scope": "Fall 2026", "text": "AUS, AAGS in Applied Physics"}}}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S02~spring-2027", "number": "15.S02", "kind": "changed", "field": "id", "old": "15.S02~special-seminar-in-management", "new": "15.S02~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S05~spring-2027", "number": "15.S05", "kind": "changed", "field": "id", "old": "15.S05~special-seminar-in-management", "new": "15.S05~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S08~spring-2027", "number": "15.S08", "kind": "changed", "field": "id", "old": "15.S08~special-seminar-in-management", "new": "15.S08~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S09~spring-2027", "number": "15.S09", "kind": "changed", "field": "id", "old": "15.S09~special-seminar-in-management", "new": "15.S09~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S11~iap-2027", "number": "15.S11", "kind": "changed", "field": "id", "old": "15.S11~special-seminar-in-management", "new": "15.S11~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S12~spring-2027", "number": "15.S12", "kind": "changed", "field": "id", "old": "15.S12~special-seminar-in-management", "new": "15.S12~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S13~spring-2027", "number": "15.S13", "kind": "changed", "field": "id", "old": "15.S13~special-seminar-in-management", "new": "15.S13~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S16~spring-2027", "number": "15.S16", "kind": "changed", "field": "id", "old": "15.S16~special-seminar-in-management", "new": "15.S16~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S19~spring-2027", "number": "15.S19", "kind": "changed", "field": "id", "old": "15.S19~special-seminar-in-management", "new": "15.S19~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S50~iap-2027", "number": "15.S50", "kind": "changed", "field": "id", "old": "15.S50~special-seminar-in-management", "new": "15.S50~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S51~spring-2027", "number": "15.S51", "kind": "changed", "field": "id", "old": "15.S51~special-seminar-in-management", "new": "15.S51~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S52~iap-2027", "number": "15.S52", "kind": "changed", "field": "id", "old": "15.S52~special-seminar-in-management", "new": "15.S52~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S55~iap-2027", "number": "15.S55", "kind": "changed", "field": "id", "old": "15.S55~special-seminar-in-management", "new": "15.S55~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S56~iap-2027", "number": "15.S56", "kind": "changed", "field": "id", "old": "15.S56~special-seminar-in-management", "new": "15.S56~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S60~iap-2027", "number": "15.S60", "kind": "changed", "field": "id", "old": "15.S60~special-seminar-in-management", "new": "15.S60~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S61~iap-2027", "number": "15.S61", "kind": "changed", "field": "id", "old": "15.S61~special-seminar-in-management", "new": "15.S61~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S64~iap-2027", "number": "15.S64", "kind": "changed", "field": "id", "old": "15.S64~special-seminar-in-management", "new": "15.S64~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S65~iap-2027", "number": "15.S65", "kind": "changed", "field": "id", "old": "15.S65~special-seminar-in-management", "new": "15.S65~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S70~spring-2027", "number": "15.S70", "kind": "changed", "field": "id", "old": "15.S70~special-seminar-in-management", "new": "15.S70~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S71~spring-2027", "number": "15.S71", "kind": "changed", "field": "id", "old": "15.S71~special-seminar-in-management", "new": "15.S71~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S797~spring-2027", "number": "2.S797", "kind": "changed", "field": "id", "old": "2.S797~graduate-special-subject-in-mechanical-engineering", "new": "2.S797~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S981~spring-2027", "number": "2.S981", "kind": "changed", "field": "id", "old": "2.S981~graduate-special-subject-in-mechanical-engineering", "new": "2.S981~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S984~iap-2027", "number": "2.S984", "kind": "changed", "field": "id", "old": "2.S984~graduate-special-subject-in-mechanical-engineering", "new": "2.S984~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S987~spring-2027", "number": "2.S987", "kind": "changed", "field": "id", "old": "2.S987~special-subject-in-mechanical-engineering", "new": "2.S987~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S990~spring-2027", "number": "2.S990", "kind": "changed", "field": "id", "old": "2.S990~graduate-special-subject-in-mechanical-engineering", "new": "2.S990~spring-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S992~iap-2027", "number": "2.S992", "kind": "changed", "field": "id", "old": "2.S992~graduate-special-subject-in-mechanical-engineering", "new": "2.S992~iap-2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.5350", "number": "6.5350", "kind": "changed", "field": "description", "old": "Explores topics around matrix multiplication (MM) and its use in the design of graph algorithms. Focuses on problems such as transitive closure, shortest paths, graph matching, and other classical graph problems. Explores fast approximation algorithms when MM techniques are too expensive. Staff", "new": "Explores topics around matrix multiplication (MM) and its use in the design of graph algorithms. Focuses on problems such as transitive closure, shortest paths, graph matching, and other classical graph problems. Explores fast approximation algorithms when MM techniques are too expensive."}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.5350", "number": "6.5350", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": null, "new": "V. Vassilevska Williams"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.7720", "number": "6.7720", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "D. Gamarnik", "new": "K. Liu"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9020", "number": "6.9020", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9020", "number": "6.9020", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9162", "number": "6.9162", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9162", "number": "6.9162", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9162", "number": "6.9162", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9230", "number": "6.9230", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9230", "number": "6.9230", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9230", "number": "6.9230", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9240", "number": "6.9240", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9240", "number": "6.9240", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9240", "number": "6.9240", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9250", "number": "6.9250", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9250", "number": "6.9250", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9250", "number": "6.9250", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9260", "number": "6.9260", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9260", "number": "6.9260", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9260", "number": "6.9260", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9270", "number": "6.9270", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9270", "number": "6.9270", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9280", "number": "6.9280", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9280", "number": "6.9280", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9280", "number": "6.9280", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9280", "number": "6.9280", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9302", "number": "6.9302", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9302", "number": "6.9302", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9302", "number": "6.9302", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9350", "number": "6.9350", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9350", "number": "6.9350", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9350", "number": "6.9350", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9700", "number": "6.9700", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9700", "number": "6.9700", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9710", "number": "6.9710", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9710", "number": "6.9710", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9710", "number": "6.9710", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9710", "number": "6.9710", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9710", "number": "6.9710", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9720", "number": "6.9720", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9720", "number": "6.9720", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9720", "number": "6.9720", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9720", "number": "6.9720", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9720", "number": "6.9720", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9830", "number": "6.9830", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9840", "number": "6.9840", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9870", "number": "6.9870", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9870", "number": "6.9870", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9870", "number": "6.9870", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9870", "number": "6.9870", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9870", "number": "6.9870", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9870", "number": "6.9870", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9880", "number": "6.9880", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9880", "number": "6.9880", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9880", "number": "6.9880", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9880", "number": "6.9880", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9880", "number": "6.9880", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9880", "number": "6.9880", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9900", "number": "6.9900", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9900", "number": "6.9900", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9900", "number": "6.9900", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9900", "number": "6.9900", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9910", "number": "6.9910", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9910", "number": "6.9910", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9910", "number": "6.9910", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9910", "number": "6.9910", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9910", "number": "6.9910", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9910", "number": "6.9910", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9920", "number": "6.9920", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9920", "number": "6.9920", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9920", "number": "6.9920", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9920", "number": "6.9920", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9920", "number": "6.9920", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9920", "number": "6.9920", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9930", "number": "6.9930", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9930", "number": "6.9930", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9932", "number": "6.9932", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9932", "number": "6.9932", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9932", "number": "6.9932", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9932", "number": "6.9932", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9932", "number": "6.9932", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9932", "number": "6.9932", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9940", "number": "6.9940", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9950", "number": "6.9950", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9960", "number": "6.9960", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9970", "number": "6.9970", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9970", "number": "6.9970", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9990", "number": "6.9990", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9991", "number": "6.9991", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9991", "number": "6.9991", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9991", "number": "6.9991", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9991", "number": "6.9991", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9992", "number": "6.9992", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9992", "number": "6.9992", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9992", "number": "6.9992", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9992", "number": "6.9992", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9993", "number": "6.9993", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9993", "number": "6.9993", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9993", "number": "6.9993", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9993", "number": "6.9993", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9994", "number": "6.9994", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9994", "number": "6.9994", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9994", "number": "6.9994", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9994", "number": "6.9994", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9995", "number": "6.9995", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9995", "number": "6.9995", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9995", "number": "6.9995", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.9995", "number": "6.9995", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THG", "number": "6.THG", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "Fall 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "IAP 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "IAP 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "Spring 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "Summer 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.THM", "number": "6.THM", "kind": "offering_added", "term": "Summer 2028"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.070", "number": "15.070", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "D. Gamarnik", "new": "K. Liu"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.341", "number": "15.341", "kind": "changed", "term": "Spring 2027", "field": "schedule_summary", "old": "Lecture: Wed 09:00–12:00", "new": "Lecture: Thu 09:00–12:00"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.346", "number": "15.346", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "L. Bailyn", "new": "R. Pozen"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.347", "number": "15.347", "kind": "changed", "field": "description", "old": "Introduces the process of social research, emphasizing the conceptualization of research choices to ensure validity, relevance, and discovery. Includes research design and techniques of data collection as well as issues in the understanding, analysis, and interpretation of data. Staff", "new": "Introduces the process of social research, emphasizing the conceptualization of research choices to ensure validity, relevance, and discovery. Includes research design and techniques of data collection as well as issues in the understanding, analysis, and interpretation of data."}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.347", "number": "15.347", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": null, "new": "A. van Loon"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.398", "number": "15.398", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "S. Hockfield", "new": "R. Locke"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.410", "number": "15.410", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "J. Cohen", "new": "G. Gensler"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.437", "number": "15.437", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "D. Lucas", "new": "D. Bergstresser"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.438", "number": "15.438", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "D. Lucas", "new": "D. Bergstresser"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.482", "number": "15.482", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "A. Lo", "new": "S. Chaudhuri"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.509", "number": "15.509", "kind": "changed", "field": "description", "old": "Joint practicum and action learning subject in which interdisciplinary teams of management, planning, and real estate students address real-world investment and development challenges posed by industry clients. Topics vary by client project and may include: investment analysis and capital strategy, asset repositioning and portfolio optimization, market entry and development feasibility, real estate technology and innovation, and sustainability strategy. Combines guest lectures, case discussions, and skill-building workshops with sustained team project work, a client site visit, and mentorship from faculty and industry practitioners. Builds applied skills in market analysis, investment modeling, stakeholder engagement, and strategic communication. Culminates in a final report and presentation to the client. Enrollment limited. Application required for admission. Staff", "new": "Joint practicum and action learning subject in which interdisciplinary teams of management, planning, and real estate students address real-world investment and development challenges posed by industry clients. Topics vary by client project and may include: investment analysis and capital strategy, asset repositioning and portfolio optimization, market entry and development feasibility, real estate technology and innovation, and sustainability strategy. Combines guest lectures, case discussions, and skill-building workshops with sustained team project work, a client site visit, and mentorship from faculty and industry practitioners. Builds applied skills in market analysis, investment modeling, stakeholder engagement, and strategic communication. Culminates in a final report and presentation to the client. Enrollment limited. Application required for admission."}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.509", "number": "15.509", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": null, "new": "S. Zheng"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.535", "number": "15.535", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "B. Dharan", "new": "C. Noe"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.720", "number": "15.720", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "N. Shroff", "new": "J. Weber"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.785", "number": "15.785", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "C. Fine", "new": "A. Aouad"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.814", "number": "15.814", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "J. Zhang", "new": "R. Bhui"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.838", "number": "15.838", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "R. Hoong", "new": "J. Nam"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.879", "number": "15.879", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "C. Yang", "new": "J. Chu"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.900", "number": "15.900", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "D. Sull", "new": "G. Rilinger"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.911", "number": "15.911", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "S. Stern", "new": "E. Scott"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.997", "number": "15.997", "kind": "changed", "field": "description", "old": "Required subject that allows students to apply finance concepts to an experiential learning experience. Subject requirements include an experiential learning experience related to their field of study, such as an internship (typically in the summer for at least three weeks in duration) and a written deliverable. Restricted to Master of Finance students in the 18-month program.", "new": "Required subject that allows students to apply finance concepts to an experiential learning experience. Subject requirements include an experiential learning experience related to their field of study, such as an internship (typically in the summer for at least three weeks in duration) and a written deliverable. Restricted to Master of Finance students in the 18-month program. Staff"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.997", "number": "15.997", "kind": "changed", "term": "IAP 2027", "field": "instructor", "old": "C. Kane", "new": null}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.997", "number": "15.997", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "C. Kane", "new": null}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.997", "number": "15.997", "kind": "changed", "term": "Summer 2027", "field": "instructor", "old": "C. Kane", "new": null}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S630~personal-leadership-development-plan-seminar", "number": "6.S630", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S630~personal-leadership-development-plan-seminar", "number": "6.S630", "kind": "offering_added", "term": "Fall 2026"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S660~leading-with-trust-in-ai-frontiers", "number": "6.S660", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S660~leading-with-trust-in-ai-frontiers", "number": "6.S660", "kind": "offering_added", "term": "Fall 2026"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S891~ai-for-climate-action", "number": "6.S891", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S891_6_S893_12_S992", "new": "https://student.mit.edu/catalog/m6e.html#6.S891"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S891~ai-for-climate-action", "number": "6.S891", "kind": "changed", "field": "prereq_raw", "old": "6.3900 OR 6.8300/1 OR 6.7960 OR equivalent", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S891~ai-for-climate-action", "number": "6.S891", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "Priya Donti, Sara Beery, Abigail Bodner", "new": "S. Beery"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S891~ai-for-climate-action", "number": "6.S891", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S891~ai-for-climate-action", "number": "6.S891", "kind": "changed", "term": "Spring 2027", "field": "link", "old": null, "new": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2026/#6_S891s/subject-updates-spring-2026/"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S893~ai-for-climate-action", "number": "6.S893", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S893~ai-for-climate-action", "number": "6.S893", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S895~spring-2027", "number": "6.S895", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S895~spring-2027", "number": "6.S895", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S898~spring-2027", "number": "6.S898", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S898~spring-2027", "number": "6.S898", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S950~agency-with-ai-effective-ai-use-in-applied-machine-learning-", "number": "6.S950", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S950~agency-with-ai-effective-ai-use-in-applied-machine-learning-", "number": "6.S950", "kind": "offering_added", "term": "Fall 2026"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S951~ai-for-science-generative-ai-for-scientific-discovery", "number": "6.S951", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S951", "new": "https://student.mit.edu/catalog/m6e.html#6.S951"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S951~ai-for-science-generative-ai-for-scientific-discovery", "number": "6.S951", "kind": "changed", "field": "prereq_raw", "old": "machine learning such as 6.3900 or 6.7900 or 6.C51+6.C511 or related; probability such as 6.3700 or 6.3800 or related; linear algebra such as 18.06 or 6.C06 or related", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S951~ai-for-science-generative-ai-for-scientific-discovery", "number": "6.S951", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Tommi S Jaakkola", "new": "T. Jaakkola"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S951~ai-for-science-generative-ai-for-scientific-discovery", "number": "6.S951", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S952~the-lessons-of-quantum-mechanics", "number": "6.S952", "kind": "changed", "field": "category", "old": "Special Subject", "new": "Special Subjects"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S952~the-lessons-of-quantum-mechanics", "number": "6.S952", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S952", "new": "https://student.mit.edu/catalog/m6e.html#6.S952"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S952~the-lessons-of-quantum-mechanics", "number": "6.S952", "kind": "changed", "field": "prereq_raw", "old": "Permission of instructor", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S952~the-lessons-of-quantum-mechanics", "number": "6.S952", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Gerald Jay Sussman", "new": "G. Sussman"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S952~the-lessons-of-quantum-mechanics", "number": "6.S952", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S953~topics-in-error-correcting-codes-for-computer-science", "number": "6.S953", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S953", "new": "https://student.mit.edu/catalog/m6e.html#6.S953"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S953~topics-in-error-correcting-codes-for-computer-science", "number": "6.S953", "kind": "changed", "field": "prereq_raw", "old": "6.1200, 6.1210, 18.06", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S953~topics-in-error-correcting-codes-for-computer-science", "number": "6.S953", "kind": "changed", "term": "Fall 2026", "field": "units", "old": {"raw": "12", "lec": null, "lab": null, "prep": null, "total": 12, "kind": "fixed"}, "new": {"raw": "3-0-9", "lec": 3, "lab": 0, "prep": 9, "total": 12, "kind": "fixed"}}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S953~topics-in-error-correcting-codes-for-computer-science", "number": "6.S953", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Yael T Kalai", "new": "Y. Kalai"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S953~topics-in-error-correcting-codes-for-computer-science", "number": "6.S953", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S955~machine-learning-for-signal-processing", "number": "6.S955", "kind": "changed", "field": "category", "old": "Special Subject", "new": "Special Subjects"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S955~machine-learning-for-signal-processing", "number": "6.S955", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S955", "new": "https://student.mit.edu/catalog/m6e.html#6.S955"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S955~machine-learning-for-signal-processing", "number": "6.S955", "kind": "changed", "field": "prereq_raw", "old": "6.3000 and (18.06 or 18.C06) and (6.3700 or 6.3800 or 18.05)", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S955~machine-learning-for-signal-processing", "number": "6.S955", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "Paris Smaragdis", "new": "P. Smaragdis"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S955~machine-learning-for-signal-processing", "number": "6.S955", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S955~machine-learning-for-signal-processing", "number": "6.S955", "kind": "changed", "term": "Spring 2027", "field": "link", "old": null, "new": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2026/#6_S955"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S958~human-ai-interaction-and-alignment", "number": "6.S958", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-spring-2027/#6_S958", "new": "https://student.mit.edu/catalog/m6e.html#6.S958"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S958~human-ai-interaction-and-alignment", "number": "6.S958", "kind": "changed", "field": "prereq_raw", "old": "machine learning/NLP (6.3900 or 6.4610 or 6.8610) and HCI (6.1040 or 6.4500)", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S958~human-ai-interaction-and-alignment", "number": "6.S958", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "Mitchell Gordon", "new": "M. Gordon"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S958~human-ai-interaction-and-alignment", "number": "6.S958", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S959~advanced-compilers", "number": "6.S959", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S959~advanced-compilers", "number": "6.S959", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S974~games-learning-and-security", "number": "6.S974", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S974_also_under_2_S988_and_1_S980", "new": "https://student.mit.edu/catalog/m6e.html#6.S974"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S974~games-learning-and-security", "number": "6.S974", "kind": "changed", "field": "prereq_raw", "old": "Linear algebra and optimization at the level of 18.C06; probability at the level of 6.3700; programming experience in Python. No prior background in game theory or reinforcement learning is needed; we build those up in the course. Graduate students from other departments may enroll with permission of the instructor.", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S974~games-learning-and-security", "number": "6.S974", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Asu Ozdaglar, Mathieu Dahan, Themistoklis Sapsis, Saurabh Amin", "new": "A. Ozdaglar"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S974~games-learning-and-security", "number": "6.S974", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S976~spring-2027", "number": "6.S976", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S976~spring-2027", "number": "6.S976", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S978~engineering-ai-systems-and-agents", "number": "6.S978", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S978", "new": "https://student.mit.edu/catalog/m6e.html#6.S978"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S978~engineering-ai-systems-and-agents", "number": "6.S978", "kind": "changed", "field": "prereq_raw", "old": "6.3900 AND (6.1020 OR 6.1800 OR 6.1810); or permission of instructor. Recommended: 6.1210 or equivalent algorithmic maturity.", "new": "Permission of instructor"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S978~engineering-ai-systems-and-agents", "number": "6.S978", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Omar Khattab", "new": "O. Khattab"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S978~engineering-ai-systems-and-agents", "number": "6.S978", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S979~introduction-to-llm-inference-systems", "number": "6.S979", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S979", "new": "https://student.mit.edu/catalog/m6e.html#6.S979"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S979~introduction-to-llm-inference-systems", "number": "6.S979", "kind": "changed", "field": "prereq_raw", "old": "6.1800 (Computer Systems Engineering) or equivalent systems background. Familiarity with parallel or performance-oriented programming (e.g., 6.1060 or equivalent) recommended. Prior exposure to machine learning models (e.g., transformers) helpful but not required. Permission of instructor for graduate students without the listed prerequisites.", "new": "Permission of instructor"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S979~introduction-to-llm-inference-systems", "number": "6.S979", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Nir N. Shavit, Alex Matveev", "new": "N. Shavit"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S979~introduction-to-llm-inference-systems", "number": "6.S979", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S980~quantum-error-correction", "number": "6.S980", "kind": "changed", "field": "category", "old": "Special Subject", "new": "Special Subjects"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S980~quantum-error-correction", "number": "6.S980", "kind": "changed", "field": "url", "old": "https://www.eecs.mit.edu/academics/subject-updates/subject-updates-fall-2026/#6_S980", "new": "https://student.mit.edu/catalog/m6e.html#6.S980"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S980~quantum-error-correction", "number": "6.S980", "kind": "changed", "field": "prereq_raw", "old": "6.6410[J] (or 18.435[J] / equivalent quantum computation background)", "new": "None"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S980~quantum-error-correction", "number": "6.S980", "kind": "changed", "term": "Fall 2026", "field": "instructor", "old": "Hengyun Zhou", "new": "H. Zhou"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S980~quantum-error-correction", "number": "6.S980", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S984~spring-2027", "number": "6.S984", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S984~spring-2027", "number": "6.S984", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S985~modeling-multimodal-approaches", "number": "6.S985", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S985~modeling-multimodal-approaches", "number": "6.S985", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S986~spring-2027", "number": "6.S986", "kind": "course_added"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S986~spring-2027", "number": "6.S986", "kind": "offering_added", "term": "Spring 2027"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S02~spring-2027", "number": "15.S02", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S02~spring-2027", "number": "15.S02", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S02~spring-2027", "number": "15.S02", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~generative-ai-lab", "number": "15.S04", "kind": "changed", "field": "description", "old": "", "new": "Opportunity for group study by graduate students on current topics related to management not otherwise included in curriculum."}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~generative-ai-lab", "number": "15.S04", "kind": "changed", "field": "url", "old": null, "new": "https://student.mit.edu/catalog/m15c.html#15.S04"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~generative-ai-lab", "number": "15.S04", "kind": "changed", "field": "prereq_raw", "old": "", "new": "Permission of instructor"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~generative-ai-lab", "number": "15.S04", "kind": "changed", "term": "Spring 2027", "field": "units", "old": {"raw": null, "lec": null, "lab": null, "prep": null, "total": null, "kind": null}, "new": {"raw": null, "lec": null, "lab": null, "prep": null, "total": null, "kind": "arranged"}}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~generative-ai-lab", "number": "15.S04", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["action_learning"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S05~spring-2027", "number": "15.S05", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "A. Lo", "new": "H. Michaels"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S05~spring-2027", "number": "15.S05", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S05~spring-2027", "number": "15.S05", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S05~spring-2027", "number": "15.S05", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S08~spring-2027", "number": "15.S08", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "A. Zachary", "new": "Z. Bucinca"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S08~spring-2027", "number": "15.S08", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S08~spring-2027", "number": "15.S08", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S08~spring-2027", "number": "15.S08", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S09~spring-2027", "number": "15.S09", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "X. Sun", "new": "A. Acquisti"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S09~spring-2027", "number": "15.S09", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S09~spring-2027", "number": "15.S09", "kind": "changed", "term": "Spring 2027", "field": "link", "old": null, "new": "https://mysloan.mit.edu/v2/directories/courses/syllabus/31993"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S09~spring-2027", "number": "15.S09", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S09~spring-2027", "number": "15.S09", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S11~iap-2027", "number": "15.S11", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S11~iap-2027", "number": "15.S11", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S12~spring-2027", "number": "15.S12", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S12~spring-2027", "number": "15.S12", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S13~spring-2027", "number": "15.S13", "kind": "changed", "term": "Spring 2027", "field": "instructor", "old": "A. Lo", "new": "B. Soltoff"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S13~spring-2027", "number": "15.S13", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S13~spring-2027", "number": "15.S13", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S13~spring-2027", "number": "15.S13", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S16~spring-2027", "number": "15.S16", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S16~spring-2027", "number": "15.S16", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S17~defense-and-dual-use-ventures-lab", "number": "15.S17", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["websis", "action_learning"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S17~defense-and-dual-use-ventures-lab", "number": "15.S17", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S19~spring-2027", "number": "15.S19", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S19~spring-2027", "number": "15.S19", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S20-15.S26", "number": "15.S20-15.S26", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S20-15.S26", "number": "15.S20-15.S26", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "expected", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S50~iap-2027", "number": "15.S50", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S50~iap-2027", "number": "15.S50", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S50~iap-2027", "number": "15.S50", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S51~spring-2027", "number": "15.S51", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S51~spring-2027", "number": "15.S51", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S51~spring-2027", "number": "15.S51", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S52~iap-2027", "number": "15.S52", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S52~iap-2027", "number": "15.S52", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "not_offered", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S55~iap-2027", "number": "15.S55", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S55~iap-2027", "number": "15.S55", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S55~iap-2027", "number": "15.S55", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S56~iap-2027", "number": "15.S56", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S56~iap-2027", "number": "15.S56", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S60~iap-2027", "number": "15.S60", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S60~iap-2027", "number": "15.S60", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S61~iap-2027", "number": "15.S61", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S61~iap-2027", "number": "15.S61", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S64~iap-2027", "number": "15.S64", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S64~iap-2027", "number": "15.S64", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S65~iap-2027", "number": "15.S65", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S65~iap-2027", "number": "15.S65", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S67~real-estate-lab", "number": "15.S67", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis", "action_learning"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S67~real-estate-lab", "number": "15.S67", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S70~spring-2027", "number": "15.S70", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S70~spring-2027", "number": "15.S70", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S71~spring-2027", "number": "15.S71", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S71~spring-2027", "number": "15.S71", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S797~spring-2027", "number": "2.S797", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S797~spring-2027", "number": "2.S797", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S981~spring-2027", "number": "2.S981", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S981~spring-2027", "number": "2.S981", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S984~iap-2027", "number": "2.S984", "kind": "changed", "term": "IAP 2027", "field": "schedule_summary", "old": "Lecture: Mon/Tue/Fri 13:00–16:00 | Lab: Mon/Tue/Fri 13:00–16:00", "new": "Lecture: Tue/Wed/Fri 13:00–15:00 | Lab: Tue/Wed/Fri 13:00–15:00"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S984~iap-2027", "number": "2.S984", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S984~iap-2027", "number": "2.S984", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S987~spring-2027", "number": "2.S987", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S987~spring-2027", "number": "2.S987", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S990~spring-2027", "number": "2.S990", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S990~spring-2027", "number": "2.S990", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S992~iap-2027", "number": "2.S992", "kind": "changed", "term": "IAP 2027", "field": "sources", "old": null, "new": ["websis"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S992~iap-2027", "number": "2.S992", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "14.C896", "number": "14.C896", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["eecs_updates"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "16.460", "number": "16.460", "kind": "changed", "term": "Spring 2027", "field": "sources", "old": null, "new": ["eecs_updates"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "18.S995~topics-in-deep-learning-theory", "number": "18.S995", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "21M.569", "number": "21M.569", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "21M.589", "number": "21M.589", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "6.S964~electric-energy-markets-innovation-at-value", "number": "6.S964", "kind": "changed", "term": "Fall 2026", "field": "sources", "old": null, "new": ["eecs_updates", "wtw"]}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S01~special-seminar-in-management", "number": "15.S01", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S01~special-seminar-in-management", "number": "15.S01", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S03~special-seminar-in-management", "number": "15.S03", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S03~special-seminar-in-management", "number": "15.S03", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S03~special-seminar-in-management", "number": "15.S03", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S03~special-seminar-in-management", "number": "15.S03", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~special-seminar-in-management", "number": "15.S04", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S04~special-seminar-in-management", "number": "15.S04", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S06~special-seminar-in-management", "number": "15.S06", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S06~special-seminar-in-management", "number": "15.S06", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S07~special-seminar-in-management", "number": "15.S07", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S07~special-seminar-in-management", "number": "15.S07", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S10~special-seminar-in-management", "number": "15.S10", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S10~special-seminar-in-management", "number": "15.S10", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S14~special-seminar-in-management", "number": "15.S14", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S14~special-seminar-in-management", "number": "15.S14", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S15~special-seminar-in-management", "number": "15.S15", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S15~special-seminar-in-management", "number": "15.S15", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S15~special-seminar-in-management", "number": "15.S15", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S15~special-seminar-in-management", "number": "15.S15", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S18~special-seminar-in-management", "number": "15.S18", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S18~special-seminar-in-management", "number": "15.S18", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S18~special-seminar-in-management", "number": "15.S18", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S18~special-seminar-in-management", "number": "15.S18", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S30~special-distance-learning-seminar-in-management", "number": "15.S30", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S30~special-distance-learning-seminar-in-management", "number": "15.S30", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S30~special-distance-learning-seminar-in-management", "number": "15.S30", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S31~special-distance-learning-seminar-in-management", "number": "15.S31", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S31~special-distance-learning-seminar-in-management", "number": "15.S31", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S31~special-distance-learning-seminar-in-management", "number": "15.S31", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S31~special-distance-learning-seminar-in-management", "number": "15.S31", "kind": "changed", "term": "Summer 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S31~special-distance-learning-seminar-in-management", "number": "15.S31", "kind": "changed", "term": "Summer 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S32~special-distance-learning-seminar-in-management", "number": "15.S32", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S32~special-distance-learning-seminar-in-management", "number": "15.S32", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S32~special-distance-learning-seminar-in-management", "number": "15.S32", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S32~special-distance-learning-seminar-in-management", "number": "15.S32", "kind": "changed", "term": "Summer 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S32~special-distance-learning-seminar-in-management", "number": "15.S32", "kind": "changed", "term": "Summer 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S33~special-distance-learning-seminar-in-management", "number": "15.S33", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S33~special-distance-learning-seminar-in-management", "number": "15.S33", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S33~special-distance-learning-seminar-in-management", "number": "15.S33", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S35-15.S38", "number": "15.S35-15.S38", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S35-15.S38", "number": "15.S35-15.S38", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S35-15.S38", "number": "15.S35-15.S38", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S53~special-seminar-in-management", "number": "15.S53", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S53~special-seminar-in-management", "number": "15.S53", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S53~special-seminar-in-management", "number": "15.S53", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S54~special-seminar-in-management", "number": "15.S54", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S54~special-seminar-in-management", "number": "15.S54", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S54~special-seminar-in-management", "number": "15.S54", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S57~special-seminar-in-management", "number": "15.S57", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S57~special-seminar-in-management", "number": "15.S57", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S57~special-seminar-in-management", "number": "15.S57", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S58~special-seminar-in-management", "number": "15.S58", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S58~special-seminar-in-management", "number": "15.S58", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S58~special-seminar-in-management", "number": "15.S58", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S59~special-seminar-in-management", "number": "15.S59", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S59~special-seminar-in-management", "number": "15.S59", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S59~special-seminar-in-management", "number": "15.S59", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S62~special-seminar-in-management", "number": "15.S62", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S62~special-seminar-in-management", "number": "15.S62", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S62~special-seminar-in-management", "number": "15.S62", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S63~special-seminar-in-management", "number": "15.S63", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S63~special-seminar-in-management", "number": "15.S63", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S63~special-seminar-in-management", "number": "15.S63", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S66~special-seminar-in-management", "number": "15.S66", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S66~special-seminar-in-management", "number": "15.S66", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S66~special-seminar-in-management", "number": "15.S66", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S68~special-seminar-in-management", "number": "15.S68", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S68~special-seminar-in-management", "number": "15.S68", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S68~special-seminar-in-management", "number": "15.S68", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S69~special-seminar-in-management", "number": "15.S69", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S69~special-seminar-in-management", "number": "15.S69", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S69~special-seminar-in-management", "number": "15.S69", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S72~special-seminar-in-management", "number": "15.S72", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S72~special-seminar-in-management", "number": "15.S72", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S72~special-seminar-in-management", "number": "15.S72", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S73~special-seminar-in-management", "number": "15.S73", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S73~special-seminar-in-management", "number": "15.S73", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S73~special-seminar-in-management", "number": "15.S73", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S74~special-seminar-in-management", "number": "15.S74", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S74~special-seminar-in-management", "number": "15.S74", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S74~special-seminar-in-management", "number": "15.S74", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S75~special-seminar-in-management", "number": "15.S75", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S75~special-seminar-in-management", "number": "15.S75", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "15.S75~special-seminar-in-management", "number": "15.S75", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S372~special-subject-in-mechanical-engineering", "number": "2.S372", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S372~special-subject-in-mechanical-engineering", "number": "2.S372", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S372~special-subject-in-mechanical-engineering", "number": "2.S372", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "Summer 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S790-2.S792", "number": "2.S790-2.S792", "kind": "changed", "term": "Summer 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S793~graduate-special-subject-in-mechanical-engineering", "number": "2.S793", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S793~graduate-special-subject-in-mechanical-engineering", "number": "2.S793", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S793~graduate-special-subject-in-mechanical-engineering", "number": "2.S793", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S794~graduate-special-subject-in-mechanical-engineering", "number": "2.S794", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S794~graduate-special-subject-in-mechanical-engineering", "number": "2.S794", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S795~graduate-special-subject-in-mechanical-engineering", "number": "2.S795", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S795~graduate-special-subject-in-mechanical-engineering", "number": "2.S795", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S796~special-subject-in-mechanical-engineering", "number": "2.S796", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S796~special-subject-in-mechanical-engineering", "number": "2.S796", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S796~special-subject-in-mechanical-engineering", "number": "2.S796", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S979~graduate-special-subject-in-mechanical-engineering", "number": "2.S979", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S979~graduate-special-subject-in-mechanical-engineering", "number": "2.S979", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S979~graduate-special-subject-in-mechanical-engineering", "number": "2.S979", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S980~graduate-special-subject-in-mechanical-engineering", "number": "2.S980", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S980~graduate-special-subject-in-mechanical-engineering", "number": "2.S980", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S980~graduate-special-subject-in-mechanical-engineering", "number": "2.S980", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S982~graduate-special-subject-in-mechanical-engineering", "number": "2.S982", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S982~graduate-special-subject-in-mechanical-engineering", "number": "2.S982", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S983~graduate-special-subject-in-mechanical-engineering", "number": "2.S983", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S983~graduate-special-subject-in-mechanical-engineering", "number": "2.S983", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S983~graduate-special-subject-in-mechanical-engineering", "number": "2.S983", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S985~special-subject-in-mechanical-engineering", "number": "2.S985", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S985~special-subject-in-mechanical-engineering", "number": "2.S985", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S985~special-subject-in-mechanical-engineering", "number": "2.S985", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S986~special-subject-in-mechanical-engineering", "number": "2.S986", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S986~special-subject-in-mechanical-engineering", "number": "2.S986", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S988~special-subject-in-mechanical-engineering", "number": "2.S988", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S988~special-subject-in-mechanical-engineering", "number": "2.S988", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "IAP 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "IAP 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "Summer 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S996~graduate-special-subject-in-mechanical-engineering", "number": "2.S996", "kind": "changed", "term": "Summer 2028", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S997~graduate-special-subject-in-mechanical-engineering", "number": "2.S997", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S997~graduate-special-subject-in-mechanical-engineering", "number": "2.S997", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S998~graduate-special-subject-in-mechanical-engineering", "number": "2.S998", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S998~graduate-special-subject-in-mechanical-engineering", "number": "2.S998", "kind": "changed", "term": "Fall 2027", "field": "status", "old": "unverified", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S999~graduate-special-subject-in-mechanical-engineering", "number": "2.S999", "kind": "course_removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S999~graduate-special-subject-in-mechanical-engineering", "number": "2.S999", "kind": "changed", "term": "Spring 2027", "field": "status", "old": "listed", "new": "removed"}
+{"date": "2026-12-03", "run_id": "2026-12-03T200122Z", "id": "2.S999~graduate-special-subject-in-mechanical-engineering", "number": "2.S999", "kind": "changed", "term": "Spring 2028", "field": "status", "old": "unverified", "new": "removed"}

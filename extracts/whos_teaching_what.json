@@ -1,0 +1,3478 @@
+{
+ "format": 1,
+ "source": "whos_teaching_what",
+ "run_id": "2026-12-03T200122Z",
+ "records": [
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4140"
+   ],
+   "title": "The History of Artificial Intelligence",
+   "lecturers": [
+    "Benjamin Lindquist"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.5350"
+   ],
+   "title": "Matrix Multiplication and Graph Algorithms",
+   "lecturers": [
+    "Virginia Vassilevska Williams"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6460"
+   ],
+   "title": "Global Business of Quantum Computing",
+   "lecturers": [
+    "William D. Oliver"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9110",
+    "6.9130"
+   ],
+   "title": "Engineering Leadership Lab",
+   "lecturers": [
+    "John Feiler",
+    "Leo R. McGonagle"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9120"
+   ],
+   "title": "Engineering Leadership",
+   "lecturers": [
+    "James N. Magarian",
+    "Elizabeth C. Schanne"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9140"
+   ],
+   "title": "Fundamentals of Engineering Project Management",
+   "lecturers": [
+    "John Feiler"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9230"
+   ],
+   "title": "Critical Conversations for Technical Leaders",
+   "lecturers": [
+    "Rachel Moore Best"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9240"
+   ],
+   "title": "Unpacking Impact: Transforming Research into Real-World Solutions",
+   "lecturers": [
+    "Tony Hu"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9250"
+   ],
+   "title": "Leadership: People, Products, Projects",
+   "lecturers": [
+    "Monica Pheifer"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9260"
+   ],
+   "title": "Multistakeholder Negotiation for Technical Experts",
+   "lecturers": [
+    "Samuel Dinnar"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9280"
+   ],
+   "title": "Leading Creative Teams",
+   "lecturers": [
+    "David Nino"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.UAR"
+   ],
+   "title": "Seminar in Undergraduate Advanced Research",
+   "lecturers": [
+    "Dina Katabi"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.UAT"
+   ],
+   "title": "Oral Communication",
+   "lecturers": [
+    "Tony L. Eng"
+   ],
+   "recitation_instructors": [
+    "Hari Balakrishnan",
+    "Sangeeta Bhatia"
+   ],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.3700",
+    "6.3702"
+   ],
+   "title": "Introduction to Probability",
+   "lecturers": [
+    "Guy Bresler",
+    "Patrick Jaillet"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.3720",
+    "6.3722"
+   ],
+   "title": "Introduction to Statistical Data Analysis",
+   "lecturers": [
+    "Mardavij Roozbehani"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.3900"
+   ],
+   "title": "Introduction to Machine Learning",
+   "lecturers": [
+    "Shen Shen",
+    "Manolis Kellis"
+   ],
+   "recitation_instructors": [
+    "Pablo Parrilo",
+    "Ashia Wilson"
+   ],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4110"
+   ],
+   "title": "Representation, Inference, and Reasoning in AI",
+   "lecturers": [
+    "Leslie P. Kaelbling"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4200"
+   ],
+   "title": "Robotics: Science and Systems",
+   "lecturers": [
+    "Dylan Hadfield-Menell",
+    "Sertac Karaman"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4300"
+   ],
+   "title": "Introduction to Computer Vision (was 6.S058 in Sp26)",
+   "lecturers": [
+    "Vincent Monardo",
+    "William T. Freeman",
+    "Kaiming He"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4710"
+   ],
+   "title": "Evolutionary Biology: Concepts, Models and Computation",
+   "lecturers": [
+    "David Bartel",
+    "Yunha Hwang"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.7220"
+   ],
+   "title": "Nonlinear Optimization",
+   "lecturers": [
+    "Andy Sun"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.7720"
+   ],
+   "title": "Discrete Probability and Stochastic Processes",
+   "lecturers": [
+    "Kuikui Liu"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.7740"
+   ],
+   "title": "Mathematical Statistics: a Non-Asymptotic Approach",
+   "lecturers": [
+    "Martin Wainwright"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.7800"
+   ],
+   "title": "Inference and Information",
+   "lecturers": [
+    "Gregory W. Wornell"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.7830"
+   ],
+   "title": "Bayesian Modeling and Inference",
+   "lecturers": [
+    "Tamara Broderick"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.7990"
+   ],
+   "title": "Ethical Machine Learning in Human Systems (was 6.S977 in Sp26)",
+   "lecturers": [
+    "Marzyeh Ghassemi"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8010"
+   ],
+   "title": "Learning Time Series with Interventions (was 6.S899 in Sp26)",
+   "lecturers": [
+    "Devavrat Shah",
+    "Munther A. Dahleh"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8110"
+   ],
+   "title": "Cognitive Robotics",
+   "lecturers": [
+    "Brian C. Williams"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8130"
+   ],
+   "title": "Embodied Intelligence (was 6.S953 in Sp24)",
+   "lecturers": [
+    "Phillip J. Isola"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8200"
+   ],
+   "title": "Sensorimotor Learning",
+   "lecturers": [
+    "Pulkit Agrawal"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8300"
+   ],
+   "title": "Advances in Computer Vision",
+   "lecturers": [
+    "Frederic P. Durand",
+    "Vincent Sitzmann"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8610"
+   ],
+   "title": "Quantitative Methods for Natural Language Processing",
+   "lecturers": [
+    "Jacob Andreas",
+    "Omar Khattab"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.C01",
+    "6.C011",
+    "6.C51",
+    "6.C511"
+   ],
+   "title": "Modeling with Machine Learning: from Algorithms to Applications",
+   "lecturers": [
+    "Justin Solomon",
+    "Regina A. Barzilay",
+    "Tommi S. Jaakkola"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.C395",
+    "6.C895"
+   ],
+   "title": "Algorithmic and Human Decision-Making",
+   "lecturers": [
+    "Sendhil Mullainathan"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S891",
+    "6.S893",
+    "12.S992"
+   ],
+   "title": "AI for Climate Action",
+   "lecturers": [
+    "Sara Beery",
+    "Abigail Bodner",
+    "Priya Donti"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S955"
+   ],
+   "title": "Machine Learning for Signal Processing",
+   "lecturers": [
+    "Paris Smaragdis"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S985",
+    "MAS.S60"
+   ],
+   "title": "Modeling: Multimodal Approaches",
+   "lecturers": [
+    "Paul Liang",
+    "Randall Davis"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1000",
+    "6.100A",
+    "6.100B"
+   ],
+   "title": "Introduction to Programming and Computer Science",
+   "lecturers": [
+    "Ana Bell",
+    "W. Eric Grimson",
+    "John V. Guttag"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1010"
+   ],
+   "title": "Fundamentals of Programming",
+   "lecturers": [
+    "Andrew Wang"
+   ],
+   "recitation_instructors": [
+    "John Pezaris",
+    "Hope Solstrom"
+   ],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1020"
+   ],
+   "title": "Software Construction",
+   "lecturers": [
+    "Max Goldman",
+    "Robert C. Miller"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1100"
+   ],
+   "title": "Computer Language Engineering",
+   "lecturers": [
+    "Martin C. Rinard",
+    "Michael J. Carbin"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1200"
+   ],
+   "title": "Mathematics for Computer Science",
+   "lecturers": [
+    "Zachary R. Abel",
+    "Anand Natarajan",
+    "Vinod Vaikuntanathan",
+    "Ryan Williams"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1210"
+   ],
+   "title": "Introduction to Algorithms",
+   "lecturers": [
+    "Brynmor Chapman",
+    "Mohsen Ghaffari",
+    "Piotr Indyk"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1220"
+   ],
+   "title": "Design and Analysis of Algorithms",
+   "lecturers": [
+    "Srinivasan Raghuraman",
+    "Konstantinos Daskalakis",
+    "Julian Shun"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1400"
+   ],
+   "title": "Computability and Complexity Theory",
+   "lecturers": [
+    "Ronitt Rubinfeld"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1800"
+   ],
+   "title": "Computer Systems Engineering",
+   "lecturers": [
+    "Katrina L. LaCurts"
+   ],
+   "recitation_instructors": [
+    "Manya Ghobadi",
+    "Tim Kraska",
+    "Nir N. Shavit"
+   ],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1820"
+   ],
+   "title": "Mobile and Sensor Computing",
+   "lecturers": [
+    "Fadel Adib"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1903"
+   ],
+   "title": "Introduction to Low-level Programming in C and Assembly",
+   "lecturers": [
+    "Silvina Hanono Wachman",
+    "Song Han",
+    "Yoon Kim",
+    "Daniel Sanchez"
+   ],
+   "recitation_instructors": [
+    "Will Leiserson"
+   ],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.1910"
+   ],
+   "title": "Computation Structures",
+   "lecturers": [
+    "Silvina Hanono Wachman",
+    "Christina Delimitrou",
+    "Mengjia Yan"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4500"
+   ],
+   "title": "Design for the Web: Languages and User Interfaces",
+   "lecturers": [
+    "David R. Karger"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.5410"
+   ],
+   "title": "Advanced Complexity Theory",
+   "lecturers": [
+    "Dor Minzer"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.5610"
+   ],
+   "title": "Applied Cryptography",
+   "lecturers": [
+    "Srinivas Devadas",
+    "Yael Tauman Kalai"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.5660"
+   ],
+   "title": "Computer Systems Security",
+   "lecturers": [
+    "Nickolai B. Zeldovich"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.5840"
+   ],
+   "title": "Distributed Computer Systems Engineering",
+   "lecturers": [
+    "M. Frans Kaashoek",
+    "Robert T. Morris"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.5930",
+    "6.5931"
+   ],
+   "title": "Hardware Architecture for Deep Learning",
+   "lecturers": [
+    "Vivienne Sze",
+    "Joel S. Emer"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.C31"
+   ],
+   "title": "Hack Yourself: Data-driven Wellbeing and Learning (was 6.S056 in Sp26)",
+   "lecturers": [
+    "Ana Bell"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S102",
+    "6.S180"
+   ],
+   "title": "Software and Systems Engineering with AI Coding Agents",
+   "lecturers": [
+    "Robert C. Miller",
+    "Armando Solar-Lezama"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S105"
+   ],
+   "title": "Algorithms in Action",
+   "lecturers": [
+    "Will Leiserson",
+    "Craig Carter",
+    "Erik D. Demaine"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S958"
+   ],
+   "title": "Human–AI Interaction and Alignment",
+   "lecturers": [
+    "Mitchell Gordon"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.S959"
+   ],
+   "title": "Advanced Compilers",
+   "lecturers": [
+    "Rachit Nigam"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.120A"
+   ],
+   "title": "Discrete Mathematics and Proof for Computer Science",
+   "lecturers": [
+    "Muriel Medard"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2000"
+   ],
+   "title": "Electrical Circuits: Modeling and Design of Physical Systems",
+   "lecturers": [
+    "Adam Hartz",
+    "Samantha Coday"
+   ],
+   "recitation_instructors": [
+    "Jeffrey H. Lang"
+   ],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2030"
+   ],
+   "title": "Electronics First Laboratory",
+   "lecturers": [
+    "Steven B. Leeb"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2040"
+   ],
+   "title": "Analog Electronics Laboratory",
+   "lecturers": [
+    "Michael Coln"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2060",
+    "6.2061"
+   ],
+   "title": "Microcomputer Project Laboratory",
+   "lecturers": [
+    "Steven B. Leeb"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-CS",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2080"
+   ],
+   "title": "Semiconductor Electronic Circuits",
+   "lecturers": [
+    "Ruonan Han"
+   ],
+   "recitation_instructors": [
+    "Hengyun Zhou"
+   ],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2300"
+   ],
+   "title": "Electromagnetics & Applications",
+   "lecturers": [
+    "Luca Daniel"
+   ],
+   "recitation_instructors": [
+    "Rajeev J. Ram"
+   ],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2320",
+    "6.6320"
+   ],
+   "title": "Silicon Photonics",
+   "lecturers": [
+    "Jelena Notaros"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2410"
+   ],
+   "title": "Quantum Engineering Platforms",
+   "lecturers": [
+    "Phillip Donald Keathley"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2500"
+   ],
+   "title": "Nanoelectronics and Computing Systems",
+   "lecturers": [
+    "Akintunde I. Akinwande"
+   ],
+   "recitation_instructors": [
+    "Suraj Cheema"
+   ],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.2600"
+   ],
+   "title": "Micro/Nano Processing Technology",
+   "lecturers": [
+    "Farnaz Niroui",
+    "Jing Kong",
+    "Jorg Scholvin"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.3000"
+   ],
+   "title": "Signal Processing",
+   "lecturers": [
+    "Dennis M. Freeman",
+    "Vincent Monardo",
+    "Sixian You"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.3010"
+   ],
+   "title": "Signals, Systems and Inference",
+   "lecturers": [
+    "Peter L. Hagelstein"
+   ],
+   "recitation_instructors": [
+    "Luqiao Liu"
+   ],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.3100",
+    "6.3102"
+   ],
+   "title": "Dynamical System Modeling and Control Design",
+   "lecturers": [
+    "Jacob K. White",
+    "YuFeng Kevin Chen",
+    "Alexandre Megretski"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.4830"
+   ],
+   "title": "Fields, Forces and Flows in Biological Systems",
+   "lecturers": [
+    "Jongyoon Han"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6000"
+   ],
+   "title": "CMOS Analog and Mixed-Signal Circuit Design",
+   "lecturers": [
+    "Hae-Seung Lee",
+    "Negar Reiskarimian"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6040"
+   ],
+   "title": "Digital Systems Laboratory II (was 6.S965 in Fa25)",
+   "lecturers": [
+    "Joseph D. Steinmeyer"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6220"
+   ],
+   "title": "Power Electronics",
+   "lecturers": [
+    "David J. Perreault"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6340"
+   ],
+   "title": "Nonlinear Optics",
+   "lecturers": [
+    "James G. Fujimoto"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6420"
+   ],
+   "title": "Quantum Information Science",
+   "lecturers": [
+    "Isaac L. Chuang"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6450"
+   ],
+   "title": "Physics and Engineering of Superconducting Qubits (was 6.S987 6.645 in Sp25)",
+   "lecturers": [
+    "William D. Oliver",
+    "Jeffrey Grover",
+    "Max Hays",
+    "Patrick Strohbeen"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.6510"
+   ],
+   "title": "Physics for Solid-State Applications",
+   "lecturers": [
+    "Qing Hu"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.8810"
+   ],
+   "title": "Data Acquisition and Image Reconstruction in MRI",
+   "lecturers": [
+    "Elfar Adalsteinsson"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9000"
+   ],
+   "title": "Engineering for Impact",
+   "lecturers": [
+    "Joel Voldman",
+    "Joseph D. Steinmeyer"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.9050"
+   ],
+   "title": "Spirit, Power, Intelligence: The Epic History of Electricity and Electronics",
+   "lecturers": [
+    "Marc A. Baldo"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Spring 2027",
+   "numbers": [
+    "6.C35",
+    "6.C85"
+   ],
+   "title": "Interactive Data Visualization and Society",
+   "lecturers": [
+    "Catherine D'Ignazio",
+    "Alex Cabral",
+    "Crystal Lee",
+    "Sarah Williams"
+   ],
+   "recitation_instructors": [],
+   "area": "SCC",
+   "_src": {
+    "page": "whos-teaching-what/spring-2027",
+    "snapshot": "snapshots/whos-teaching-what/spring-2027/2026-12-03T200145Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:45Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7310"
+   ],
+   "title": "Introduction to Numerical Methods",
+   "lecturers": [
+    "Rikhav Shah"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9101"
+   ],
+   "title": "Introduction to Design Thinking and Innovation in Engineering",
+   "lecturers": [
+    "Blade Kotelly"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.910A"
+   ],
+   "title": "Design Thinking and Innovation Leadership for Engineers",
+   "lecturers": [
+    "Blade Kotelly"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.910B"
+   ],
+   "title": "Design Thinking and Innovation Project",
+   "lecturers": [
+    "Blade Kotelly"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9110",
+    "6.9130"
+   ],
+   "title": "Engineering Leadership Lab",
+   "lecturers": [
+    "Leo R. McGonagle",
+    "John Feiler",
+    "John Feiler"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9120"
+   ],
+   "title": "Engineering Leadership",
+   "lecturers": [
+    "James N. Magarian",
+    "Elizabeth C. Schanne"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9270"
+   ],
+   "title": "Negotiation and Influence Skills for Technical Leaders",
+   "lecturers": [
+    "Rachel Moore Best"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9280"
+   ],
+   "title": "Leading Creative Teams",
+   "lecturers": [
+    "David Nino"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9320"
+   ],
+   "title": "Ethics for Engineers",
+   "lecturers": [
+    "Peter Hansen",
+    "Kathryn Hansen",
+    "Douglas A. Lauffenburger",
+    "Bernhardt Trout"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9360"
+   ],
+   "title": "Management in Engineering",
+   "lecturers": [
+    "Jung-Hoon Chun"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S630"
+   ],
+   "title": "Personal Leadership Development Plan Seminar",
+   "lecturers": [
+    "Monica Pheifer"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S660"
+   ],
+   "title": "Leading with Trust in AI Frontiers",
+   "lecturers": [
+    "David Nino"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S980"
+   ],
+   "title": "Quantum Error Correction",
+   "lecturers": [
+    "Hengyun Zhou"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.UAR"
+   ],
+   "title": "Seminar in Undergraduate Advanced Research",
+   "lecturers": [
+    "Dina Katabi"
+   ],
+   "recitation_instructors": [],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.UAT"
+   ],
+   "title": "Oral Communication",
+   "lecturers": [
+    "Tony L. Eng"
+   ],
+   "recitation_instructors": [
+    "Martha L. Gray"
+   ],
+   "area": "",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "18.S995"
+   ],
+   "title": "Topics in Deep Learning Theory",
+   "lecturers": [
+    "Alex Damian"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "21M.569"
+   ],
+   "title": "Tuning Attention: Creative Practices in Movement, Sound, and AI",
+   "lecturers": [
+    "Anna Huang",
+    "Grisha Coleman"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3260"
+   ],
+   "title": "Networks",
+   "lecturers": [
+    "Stephen Morris"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3700",
+    "6.3702"
+   ],
+   "title": "Introduction to Probability",
+   "lecturers": [
+    "Mardavij Roozbehani"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3800"
+   ],
+   "title": "Introduction to Inference",
+   "lecturers": [
+    "Gregory W. Wornell",
+    "Polina Golland"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3900"
+   ],
+   "title": "Introduction to Machine Learning",
+   "lecturers": [
+    "Shen Shen"
+   ],
+   "recitation_instructors": [
+    "Pulkit Agrawal",
+    "Dirk Englund",
+    "Luqiao Liu"
+   ],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3930",
+    "6.3932"
+   ],
+   "title": "AI and Decision Making in Medicine: From Disease to Therapy (was 6.S043/S983 in Fa25)",
+   "lecturers": [
+    "Regina A. Barzilay",
+    "Collin M. Stultz"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3950",
+    "6.3952"
+   ],
+   "title": "AI, Decision Making, and Society",
+   "lecturers": [
+    "Dylan Hadfield-Menell"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4120"
+   ],
+   "title": "Computational Cognitive Science",
+   "lecturers": [
+    "Joshua B. Tenenbaum"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4130",
+    "6.4132"
+   ],
+   "title": "Principles of Autonomy and Decision Making",
+   "lecturers": [
+    "Andreea Bobu"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4150"
+   ],
+   "title": "Artificial Intelligence for Business",
+   "lecturers": [
+    "Manish Raghavan"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4210",
+    "6.4212"
+   ],
+   "title": "Robotic Manipulation",
+   "lecturers": [
+    "Leslie P. Kaelbling",
+    "Tomas Lozano-Perez",
+    "Russell L. Tedrake"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4400"
+   ],
+   "title": "Computer Graphics",
+   "lecturers": [
+    "Vincent Sitzmann",
+    "Mina Konakovic Lukovic"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4610"
+   ],
+   "title": "Natural Language Processing",
+   "lecturers": [
+    "Jacob Andreas",
+    "Yoon Kim",
+    "Paul Liang"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7210"
+   ],
+   "title": "Introduction to Mathematical Programming",
+   "lecturers": [
+    "Patrick Jaillet"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7410",
+    "6.7411"
+   ],
+   "title": "Principles of Digital Communication",
+   "lecturers": [
+    "Muriel Medard"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7700"
+   ],
+   "title": "Fundamentals of Probability",
+   "lecturers": [
+    "David Gamarnik"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7730"
+   ],
+   "title": "Modern Mathematical Statistics",
+   "lecturers": [
+    "Stephen Bates"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7810"
+   ],
+   "title": "Algorithms for Inference",
+   "lecturers": [
+    "Devavrat Shah",
+    "Martin Wainwright"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7900"
+   ],
+   "title": "Machine Learning",
+   "lecturers": [
+    "Guy Bresler",
+    "Tamara Broderick"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7910"
+   ],
+   "title": "Statistical Learning Theory and Applications",
+   "lecturers": [
+    "Tomaso Poggio"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7920"
+   ],
+   "title": "Reinforcement Learning: Foundations and Methods",
+   "lecturers": [
+    "Munther A. Dahleh"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7960"
+   ],
+   "title": "Deep Learning",
+   "lecturers": [
+    "Phillip J. Isola",
+    "Kaiming He"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7980"
+   ],
+   "title": "Topics in Multiagent Learning (was 6.S890 in Fa25)",
+   "lecturers": [
+    "Konstantinos Daskalakis",
+    "Gabriele Farina"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.8370",
+    "6.8371"
+   ],
+   "title": "Advanced Computational Photography",
+   "lecturers": [
+    "Frederic P. Durand"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.8410"
+   ],
+   "title": "Shape Analysis",
+   "lecturers": [
+    "Justin Solomon"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.8420",
+    "6.4420"
+   ],
+   "title": "Computational Design and Fabrication",
+   "lecturers": [
+    "Wojciech Matusik"
+   ],
+   "recitation_instructors": [],
+   "area": "AID-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.C57",
+    "6.C571"
+   ],
+   "title": "Optimization Methods",
+   "lecturers": [
+    "Alexandre Jacquillat"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S950"
+   ],
+   "title": "Agency with AI: Effective AI Use in Applied Machine-Learning Projects",
+   "lecturers": [
+    "Shen Shen"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S951"
+   ],
+   "title": "AI for Science: Generative AI for Scientific Discovery",
+   "lecturers": [
+    "Tommi S. Jaakkola"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S974"
+   ],
+   "title": "Games, Learning, and Security",
+   "lecturers": [
+    "Mathieu Dahan",
+    "Saurabh Amin",
+    "Asuman E. Ozdaglar",
+    "Themistoklis Sapsis"
+   ],
+   "recitation_instructors": [],
+   "area": "AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1000",
+    "6.100A",
+    "6.100B"
+   ],
+   "title": "Introduction to Programming and Computer Science",
+   "lecturers": [
+    "Ana Bell",
+    "Jas Brooks",
+    "John V. Guttag",
+    "Tim Kraska",
+    "Andrew Wang"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1010"
+   ],
+   "title": "Fundamentals of Programming",
+   "lecturers": [
+    "Andrew Wang"
+   ],
+   "recitation_instructors": [
+    "Adam Hartz",
+    "John Pezaris",
+    "Hope Solstrom"
+   ],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1040"
+   ],
+   "title": "Software Design",
+   "lecturers": [
+    "Mitchell Gordon",
+    "Daniel N. Jackson"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1120"
+   ],
+   "title": "Dynamic Computer Language Engineering",
+   "lecturers": [
+    "Michael J. Carbin"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1200"
+   ],
+   "title": "Mathematics for Computer Science",
+   "lecturers": [
+    "Zachary R. Abel",
+    "F. Thomson Leighton",
+    "Ryan Williams"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1210"
+   ],
+   "title": "Introduction to Algorithms",
+   "lecturers": [
+    "Brynmor Chapman",
+    "Isaac L. Chuang",
+    "Mohsen Ghaffari",
+    "Samuel Hopkins"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1220"
+   ],
+   "title": "Design and Analysis of Algorithms",
+   "lecturers": [
+    "Srinivasan Raghuraman",
+    "Piotr Indyk",
+    "Virginia Vassilevska Williams"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1600"
+   ],
+   "title": "Foundations of Computer Security",
+   "lecturers": [
+    "Srinivas Devadas"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1810"
+   ],
+   "title": "Operating System Engineering",
+   "lecturers": [
+    "M. Frans Kaashoek",
+    "Robert T. Morris",
+    "Nickolai B. Zeldovich"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1850",
+    "6.1852"
+   ],
+   "title": "Computer Systems and Society",
+   "lecturers": [
+    "Katrina L. LaCurts"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1903"
+   ],
+   "title": "Introduction to Low-level Programming in C and Assembly",
+   "lecturers": [
+    "Silvina Hanono Wachman",
+    "Will Leiserson",
+    "Martin C. Rinard",
+    "Joseph D. Steinmeyer"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.1910"
+   ],
+   "title": "Computation Structures",
+   "lecturers": [
+    "Silvina Hanono Wachman",
+    "Christina Delimitrou",
+    "Rachit Nigam"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4550"
+   ],
+   "title": "Interactive Music Systems",
+   "lecturers": [
+    "Eran Egozy"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4570"
+   ],
+   "title": "Creating Video Games",
+   "lecturers": [
+    "Philip Tan",
+    "Richard Eberhardt"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5060"
+   ],
+   "title": "Algorithm Engineering",
+   "lecturers": [
+    "Julian Shun"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5210"
+   ],
+   "title": "Advanced Algorithms",
+   "lecturers": [
+    "David R. Karger"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5240"
+   ],
+   "title": "Sublinear Time Algorithms",
+   "lecturers": [
+    "Ronitt Rubinfeld"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5400"
+   ],
+   "title": "Theory of Computation",
+   "lecturers": [
+    "Michael F. Sipser"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5430"
+   ],
+   "title": "Quantum Complexity Theory",
+   "lecturers": [
+    "Anand Natarajan"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5620"
+   ],
+   "title": "Foundations of Cryptography",
+   "lecturers": [
+    "Vinod Vaikuntanathan",
+    "Shafrira Goldwasser"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5820",
+    "6.5821"
+   ],
+   "title": "Computer Networks",
+   "lecturers": [
+    "Hari Balakrishnan"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5900"
+   ],
+   "title": "Computer System Architecture",
+   "lecturers": [
+    "Daniel Sanchez",
+    "Mengjia Yan"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.5940"
+   ],
+   "title": "TinyML and Efficient AI Computing",
+   "lecturers": [
+    "Song Han",
+    "Shang Yang"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S057"
+   ],
+   "title": "Verified Software Engineering",
+   "lecturers": [
+    "Max Goldman",
+    "Adam Chlipala"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S952"
+   ],
+   "title": "The Lessons of Quantum Mechanics",
+   "lecturers": [
+    "Gerald J. Sussman"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S953"
+   ],
+   "title": "Topics in Error-Correcting Codes for Computer Science",
+   "lecturers": [
+    "Yael Tauman Kalai"
+   ],
+   "recitation_instructors": [],
+   "area": "CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S978"
+   ],
+   "title": "Engineering AI Systems and Agents",
+   "lecturers": [
+    "Omar Khattab"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S979"
+   ],
+   "title": "Introduction to LLM Inference Systems",
+   "lecturers": [
+    "Nir N. Shavit"
+   ],
+   "recitation_instructors": [],
+   "area": "CS-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "21M.389",
+    "21M.589"
+   ],
+   "title": "Audio Computing: Processing Sound in Engineering, Science, and the Arts",
+   "lecturers": [
+    "Paris Smaragdis",
+    "Mark Rau"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2000"
+   ],
+   "title": "Electrical Circuits: Modeling and Design of Physical Systems",
+   "lecturers": [
+    "David J. Perreault",
+    "Adam Hartz",
+    "Tess Smidt"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2020"
+   ],
+   "title": "Electronics Project Laboratory",
+   "lecturers": [
+    "James W. Bales"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2050"
+   ],
+   "title": "Digital Systems Laboratory I",
+   "lecturers": [
+    "Joseph D. Steinmeyer"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2090",
+    "6.2092"
+   ],
+   "title": "Solid-State Circuits",
+   "lecturers": [
+    "Hae-Seung Lee"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2200",
+    "6.2202"
+   ],
+   "title": "Electric Energy Systems",
+   "lecturers": [
+    "Priya Donti",
+    "Samantha Coday"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2210",
+    "6.6210"
+   ],
+   "title": "Electromagnetic Fields, Forces and Motion",
+   "lecturers": [
+    "Jeffrey H. Lang"
+   ],
+   "recitation_instructors": [
+    "YuFeng Kevin Chen"
+   ],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2220",
+    "6.2221",
+    "6.2222"
+   ],
+   "title": "Power Electronics Laboratory",
+   "lecturers": [
+    "Steven B. Leeb"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.2540"
+   ],
+   "title": "Nanotechnology: From Atoms to Systems",
+   "lecturers": [
+    "Farnaz Niroui",
+    "Rajeev J. Ram"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3000"
+   ],
+   "title": "Signal Processing",
+   "lecturers": [
+    "Dennis M. Freeman",
+    "Vincent Monardo"
+   ],
+   "recitation_instructors": [
+    "Jing Kong"
+   ],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.3100",
+    "6.3102"
+   ],
+   "title": "Dynamical System Modeling and Control Design",
+   "lecturers": [
+    "Jacob K. White",
+    "Alexandre Megretski",
+    "Vincent Monardo"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4800"
+   ],
+   "title": "Biomedical Imaging with MRI: From Technology to Computation Applications",
+   "lecturers": [
+    "Elfar Adalsteinsson",
+    "Merel Margaretha Van Der Thiel"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4820",
+    "6.4822"
+   ],
+   "title": "Quantitative and Clinical Physiology",
+   "lecturers": [
+    "Thomas Heldt",
+    "Ahmad Bahai"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4832"
+   ],
+   "title": "Fields, Forces, and Flows in Biological Systems",
+   "lecturers": [
+    "Cullen R. Buie"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.4850",
+    "6.4852"
+   ],
+   "title": "Multiphysics Systems Modeling",
+   "lecturers": [
+    "Jongyoon Han"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6010"
+   ],
+   "title": "Analysis and Design of Digital Integrated Circuits",
+   "lecturers": [
+    "Vivienne Sze"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6020"
+   ],
+   "title": "High-Frequency Integrated Circuits",
+   "lecturers": [
+    "Ruonan Han"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6300"
+   ],
+   "title": "Electromagnetics",
+   "lecturers": [
+    "Qing Hu",
+    "Jelena Notaros"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6310"
+   ],
+   "title": "Optics and Photonics",
+   "lecturers": [
+    "James G. Fujimoto"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6400"
+   ],
+   "title": "Applied Quantum and Statistical Physics",
+   "lecturers": [
+    "Peter L. Hagelstein"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6410"
+   ],
+   "title": "Quantum Computation",
+   "lecturers": [
+    "Seth Lloyd"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6500"
+   ],
+   "title": "Integrated Microelectronic Devices",
+   "lecturers": [
+    "Jesus A. del Alamo"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.6630"
+   ],
+   "title": "Control of Manufacturing Processes",
+   "lecturers": [
+    "David E. Hardt"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7300"
+   ],
+   "title": "Introduction to Modeling and Simulation",
+   "lecturers": [
+    "Luca Daniel"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-AID",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.7330"
+   ],
+   "title": "Numerical Methods for Partial Differential Equations",
+   "lecturers": [
+    "Jaime Peraire"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.8720",
+    "6.8721"
+   ],
+   "title": "Principles of Synthetic Biology",
+   "lecturers": [
+    "Ron Weiss"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.9020"
+   ],
+   "title": "How to Make (Almost) Anything",
+   "lecturers": [
+    "Anthony Pennes"
+   ],
+   "recitation_instructors": [],
+   "area": "EE-CS",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.C27",
+    "6.C67"
+   ],
+   "title": "Computational Imaging: Physics and Algorithms",
+   "lecturers": [
+    "Sixian You"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.S964"
+   ],
+   "title": "Electric Energy Markets: Innovation at Value",
+   "lecturers": [
+    "Marija Ilic"
+   ],
+   "recitation_instructors": [],
+   "area": "EE",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.C06",
+    "18.C06"
+   ],
+   "title": "Linear Algebra and Optimization",
+   "lecturers": [
+    "Pablo Parrilo",
+    "Thomas Rued"
+   ],
+   "recitation_instructors": [],
+   "area": "SCC",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.C25"
+   ],
+   "title": "Real World Computation with Julia",
+   "lecturers": [
+    "Alan Edelman"
+   ],
+   "recitation_instructors": [],
+   "area": "SCC",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  },
+  {
+   "term": "Fall 2026",
+   "numbers": [
+    "6.C40",
+    "24.C40"
+   ],
+   "title": "Ethics of Computing",
+   "lecturers": [
+    "Manish Raghavan",
+    "Brian R. Hedden"
+   ],
+   "recitation_instructors": [],
+   "area": "SCC",
+   "_src": {
+    "page": "whos-teaching-what/fall-2026",
+    "snapshot": "snapshots/whos-teaching-what/fall-2026/2026-12-03T200146Z.html.gz",
+    "fetched_at": "2026-12-03T20:01:46Z"
+   }
+  }
+ ],
+ "terms": [
+  {
+   "term": "Spring 2027",
+   "page": "https://eecsis.mit.edu/who_is_teaching_what.pcgi?semester=S&year=2027",
+   "rows": 86
+  },
+  {
+   "term": "Fall 2026",
+   "page": "https://eecsis.mit.edu/who_is_teaching_what.pcgi?semester=F&year=2026",
+   "rows": 106
+  }
+ ]
+}
