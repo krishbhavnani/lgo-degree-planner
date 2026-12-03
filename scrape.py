@@ -44,12 +44,11 @@ from datetime import datetime, timezone
 
 from pipeline import config as pconfig
 from pipeline import db as course_db
-from pipeline import extracts, guardrails, identity, publish, snapshots
+from pipeline import extracts, guardrails, identity, publish, snapshots, special_subjects
 from pipeline.fetch import Fetcher, FetchResult
 from pipeline.sources import (aags, action_learning, catalog, catalog_index, design,
                               eecs_updates, evals, whos_teaching_what)
 from pipeline import terms
-from pipeline.sources.common import dedupe
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROGRAMS_DIR = os.path.join(HERE, "programs")
@@ -153,77 +152,6 @@ def secondary(name, kind, sources, results, parse, archive_dir, drop_check=True,
     return fresh
 
 
-# ---------------------------------------------------------------------------
-# Course rows from secondary sources (until ticket 3 builds the offerings model)
-# ---------------------------------------------------------------------------
-_UNITS3_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)")
-
-
-def _num(x):
-    v = float(x)
-    return int(v) if v.is_integer() else v
-
-
-def _units(raw):
-    """'3-0-9', '3–0–9', '3 - 0 - 9', '12 units (3-1.5-7.5)', '12' -> (units_raw, units, total)."""
-    raw = raw or ""
-    m = _UNITS3_RE.search(raw)
-    if m:
-        lec, lab, prep = (_num(g) for g in m.groups())
-        return ("%s-%s-%s" % (lec, lab, prep), {"lec": lec, "lab": lab, "prep": prep},
-                _num(lec + lab + prep))
-    m = re.match(r"\s*(\d+)", raw)
-    empty = {"lec": None, "lab": None, "prep": None}
-    return (m.group(1), empty, int(m.group(1))) if m else (None, empty, None)
-
-
-def clean_instructors(raw):
-    """'Omar Khattab (EECS) Alex Matveev (Outside lecturer)' -> 'Omar Khattab, Alex Matveev'."""
-    names = re.findall(r"\s*([^()]+?)\s*\([^)]*\)", raw or "")
-    return ", ".join(n.strip(" ,;") for n in names) if names else (raw or None)
-
-
-def research_area(satisfies, areas):
-    """First catalog research area named in the EECS 'Satisfies' line, else 'Special Subject'."""
-    text = (satisfies or "").lower()
-    hits = [(text.find(a.lower()), a) for a in areas if a.lower() in text]
-    return min(hits)[1] if hits else "Special Subject"
-
-
-def special_subject_course(rec, index_records, areas=()):
-    units_raw, units, total = _units(rec.get("units_raw"))
-    # A listing can name several numbers. "Undergraduate and Graduate" pairs the two versions,
-    # undergraduate first (14.C396/14.C896), so the graduate subject is the last number and the
-    # undergraduate one is dropped. A graduate-only listing (6.S891/6.S893/12.S992) is one
-    # subject under several numbers: kept under the first, the others as joint numbers.
-    nums = rec["numbers"]
-    paired = "Undergraduate" in (rec.get("level") or "")
-    number = nums[-1] if paired else nums[0]
-    prefix = number.split(".")[0]
-    instructor = clean_instructors(rec.get("instructors"))   # EECS lists one set for the term
-    schedule = eecs_updates.parse_schedule(rec.get("schedule_raw"))
-    return {
-        "number": number, "title": rec["title"], "same_as": [] if paired else nums[1:],
-        "department": catalog_index.department_name(prefix, index_records),
-        "category": research_area(rec.get("satisfies"), areas),
-        "terms": [rec["term"].split()[0]],
-        "offering_status": "Offered", "offering_notes": [], "meets_with": [],
-        "prereq_raw": rec.get("prereq_raw", ""),
-        "prereq_numbers": dedupe(catalog.NUM_RE.findall(rec.get("prereq_raw", "") or "")),
-        "prereqs": [], "units_raw": units_raw, "units": units, "units_total": total,
-        "schedule": schedule, "schedule_summary": catalog.schedule_summary(schedule),
-        "description": rec.get("description", ""),
-        "instructors": {"": instructor} if instructor else {},
-        "source_page": rec.get("_page") or (rec.get("_src") or {}).get("page"),
-        "url": rec.get("url"),
-        "eval_status": None, "eval_hours_in": None, "eval_hours_out": None,
-        "eval_responses": None, "eval_term": None, "eval_instructor": None,
-        "eval_instructor_match": None, "eval_url": None,
-        "rating": None, "rating_rationale": None, "aags": "Not approved",
-        "is_special": True,
-    }
-
-
 def lab_code(d):
     """Short badge text: a hyphenated code (A-LAB), a short label (LWI, ASEAN LAB), or the
     initials of a long label (INVESTMENT MANAGEMENT LAB -> IM-LAB)."""
@@ -281,19 +209,23 @@ def build(sources, results, archive_dir=None):
         "action_learning", "action-learning", sources, results,
         lambda last: action_learning.extract(sources, results, last), archive_dir)
 
-    courses = [dict(r) for r in cat["records"]]
-    in_catalog = {c["number"] for c in courses}
+    # Action Learning labs (booklet; see pipeline/sources/action_learning.py). Resolved before
+    # the special subjects: the booklet places a lab's special-subject number in a term.
+    labs, notes = action_learning.resolve(ex["action_learning"], cat["records"], years["this"])
+    ex["action_learning"]["problems"] = list(ex["action_learning"].get("problems", [])) + \
+        [("info", n) for n in notes]
 
-    # EECS special subjects not in the catalog (catalog rows win).
-    added = 0
-    areas = sorted({c["category"] for c in courses if c["department"] == "Course 6 — EECS" and
-                    c.get("category") and not c["category"].startswith("Common Ground")})
-    for r in special:
-        if not any(n in in_catalog for n in r["numbers"]):
-            courses.append(special_subject_course(r, ex["catalog_index"]["records"], areas))
-            added += 1
-    print("  EECS subject updates: %d graduate subjects, %d added (not in catalog)" %
-          (len(special), added))
+    # Special subjects, and EECS update listings the catalog doesn't have: one row per number
+    # and term, merged from every source (pipeline/special_subjects.py).
+    areas = sorted({c["category"] for c in cat["records"] if c["department"] == "Course 6 — EECS"
+                    and c.get("category") and not c["category"].startswith("Common Ground")})
+    merged, notes = special_subjects.rows(
+        cat["records"], special, ex["whos_teaching_what"]["records"], labs, years,
+        ex["catalog_index"]["records"], areas, cat["all_titles"])
+    ex["special_subjects"] = {"problems": [("info", n) for n in notes]}
+    courses = [dict(r) for r in cat["records"] if not special_subjects.handles(r["number"])] + merged
+    print("  special subjects: %d rows (number x term) from %d numbers" %
+          (len(merged), len({r["number"] for r in merged})))
 
     # Resolve prereq names from the full catalog (grad + undergrad subjects).
     name_by_num = cat["all_titles"]
@@ -338,10 +270,6 @@ def build(sources, results, archive_dir=None):
     print("  flagged %d design classes (%d conditional)" %
           (len(dz), sum(1 for v in dz.values() if v == "conditional")))
 
-    # Action Learning labs (booklet; see pipeline/sources/action_learning.py).
-    labs, notes = action_learning.resolve(ex["action_learning"], courses, years["this"])
-    ex["action_learning"]["problems"] = list(ex["action_learning"].get("problems", [])) + \
-        [("info", n) for n in notes]
     for c in courses:
         d = labs.get(c["number"])
         c["action_learning"] = lab_code(d) if d else None
@@ -350,9 +278,6 @@ def build(sources, results, archive_dir=None):
             c["al_term"] = pretty_term(d.get("term"))
             if d["status"] != "confirmed":
                 c["al_status"] = d["status"]
-            if (not c["title"]) or re.search(r"Special (Seminar|Distance)", c["title"]):
-                c["catalog_title"] = c["title"]
-                c["title"] = "%s (%s)" % (d.get("name") or c["title"], lab_code(d))
     print("  tagged %d Action Learning labs" % sum(1 for c in courses if c["action_learning"]))
 
     print("  %d courses across %d departments" %

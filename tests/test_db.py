@@ -106,77 +106,6 @@ class ObserveTest(unittest.TestCase):
         self.assertIsNone(obs["15.S04~special-seminar-in-management"]["evals"])
         self.assertEqual(obs["15.100"]["evals"]["hours_in"], 3)
 
-    def test_lab_in_another_term_is_its_own_course(self):
-        rows = [row("15.S04", "Generative AI Lab (GENAI-LAB)", terms=("Fall",),
-                    catalog_title="Special Seminar in Management", action_learning="GENAI-LAB",
-                    al_name="Generative AI Lab", al_term="Spring")]
-        obs = cdb.observe(ctx(rows))
-        self.assertEqual(sorted(obs), ["15.S04~generative-ai-lab",
-                                       "15.S04~special-seminar-in-management"])
-        lab = obs["15.S04~generative-ai-lab"]
-        self.assertEqual(list(lab["offerings"]), ["Spring 2027"])
-        self.assertIn("action_learning", lab["designations"])
-        self.assertNotIn("action_learning",
-                         obs["15.S04~special-seminar-in-management"]["designations"])
-
-    def test_lab_gets_design_when_the_list_names_its_topic(self):
-        rows = [row("15.S04", "Generative AI Lab (GENAI-LAB)", terms=("Fall",),
-                    catalog_title="Special Seminar in Management", action_learning="GENAI-LAB",
-                    al_name="Generative AI Lab", al_term="Spring", design_approved="approved")]
-        design = [{"numbers": ["15.S04"], "name": "SSIM: Generative AI Lab"}]
-        obs = cdb.observe(ctx(rows, design_rows=design))
-        self.assertEqual(obs["15.S04~generative-ai-lab"]["designations"]["design"]["value"],
-                         "approved")
-        self.assertNotIn("design", obs["15.S04~special-seminar-in-management"]["designations"])
-
-    def test_lab_in_matching_term_keeps_lab_name(self):
-        rows = [row("15.S17", "Defense and Dual-Use Ventures Lab (DDUV-LAB)", terms=("Fall",),
-                    action_learning="DDUV-LAB", al_name="Defense and Dual-Use Ventures Lab",
-                    al_term="Fall")]
-        self.assertEqual(list(cdb.observe(ctx(rows))),
-                         ["15.S17~defense-and-dual-use-ventures-lab"])
-
-    def test_eecs_special_subject_and_was_alias(self):
-        special = [{"numbers": ["6.S978"], "number": "6.S978", "title": "Engineering AI",
-                    "term": "Fall 2026", "was": []},
-                   {"numbers": ["6.7980"], "number": "6.7980", "title": "Multiagent",
-                    "term": "Fall 2026", "was": ["6.S890"]}]
-        rows = [row("6.S978", "Engineering AI", is_special=True), row("6.7980", "Multiagent")]
-        obs = cdb.observe(ctx(rows, special=special))
-        self.assertEqual(list(obs["6.S978~engineering-ai"]["offerings"]), ["Fall 2026"])
-        self.assertEqual(obs["6.7980"]["aliases"], ["6.S890"])
-
-    def test_eecs_record_keeps_its_terms_schedule_whatever_the_catalog_lists(self):
-        # The catalog has moved on to IAP/Spring 2027; a Fall 2026 EECS record's schedule is
-        # still Fall 2026's.
-        special = [{"numbers": ["6.S978"], "number": "6.S978", "title": "Engineering AI",
-                    "term": "Fall 2026", "was": []}]
-        sched = [catalog.parse_component("Lecture", "W11-1 ( 32-144 )")]
-        rows = [row("6.S978", "Engineering AI", is_special=True, schedule=sched,
-                    schedule_summary=catalog.schedule_summary(sched))]
-        years = dict(YEARS, term="IAP 2027", listed=["IAP 2027", "Spring 2027"])
-        off = cdb.observe(ctx(rows, special=special, years=years))["6.S978~engineering-ai"]["offerings"]["Fall 2026"]
-        self.assertEqual(off["schedule_summary"], "Lecture: Wed 11:00–13:00")
-        self.assertEqual(off["schedule"][0]["sections"][0]["room"], "32-144")
-
-    def test_eecs_subject_updates_saying_aags_count_as_aags(self):
-        special = [{"numbers": ["6.S978"], "number": "6.S978", "title": "Engineering AI",
-                    "term": "Fall 2026", "was": [],
-                    "satisfies": "AUS, AAGS in Artificial Intelligence"},
-                   {"numbers": ["6.S950"], "number": "6.S950", "title": "Agency with AI",
-                    "term": "Fall 2026", "was": [], "satisfies": "EECS elective"}]
-        rows = [row("6.S978", "Engineering AI", is_special=True),
-                row("6.S950", "Agency with AI", is_special=True)]
-        obs = cdb.observe(ctx(rows, special=special))
-        self.assertEqual(obs["6.S978~engineering-ai"]["designations"]["aags"],
-                         {"value": "Approved", "source": "EECS subject updates", "scope": "Fall 2026",
-                          "text": "AUS, AAGS in Artificial Intelligence"})
-        self.assertNotIn("aags", obs["6.S950~agency-with-ai"]["designations"])
-        # On the official AAGS list too: the list's designation wins.
-        rows = [row("6.S978", "Engineering AI", is_special=True, aags="Approved")]
-        d = cdb.observe(ctx(rows, special=special[:1]))["6.S978~engineering-ai"]["designations"]
-        self.assertEqual(d["aags"]["source"], "EECS AAGS list")
-
     def test_aags_limited_to_named_numbers_of_a_cross_listing(self):
         text = "II; 6-3 Computers & Society track; (for 14.C896 only) AAGS in Artificial Intelligence"
         special = [{"numbers": ["14.C396", "14.C896"], "number": "14.C396", "title": "AI Policy",
@@ -255,6 +184,22 @@ class MergeTest(unittest.TestCase):
         off = self.db["courses"]["15.100"]["offerings"]["Fall 2026"]
         self.assertEqual(off["instructor"], "B. New")
         self.assertEqual(off["history"][-1]["old"], "A. Teacher")
+
+    def test_a_past_term_named_again_is_corrected_but_not_blanked(self):
+        # 15.S17 ran in Fall 2026 with a schedule; in IAP the booklet still names Fall 2026, but
+        # the catalog's schedules are now IAP/Spring 2027's, so the re-observed term has none.
+        fall = dict(row("15.S17", "Defense Lab"), term="Fall 2026", term_status="listed",
+                    sources=["websis"], schedule=[catalog.parse_component("Lecture", "TR2.30-4")])
+        db = cdb.empty()
+        run(db, [fall])
+        later = dict(fall, schedule=[], schedule_summary="", sources=["websis", "action_learning"],
+                     instructors={"": "B. New"})
+        iap = dict(YEARS, term="IAP 2027")
+        changes = cdb.merge(db, cdb.observe(ctx([later], years=iap)), "r2", "2026-12-03", "IAP 2027")
+        off = db["courses"]["15.S17~defense-lab"]["offerings"]["Fall 2026"]
+        self.assertEqual(off["schedule_summary"], "Lecture: Mon 10:00–11:00")
+        self.assertEqual((off["instructor"], off["sources"]), ("B. New", ["websis", "action_learning"]))
+        self.assertEqual({c["field"] for c in changes}, {"instructor", "sources"})
 
     def test_title_and_description_change_same_course(self):
         rows = copy.deepcopy(self.rows)

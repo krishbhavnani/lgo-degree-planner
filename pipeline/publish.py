@@ -22,8 +22,8 @@ _COURSE_KEYS = ("id", "number", "kind", "title", "department", "category", "desc
                 "prereq_raw", "prereq_numbers", "meets_with", "same_as", "group", "aliases",
                 "range_numbers", "designations", "evals", "first_seen", "last_seen", "removed",
                 "renumbered_to")
-_OFFERING_KEYS = ("status", "units", "half", "instructor", "schedule_summary", "schedule", "first_seen",
-                  "last_seen")
+_OFFERING_KEYS = ("status", "units", "half", "instructor", "schedule_summary", "schedule", "sources",
+                  "link", "first_seen", "last_seen")
 
 
 def append_feed(root, changes):

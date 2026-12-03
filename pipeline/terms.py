@@ -28,6 +28,12 @@ def key(t):
     return (int(year), _CAL[season])
 
 
+def ay_of(t):
+    """'Spring 2027' -> '2026-2027' (the academic year a term belongs to)."""
+    season_, year = t.split()
+    return ay_label(int(year) if season_ == "Fall" else int(year) - 1)
+
+
 def season(t):
     return t.split()[0]
 

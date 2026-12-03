@@ -330,6 +330,10 @@ def parse_block(number, body, category, page, department, years, title=None):
     mj = re.search(r"\(Same subject as(.*?)\)", body, re.S)
     same_as = dedupe(re.findall(r"\b[0-9A-Z]+\.[0-9A-Z]+\b", strip_tags(mj.group(1)))) if mj else []
 
+    # The subject's own web page ("URL: <a href=...>"), kept as a link only.
+    mlink = re.search(r"URL:\s*<a\s+href=\"([^\"]+)\"", body, re.I)
+    home_url = mlink.group(1) if mlink else None
+
     # Schedule: the segment that contains the component labels, ending at <!--s-->.
     schedule = []
     ms = re.search(r"(<b>\s*(?:Lecture|Lab|Recitation).*?)<!--s-->", body, re.I | re.S)
@@ -377,6 +381,7 @@ def parse_block(number, body, category, page, department, years, title=None):
         "schedule_summary": schedule_summary(schedule),
         "description": description,
         "instructors": instructors,
+        "home_url": home_url,
         "source_page": page,
         "url": CATALOG_URL.format(page) + "#" + number.split("-")[0],
         # eval / rating placeholders (filled by later steps; merged on rerun)

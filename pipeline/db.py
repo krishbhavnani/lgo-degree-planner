@@ -17,7 +17,9 @@ Offering status
 
 Each run: observe() turns this run's parsed sources into a fresh view; merge() folds it into
 the stored database and returns the list of changes. Past terms are frozen: only the current
-term and later are updated or marked removed.
+term and later are marked removed, and a source that still names a past term (EECS subject
+updates, Who's Teaching What, the Action Learning booklet) may correct its fields but not blank
+them.
 """
 
 import copy
@@ -26,7 +28,7 @@ import os
 import re
 
 from . import identity, terms
-from .sources import aags as aags_source, catalog
+from .sources import aags as aags_source, action_learning, catalog
 
 # Format 2: a schedule component lists every section (format 1 kept only the first time code).
 FORMAT = 2
@@ -36,7 +38,7 @@ COURSE_FIELDS = ("number", "kind", "title", "department", "category", "descripti
                  "prereq_raw", "prereq_numbers", "meets_with", "same_as", "group",
                  "range_numbers", "designations", "evals")
 OFFERING_FIELDS = ("status", "title", "units", "half", "instructor", "schedule_summary",
-                   "schedule", "date_note", "source")
+                   "schedule", "date_note", "sources", "link")
 _NOT_LOGGED = {"schedule"}   # schedule_summary carries the readable change
 
 
@@ -118,7 +120,7 @@ def _units(row):
             "kind": row.get("units_kind") or ("fixed" if row.get("units_raw") else None)}
 
 
-def _statuses(row, special):
+def statuses(row, special):
     """(status for this academic year, status for next) from the catalog offering status."""
     st = row.get("offering_status") or "Offered"
     notes = " ".join(row.get("offering_notes") or [])
@@ -133,36 +135,30 @@ def _statuses(row, special):
     return this, nxt
 
 
-def _lab_seasons(row):
-    """Seasons the booklet gives for a lab: 'Fall+IAP' -> ['Fall', 'IAP']."""
-    return [p.strip().title() if p.strip().upper() != "IAP" else "IAP"
-            for p in re.split(r"[+&]", row.get("al_term") or "") if p.strip()]
+def _lab_runs_in_row(row, this_ay):
+    """A special subject's lab is this row's only if the booklet runs it in the row's term (the
+    number's other terms are other topics)."""
+    t = row.get("term")
+    return bool(t) and terms.ay_of(t) == this_ay and \
+        terms.season(t) in action_learning.seasons(row.get("al_term"))
 
 
-def _lab_matches_row(row):
-    """A special-subject lab is this catalog row only if the booklet's terms are the row's."""
-    seasons = _lab_seasons(row)
-    return bool(seasons) and set(seasons) <= set(row.get("terms") or [])
-
-
-def _topic(row, eecs_titles):
-    """Title that identifies a special subject's topic."""
-    n = row["number"]
-    if n in eecs_titles:
-        return eecs_titles[n]
-    if row.get("action_learning") and row.get("al_name") and _lab_matches_row(row):
-        return row["al_name"]
-    return _catalog_title(row)
-
-
-def _catalog_title(row):
-    """The catalog's own title (undo the published '<lab name> (<code>)' retitling)."""
-    t = identity.clean_title(row.get("title"))
-    if row.get("action_learning") and row.get("al_name"):
-        t = re.sub(r"\s*\(%s\)$" % re.escape(row["action_learning"]), "", t)
-        if t == row["al_name"] and row.get("catalog_title"):
-            t = row["catalog_title"]
-    return t
+def _add(out, course):
+    """One course per identity: rows of the same course in other terms (a special subject's
+    merged rows) add their offerings, designations and aliases; course fields come from the
+    latest term's row."""
+    have = out.get(course["id"])
+    if have is None:
+        out[course["id"]] = course
+        return
+    latest = lambda c: max((terms.key(t) for t in c["offerings"]), default=(0, 0))
+    newer, older = (course, have) if latest(course) > latest(have) else (have, course)
+    for t, off in older["offerings"].items():
+        newer["offerings"].setdefault(t, off)
+    for k, d in older["designations"].items():
+        newer["designations"].setdefault(k, d)
+    newer["aliases"] = newer["aliases"] + [a for a in older["aliases"] if a not in newer["aliases"]]
+    out[course["id"]] = newer
 
 
 def observe(ctx):
@@ -177,16 +173,17 @@ def observe(ctx):
     for rec in ctx["special"]:
         for n in rec["numbers"]:
             special_by_num.setdefault(n, rec)
-    eecs_titles = {n: r["title"] for n, r in special_by_num.items()}
     out = {}
     for row in ctx["rows"]:
         n = row["number"]
         special = identity.is_special(n) and not identity.is_range(n)
-        topic = _topic(row, eecs_titles) if special else identity.clean_title(row.get("title"))
+        # A special subject's row is already merged for one term (special_subjects.py): its
+        # title is that term's topic.
+        topic = identity.clean_title(row.get("title"))
         cid = identity.course_id(n, topic)
         kind = "range" if identity.is_range(n) else ("special" if special else "regular")
         same_as = row.get("same_as") or []
-        lab_elsewhere = special and row.get("action_learning") and not _lab_matches_row(row)
+        lab = not special or _lab_runs_in_row(row, this_ay)
         course = {
             "id": cid, "number": n, "kind": kind, "title": topic,
             "department": row.get("department"), "category": row.get("category"),
@@ -196,24 +193,25 @@ def observe(ctx):
             "meets_with": row.get("meets_with") or [], "same_as": same_as,
             "group": "+".join(sorted(set([n] + same_as))) if same_as else None,
             "range_numbers": row.get("range_numbers"),
-            "designations": _designations(row, special, topic, ctx, this_ay,
-                                          lab=not lab_elsewhere),
+            "designations": _designations(row, special, topic, ctx, this_ay, lab=lab),
             "evals": _evals(row, special, topic, ctx),
             "aliases": [],
             "offerings": {},
         }
-        rec = special_by_num.get(n) if row.get("is_special") else None
-        if rec:   # EECS subject-update course: one listed offering in the term it names, and
-            # its schedule is that term's (whichever terms the catalog lists now)
-            course["aliases"] = list(rec.get("was") or [])
-            season = terms.season(rec["term"])
-            course["offerings"][rec["term"]] = {
-                "status": "listed", "title": topic, "units": _units(row),
-                "half": None, "instructor": _instructor(row, season),
+        if row.get("term"):   # merged for one term (special_subjects.py): one offering, with
+            # that term's schedule whichever terms the catalog lists now
+            t = row["term"]
+            season = terms.season(t)
+            course["offerings"][t] = {
+                "status": row["term_status"], "title": topic, "units": _units(row),
+                "half": row.get("half_term") or half_from_date_note(row.get("date_note"), season),
+                "instructor": instructor_for(row, season),
                 "schedule_summary": row.get("schedule_summary") or None,
-                "schedule": schedule_for(row.get("schedule"), season), "date_note": None}
+                "schedule": schedule_for(row.get("schedule"), season),
+                "date_note": row.get("date_note"), "sources": row["sources"],
+                "link": row.get("home_url")}
         else:
-            this, nxt = _statuses(row, special)
+            this, nxt = statuses(row, special)
             for season in row.get("terms") or []:
                 for ay, status in ((this_ay, this), (next_ay, nxt)):
                     t = terms.term(season, ay)
@@ -221,7 +219,7 @@ def observe(ctx):
                         continue   # e.g. Summer of this AY when the current term is Fall
                     off = {"status": status, "title": topic, "units": _units(row),
                            "half": row.get("half_term"),
-                           "instructor": _instructor(row, season) if ay == this_ay else None,
+                           "instructor": instructor_for(row, season) if ay == this_ay else None,
                            "schedule_summary": None, "schedule": None, "date_note": None}
                     if t in listed:
                         off["schedule_summary"] = row.get("schedule_summary") or None
@@ -229,26 +227,24 @@ def observe(ctx):
                         off["date_note"] = row.get("date_note")
                         off["half"] = off["half"] or half_from_date_note(off["date_note"], season)
                     course["offerings"][t] = off
-        for rec2 in (special_by_num.get(x) for x in [n]):
-            if rec2 and not rec:   # EECS "(was X)" notes also apply to catalog rows
-                course["aliases"] = list(rec2.get("was") or [])
+        # The EECS update record for this course: a merged row's own term's record; a regular
+        # subject's record in any term. A special subject's number is reused for other topics,
+        # so another term's record says nothing about this one.
+        update = row.get("eecs_update") if row.get("term") else (
+            None if special else special_by_num.get(n))
+        if update:   # EECS "(was X)" notes
+            course["aliases"] = list(update.get("was") or [])
         # A course the EECS Subject Updates list as satisfying AAGS (with or without a
         # concentration) counts as AAGS: EECS's educational officers confirmed in Dec 2026 that
         # these are acceptable toward LGO's AAGS units alongside the official AAGS list, which is
         # updated by hand and lags the updates. The official list's designation wins when both
-        # apply. A catalog special subject that isn't the update's own record reuses its number
-        # for other topics, so only the record itself carries it.
-        update = rec or (special_by_num.get(n) if not special else None)
+        # apply.
         if update and "aags" not in course["designations"] and update_satisfies_aags(update, n):
             course["designations"]["aags"] = {"value": aags_source.APPROVED,
                                               "source": "EECS subject updates",
                                               "scope": update["term"],
                                               "text": update["satisfies"].strip()}
-        if cid not in out:
-            out[cid] = course
-        if lab_elsewhere:
-            lab = _lab_course(row, this_ay, current, ctx)
-            out.setdefault(lab["id"], lab)
+        _add(out, course)
     return out
 
 
@@ -265,30 +261,6 @@ def update_satisfies_aags(update, number):
         return False
     only = _FOR_ONLY_AAGS.search(text)
     return not only or number in re.findall(r"\b\w+\.\w+\b", only.group(1))
-
-
-def _lab_course(row, this_ay, current, ctx):
-    """A special-subject lab the booklet places in a term the catalog row doesn't run in
-    (15.S04 is a Fall seminar in the catalog; the booklet's Generative AI Lab is Spring)."""
-    name = row["al_name"]
-    course = {
-        "id": identity.course_id(row["number"], name), "number": row["number"],
-        "kind": "special", "title": name, "department": row.get("department"),
-        "category": row.get("category"), "description": "", "url": None, "prereq_raw": "",
-        "prereq_numbers": [], "meets_with": [], "same_as": [], "group": None,
-        "range_numbers": None,
-        "designations": _designations(row, True, name, ctx, this_ay, lab=True, aags=False),
-        "evals": None, "aliases": [], "offerings": {}}
-    for season in _lab_seasons(row):
-        t = terms.term(season, this_ay)
-        if terms.key(t) >= terms.key(current):
-            course["offerings"][t] = {"status": "listed", "title": name,
-                                      "units": {"raw": None, "lec": None, "lab": None,
-                                                "prep": None, "total": None, "kind": None},
-                                      "half": None, "instructor": None,
-                                      "schedule_summary": None, "schedule": None,
-                                      "date_note": None, "source": "booklet"}
-    return course
 
 
 def _designations(row, special, topic, ctx, this_ay, lab=True, aags=True, design=True):
@@ -312,7 +284,7 @@ def _designations(row, special, topic, ctx, this_ay, lab=True, aags=True, design
     return d
 
 
-def _instructor(row, season):
+def instructor_for(row, season):
     """The row's instructor for one season: its own line ("Spring: C. Palmer"), else the
     unlabeled name that covers every season."""
     names = row.get("instructors") or {}
@@ -426,7 +398,11 @@ def _merge_offerings(c, observed, changes, run_id, date, current_term):
             offs[t] = off
             _change(changes, date, run_id, c, "offering_added", term=t, new=obs["status"])
             continue
+        past = terms.key(t) < terms.key(current_term)
         for f in OFFERING_FIELDS:
+            if past and obs.get(f) in (None, [], ""):
+                continue   # a source still naming a past term may correct it, but what the
+                # catalog listed then (its schedule, say) isn't erased because it has moved on
             if off.get(f) != obs.get(f):
                 _set(off, f, obs.get(f), changes, run_id, date, c, t)
         off["last_seen"] = date

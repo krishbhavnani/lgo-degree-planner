@@ -238,6 +238,12 @@ def _words(text):
             if w not in stop}
 
 
+def seasons(term_text):
+    """The seasons a booklet term names: 'FALL+IAP' or 'Fall+IAP' -> ['Fall', 'IAP']."""
+    return [p.strip().title() if p.strip().upper() != "IAP" else "IAP"
+            for p in re.split(r"[+&]", term_text or "") if p.strip()]
+
+
 def resolve(al_extract, catalog_records, academic_year):
     """Designations for this academic year: ({number: info}, notes).
 

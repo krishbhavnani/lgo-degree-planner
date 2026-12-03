@@ -135,6 +135,10 @@ anonymously (GoatCounter, no cookies).
   EECS subject updates), so a MechE student's Course 16 electives must be typed in by hand.
 - **Course coverage:** the EECS IAP offerings page isn't read yet; IAP courses come from the MIT
   catalog only.
+- **Special subjects** (6.S…, 15.S…, 2.S…) show only in terms with evidence that they run: catalog
+  meeting times, or a listing in the EECS subject updates, Who's Teaching What or the Action
+  Learning booklet. The catalog lists many reserved numbers under a placeholder title ("Special
+  Seminar in Management"); one that nothing confirms is left out until it does.
 - **Terms before Fall 2026** have no catalog record (tracking began then), and MIT hasn't published
   terms beyond the current catalog. Courses in those terms get no badge; the term's header says why.
 - **6.C51 pairing** is simplified: a module without 6.C51 still counts as an engineering elective.

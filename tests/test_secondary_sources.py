@@ -370,28 +370,6 @@ class EecsScheduleTest(unittest.TestCase):
 
 
 class PublishHelpersTest(unittest.TestCase):
-    def test_units(self):
-        self.assertEqual(scrape._units("3–0–9")[2], 12)
-        self.assertEqual(scrape._units("3 - 0 - 9")[0], "3-0-9")
-        self.assertEqual(scrape._units("12 units (3-1.5-7.5)")[1]["lab"], 1.5)
-        self.assertEqual(scrape._units("12")[2], 12)
-        self.assertEqual(scrape._units(None)[2], None)
-
-    def test_special_subject_schedule_is_parsed_like_the_catalog(self):
-        rec = {"numbers": ["6.S978"], "title": "Engineering AI", "term": "Fall 2026",
-               "schedule_raw": "W11-1, room 32-144"}
-        c = scrape.special_subject_course(rec, [])
-        self.assertEqual(c["schedule"][0]["sections"][0]["code"], "W11-1")
-        self.assertEqual(c["schedule_summary"], "Lecture: Wed 11:00–13:00")
-
-    def test_clean_instructors_and_area(self):
-        self.assertEqual(scrape.clean_instructors("Nir N. Shavit (EECS) Alex Matveev (Outside)"),
-                         "Nir N. Shavit, Alex Matveev")
-        self.assertEqual(scrape.research_area("AUS, AAGS in Theoretical Computer Science",
-                                              ["Machine Learning", "Theoretical Computer Science"]),
-                         "Theoretical Computer Science")
-        self.assertEqual(scrape.research_area("", ["Vision"]), "Special Subject")
-
     def test_lab_code(self):
         self.assertEqual(scrape.lab_code({"code": "A-LAB"}), "A-LAB")
         self.assertEqual(scrape.lab_code({"code": "ASEAN LAB"}), "ASEAN LAB")
@@ -440,21 +418,6 @@ class SecondaryFallbackTest(unittest.TestCase):
         ex = self.run_secondary({"records": [], "problems": [("fail", "header changed")]})
         self.assertEqual(ex["problems"][0][0], "fail")
 
-
-
-class SpecialSubjectRowTest(unittest.TestCase):
-    def rec(self, numbers, level):
-        return {"numbers": numbers, "number": "/".join(numbers), "title": "T", "term": "Spring 2027",
-                "level": level, "units_raw": "3-0-9", "satisfies": "", "url": "u"}
-
-    def test_paired_listing_keeps_only_the_graduate_number(self):
-        row = scrape.special_subject_course(
-            self.rec(["14.C396", "14.C896"], "Undergraduate and Graduate"), [])
-        self.assertEqual((row["number"], row["same_as"]), ("14.C896", []))
-
-    def test_graduate_listing_with_several_numbers_is_one_joint_subject(self):
-        row = scrape.special_subject_course(self.rec(["6.S891", "6.S893", "12.S992"], "Graduate"), [])
-        self.assertEqual((row["number"], row["same_as"]), ("6.S891", ["6.S893", "12.S992"]))
 
 
 if __name__ == "__main__":
