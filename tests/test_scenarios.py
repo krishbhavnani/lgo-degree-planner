@@ -149,11 +149,13 @@ class ScenarioTest(unittest.TestCase):
                      r"\1Quantum Finance", self.pages["m15c"][a:b], count=1)
         self.pages["m15c"] = self.pages["m15c"][:a] + blk + self.pages["m15c"][b:]
         _, changes = self.merge(self.pages)
-        added = [x["id"] for x in changes if x["kind"] == "course_added"]
-        removed = [x["id"] for x in changes if x["kind"] == "course_removed"]
-        self.assertEqual(added, ["%s~quantum-finance" % s["number"]])
-        self.assertEqual(len(removed), 1)
-        self.assertTrue(removed[0].startswith(s["number"] + "~"))
+        # A real title for a number known only by MIT's placeholder in the same terms: the same
+        # course under its real identity, the old one kept as an alias (saved plans find it).
+        new_id = "%s~quantum-finance" % s["number"]
+        self.assertEqual([x["kind"] for x in changes if x["kind"].startswith("course_")], [])
+        [moved] = [x for x in changes if x.get("field") == "id"]
+        self.assertEqual(moved["new"], new_id)
+        self.assertIn(moved["old"], self.db["courses"][new_id]["aliases"])
 
     def test_semester_flip_freezes_fall(self):
         # The real flip (Nov 23, 2026) retitled every page "IAP/Spring 2027".

@@ -10,6 +10,7 @@ Who's Teaching What), 6.S898 (WebSIS times only, its URL line pointing to an old
 import unittest
 
 from pipeline import db as cdb
+from pipeline import identity
 from pipeline import special_subjects as ss
 from pipeline.sources import catalog
 
@@ -68,12 +69,12 @@ class PlaceholderTest(unittest.TestCase):
                   "Bioengineering", "Special Seminar in Management", "Special Distance Learning "
                   "Seminar in Management", "Special Studies: EECS",
                   "Special Studies: Electrical Engineering and Computer Science"):
-            self.assertTrue(ss.is_placeholder(t), t)
+            self.assertTrue(identity.is_placeholder(t), t)
 
     def test_real_titles(self):
         for t in ("Advanced Compilers", "Special Subject in EECS: Robotics",
                   "Special Topics in Operations Research", "Generative AI Lab"):
-            self.assertFalse(ss.is_placeholder(t), t)
+            self.assertFalse(identity.is_placeholder(t), t)
 
 
 class InclusionTest(unittest.TestCase):
@@ -278,6 +279,59 @@ class DatabaseTest(unittest.TestCase):
         rec = update(["6.7980"], "Topics in Multiagent Learning", was=["6.S890"])
         obs = observe([websis("6.7980", "Topics in Multiagent Learning")], special=[rec])
         self.assertEqual(obs["6.7980"]["aliases"], ["6.S890"])
+
+
+class IdentityTest(unittest.TestCase):
+    def test_a_placeholder_is_no_topic(self):
+        self.assertEqual(identity.course_id("6.S898", "Special Subject in Computer Science",
+                                            "Spring 2027"), "6.S898~spring-2027")
+        self.assertEqual(identity.course_id("6.S898", "Robot Learning", "Spring 2027"),
+                         "6.S898~robot-learning")
+        self.assertEqual(identity.course_id("6.9230", "Critical Conversations", "Spring 2027"),
+                         "6.9230")
+
+    def run_db(self, db, rows, date):
+        changes = cdb.merge(db, observe(rows), "run-" + date, date, YEARS["term"])
+        return changes
+
+    def test_a_real_title_takes_over_the_placeholder_identity(self):
+        db = cdb.empty()
+        placeholder = websis("6.S898", "Special Subject in Computer Science", times="TR11-12.30")
+        rows, _ = merged([placeholder])
+        self.run_db(db, list(rows.values()), "2026-12-03")
+        self.assertEqual(list(db["courses"]), ["6.S898~spring-2027"])
+        rows, _ = merged([placeholder], wtw_rows=[wtw(["6.S898"], "Robot Learning", ["M. G."])])
+        changes = self.run_db(db, list(rows.values()), "2026-12-10")
+        self.assertEqual(list(db["courses"]), ["6.S898~robot-learning"])
+        c = db["courses"]["6.S898~robot-learning"]
+        self.assertEqual(c["aliases"], ["6.S898~spring-2027"])
+        self.assertEqual((c["first_seen"], c["title"]), ("2026-12-03", "Robot Learning"))
+        kinds = {(x["kind"], x.get("field")) for x in changes}
+        self.assertIn(("changed", "id"), kinds)
+        self.assertNotIn(("course_added", None), kinds)
+        self.assertNotIn(("course_removed", None), kinds)
+
+    def test_an_older_placeholder_identity_moves_to_number_and_term(self):
+        # Before identities knew placeholders, 15.S05 was "15.S05~special-seminar-in-management".
+        db = cdb.empty()
+        row = websis("15.S05", "Special Seminar in Management", times="W1-4")
+        cdb.merge(db, observe([dict(row, term=None)]), "r1", "2026-11-01", YEARS["term"])
+        self.assertEqual(list(db["courses"]), ["15.S05~special-seminar-in-management"])
+        rows, _ = merged([row])
+        self.run_db(db, list(rows.values()), "2026-12-03")
+        self.assertEqual(list(db["courses"]), ["15.S05~spring-2027"])
+        self.assertEqual(db["courses"]["15.S05~spring-2027"]["aliases"],
+                         ["15.S05~special-seminar-in-management"])
+
+    def test_a_real_titled_course_or_another_term_is_left_alone(self):
+        db = cdb.empty()
+        rows, _ = merged(updates=[update(["6.S950"], "Agency with AI", term="Fall 2026")])
+        self.run_db(db, list(rows.values()), "2026-12-03")
+        rows, _ = merged([websis("6.S950", times="F1-4")],
+                         updates=[update(["6.S950"], "Agency with AI", term="Fall 2026")])
+        self.run_db(db, list(rows.values()), "2026-12-10")
+        self.assertEqual(sorted(db["courses"]), ["6.S950~agency-with-ai", "6.S950~spring-2027"])
+        self.assertEqual(db["courses"]["6.S950~spring-2027"]["aliases"], [])
 
 
 class UpdateHelpersTest(unittest.TestCase):

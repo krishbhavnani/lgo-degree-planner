@@ -76,7 +76,11 @@ const Catalog = (() => {
     // list is "Not approved"; elsewhere AAGS doesn't apply.
     const aagsDepts = new Set(meta.aags_departments || []);
 
-    const get = id => byId.get(id) || null;
+    // A course's earlier identities (aliases): a renumbered subject's old number, or a special
+    // subject's "number~term" from before its real title turned up. Plans saved under one find it.
+    const byAlias = new Map();
+    for (const c of courses) for (const a of c.aliases || []) if (!byId.has(a) && !byAlias.has(a)) byAlias.set(a, c);
+    const get = id => byId.get(id) || byAlias.get(id) || null;
     const byNumber = n => byNum.get(n) || [];
     const termsOf = c => Object.keys(c.offerings).sort((a, b) => termKey(a) - termKey(b));
     // A number to a course id; a special subject's number can have several topics, so prefer the

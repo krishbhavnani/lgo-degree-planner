@@ -146,15 +146,21 @@ const State = (() => {
     state.items.push(it);
     return it;
   }
-  // A course number (or id) to the catalog id; a special subject picks the topic running in `term`.
-  const resolve = (ctx, number, term) => inCatalog(ctx, number) ? number : ctx.cat.resolve(number, term);
-  // Older saves hold course numbers; point them at catalog ids. Returns how many changed.
+  // A course number or id to the catalog id: an id as is; a number to its course (a special
+  // subject's to the topic running in `term`); an earlier identity (aliases) to the course now.
+  const resolve = (ctx, number, term) => {
+    const c = ctx.cat.get(number);
+    if (c && c.id === number) return number;
+    return ctx.cat.resolve(number, term) || (c ? c.id : null);
+  };
+  // Older saves hold course numbers or earlier identities; point them at catalog ids. Returns
+  // how many changed.
   function fixCourseIds(ctx, state) {
     let n = 0;
     for (const it of state.items) {
-      if (!it.course || inCatalog(ctx, it.course)) continue;
-      const id = ctx.cat.resolve(it.course, termOf(ctx, state, it));
-      if (id) { it.course = id; n++; }
+      if (!it.course) continue;
+      const id = resolve(ctx, it.course, termOf(ctx, state, it));
+      if (id && id !== it.course) { it.course = id; n++; }
     }
     return n;
   }

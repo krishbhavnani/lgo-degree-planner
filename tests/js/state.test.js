@@ -199,6 +199,26 @@ test("older saves holding a course number point at the catalog id, by term for s
   assert.equal(shown.find(it => it.id === "a").number, "15.S04");
 });
 
+test("a plan saved under a special subject's placeholder identity finds it under its real title", () => {
+  // 6.S898 was known only by MIT's placeholder ("6.S898~spring-2027"); Who's Teaching What then
+  // named the topic, and the pipeline kept the old identity as an alias.
+  const db = clone(readJson("tests/js/golden/db.json"));
+  db.courses.push({ id: "6.S898~robot-learning", number: "6.S898", kind: "special", title: "Robot Learning",
+    department: "Course 6 — EECS", aliases: ["6.S898~spring-2027"],
+    offerings: { "Spring 2027": { status: "listed", sources: ["websis", "wtw"],
+      units: { raw: "3-0-9", lec: 3, lab: 0, prep: 9, total: 12, kind: "fixed" } } } });
+  const c2 = Catalog.load(db, { today: new Date(2026, 10, 2) }), ctx2 = { program, cat: c2 };
+  assert.equal(c2.get("6.S898~spring-2027").id, "6.S898~robot-learning");
+  const s = State.newState(program, 2028);
+  s.items.push({ id: "x", course: "6.S898~spring-2027", slot: "Y1 Spring" },
+    { id: "y", course: "6.5060", slot: "Y1 Fall" });
+  assert.equal(State.fixCourseIds(ctx2, s), 1);
+  assert.deepEqual(s.items.slice(-2).map(it => it.course), ["6.S898~robot-learning", "6.5060"]);
+  const shown = State.toItems(ctx2, s).find(it => it.id === "x");
+  assert.equal(shown.title, "Robot Learning");
+  assert.equal(shown.units, 12);
+});
+
 test("a placeholder counts toward its requirement like a course", () => {
   const s = State.newState(program, 2028);
   const before = Engine.evaluate(program, State.toItems(ctx, s), info).requirements.find(r => r.id === "mba_elec").value;

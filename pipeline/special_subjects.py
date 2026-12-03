@@ -39,18 +39,6 @@ from .sources.common import dedupe
 
 SOURCE_NAMES = ("websis", "eecs_updates", "wtw", "action_learning")
 WTW_DEPARTMENT = "6."   # Who's Teaching What covers EECS: only its numbers are checked against it
-# MIT's placeholder titles: "Special Subject in Electrical Engineering and Computer Science",
-# "Graduate Special Subject in Mechanical Engineering", "Special Seminar in Management",
-# "Special Distance Learning Seminar in Management", "Special Studies: EECS". A topic after a
-# colon ("Special Subject in EECS: Robotics") makes it a real title.
-PLACEHOLDER_RE = re.compile(r"(?:Graduate )?Special (?:Subject|Seminar|Distance Learning Seminar)"
-                            r" in [^:]+|Special Studies: [^:]+", re.I)
-
-
-def is_placeholder(title):
-    return bool(PLACEHOLDER_RE.fullmatch(identity.clean_title(title)))
-
-
 def handles(number):
     """Numbers merged term by term: special subjects (not range rows)."""
     return identity.is_special(number) and not identity.is_range(number)
@@ -166,7 +154,7 @@ def merge(number, term, years, row=None, update=None, wtw=None, lab=None):
     comps = _websis_schedule(row, term, years)
     timed = _timed(comps)
     lab_here = _lab_runs(lab, term, years)
-    real_title = on_websis and not is_placeholder(row.get("title"))
+    real_title = on_websis and not identity.is_placeholder(row.get("title"))
     if not (timed or update or wtw or lab_here or real_title):
         return None
 

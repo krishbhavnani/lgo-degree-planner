@@ -180,7 +180,7 @@ def observe(ctx):
         # A special subject's row is already merged for one term (special_subjects.py): its
         # title is that term's topic.
         topic = identity.clean_title(row.get("title"))
-        cid = identity.course_id(n, topic)
+        cid = identity.course_id(n, topic, row.get("term"))
         kind = "range" if identity.is_range(n) else ("special" if special else "regular")
         same_as = row.get("same_as") or []
         lab = not special or _lab_runs_in_row(row, this_ay)
@@ -327,6 +327,7 @@ def merge(db, observed, run_id, date, current_term, aliases=(), undergraduate=()
     for cid in [i for i, c in courses.items() if c["number"] in undergraduate and i not in observed]:
         del courses[cid]
 
+    _take_over_placeholders(courses, observed, changes, run_id, date)
     for cid, obs in observed.items():
         c = courses.get(cid)
         if c is None:
@@ -376,6 +377,29 @@ def merge(db, observed, run_id, date, current_term, aliases=(), undergraduate=()
             db.setdefault("renumber_candidates", []).append(cand)
     db["run_id"], db["updated"] = run_id, date
     return changes
+
+
+def _take_over_placeholders(courses, observed, changes, run_id, date):
+    """A special subject seen under a new identity takes over the stored course of the same
+    number known only by MIT's placeholder title in one of its terms: a real title has turned up
+    for it (6.S898~spring-2027 -> 6.S898~<topic>), or the placeholder identity has changed form.
+    The course keeps its history and lists the old identity in its aliases."""
+    for cid in sorted(observed):
+        obs = observed[cid]
+        if cid in courses or obs["kind"] != "special":
+            continue
+        for old_id, c in sorted(courses.items()):
+            if old_id in observed or c["number"] != obs["number"] or \
+                    not identity.is_placeholder(c["title"]) or \
+                    not set(c["offerings"]) & set(obs["offerings"]):
+                continue
+            del courses[old_id]
+            c["id"] = cid
+            c["aliases"].append(old_id)
+            c["history"].append({"date": date, "field": "id", "old": old_id, "new": cid})
+            courses[cid] = c
+            _change(changes, date, run_id, c, "changed", field="id", old=old_id, new=cid)
+            break
 
 
 def _set(off, field, value, changes, run_id, date, course, term):

@@ -4,6 +4,10 @@ Regular subjects: the number is the identity (renumberings link through aliases)
 Special subjects (X.Sxxx): MIT reuses the number for a different topic each term, so the
 identity is number + topic title, e.g. "15.S04~generative-ai-lab". Evaluations, design and
 Action Learning designations attach to a special subject only when the title matches.
+MIT's placeholder title ("Special Subject in Electrical Engineering and Computer Science") names
+no topic: a special subject known only by it is number + term, "6.S898~spring-2027". When a
+real title turns up for that number and term, the course takes the real title's identity and
+keeps the old one as an alias (db.merge), so saved plans still find it.
 Range rows ("15.840-15.843"): the range label is the identity.
 
 Renumberings
@@ -18,6 +22,8 @@ import json
 import os
 import re
 
+from . import terms
+
 SPECIAL_RE = re.compile(r"^[0-9A-Z]+\.S\d")
 TITLE_MATCH_MIN = 0.90       # lookalike renumbering: title similarity
 DESC_MATCH_MIN = 0.80        # ... and description similarity
@@ -29,6 +35,18 @@ def is_special(number):
 
 def is_range(number):
     return "-" in (number or "")
+
+
+# MIT's placeholder titles: "Special Subject in Electrical Engineering and Computer Science",
+# "Graduate Special Subject in Mechanical Engineering", "Special Seminar in Management",
+# "Special Distance Learning Seminar in Management", "Special Studies: EECS". A topic after a
+# colon ("Special Subject in EECS: Robotics") makes it a real title.
+PLACEHOLDER_RE = re.compile(r"(?:Graduate )?Special (?:Subject|Seminar|Distance Learning Seminar)"
+                            r" in [^:]+|Special Studies: [^:]+", re.I)
+
+
+def is_placeholder(title):
+    return bool(PLACEHOLDER_RE.fullmatch(clean_title(title)))
 
 
 def clean_title(title):
@@ -52,8 +70,12 @@ def slug(title):
     return re.sub(r"\s+", "-", norm_title(title))[:60] or "untitled"
 
 
-def course_id(number, topic_title=None):
+def course_id(number, topic_title=None, term=None):
+    """The identity: the number; a special subject's number + topic, or + term when its only
+    title is MIT's placeholder."""
     if is_special(number) and not is_range(number):
+        if term and is_placeholder(topic_title):
+            return "%s~%s" % (number, terms.slug(term))
         return "%s~%s" % (number, slug(topic_title))
     return number
 
