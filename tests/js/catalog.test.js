@@ -230,3 +230,25 @@ test("after MIT's catalog flips to IAP/Spring, Fall is still now until January",
   assert.equal(jan.termsSummary(rj, class27).reason, "Last offered Fall 2026");
   assert.equal(jan.status(id, "Fall 2026").code, "ran");
 });
+
+test("a special subject's title tooltip lists the sources that confirm each term", () => {
+  const withSources = JSON.parse(JSON.stringify(db));
+  const off = (sources) => ({ status: "listed", sources, units: { raw: "3-0-9", total: 12, kind: "fixed" } });
+  withSources.courses.push(
+    { id: "6.S985~modeling-multimodal-approaches", number: "6.S985", kind: "special",
+      title: "Modeling: Multimodal Approaches", offerings: { "Spring 2027": off(["websis", "wtw"]) } },
+    { id: "6.S898~spring-2027", number: "6.S898", kind: "special",
+      title: "Special Subject in Computer Science", offerings: { "Spring 2027": off(["websis"]) } },
+    { id: "6.S978~engineering-ai", number: "6.S978", kind: "special", title: "Engineering AI",
+      offerings: { "Fall 2026": off(["eecs_updates", "wtw"]), "Spring 2027": off(["websis", "eecs_updates", "wtw", "action_learning"]) } });
+  const c = Catalog.load(withSources, { today: new Date(2026, 10, 2) });
+  assert.equal(c.sourcesNote("6.S985~modeling-multimodal-approaches"), "Spring 2027: WebSIS · Who's Teaching What");
+  assert.equal(c.sourcesNote("6.S898~spring-2027"), "Spring 2027: WebSIS only");
+  assert.equal(c.sourcesNote("6.S978~engineering-ai"),
+    "Fall 2026: EECS subject updates · Who's Teaching What\nSpring 2027: WebSIS · EECS subject updates · Who's Teaching What · Action Learning booklet");
+  assert.equal(c.sourcesNote("6.S978~engineering-ai", "Fall 2026"), "Fall 2026: EECS subject updates · Who's Teaching What");
+  assert.equal(c.row(c.get("6.S898~spring-2027")).sources_note, "Spring 2027: WebSIS only");
+  // Only special subjects get one.
+  assert.equal(c.sourcesNote("6.5060"), "");
+  assert.equal(c.row(c.get("6.5060")).sources_note, "");
+});

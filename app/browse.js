@@ -12,7 +12,7 @@ const COLS = [
      const d=c.department||'';
      const short=d.startsWith('Course 6')?'6 EECS':d.startsWith('Course 15')?'15 Mgmt':d.startsWith('Course 2')?'2 MechE':d.startsWith('Common Ground')?'CG':d;
      return `<span class="chip" title="${esc(d)}">${esc(short)}</span>`;}},
-  {key:'title', label:'Title', get:c=>c.title, render:c=>esc(c.title)+
+  {key:'title', label:'Title', get:c=>c.title, render:c=>(c.sources_note?`<span title="${esc(c.sources_note)}">${esc(c.title)}</span>`:esc(c.title))+
      (c.action_learning?` <span class="albadge" title="Action Learning lab · ${esc(c.al_term||'')}">🧪 ${esc(c.action_learning)}</span>`:'')+
      (c.design_approved?` <span class="dz dz-${c.design_approved}" title="${c.design_approved==='approved'?'LGO pre-approved design class: fulfills the Design requirement':'LGO conditionally approved design class: check the LGO handbook'}">🎨</span>`:'')+
      perTerm(c,'half').filter(e=>e.value).map(({term,value})=>` <span class="chip half" title="Half-term course (${value==='H1'?'first':'second'} half${term?` in ${esc(term)}`:''})">${term?Catalog.shortTerm(term)+' ':''}${value}</span>`).join('')+

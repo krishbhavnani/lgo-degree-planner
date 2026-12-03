@@ -186,7 +186,7 @@ function renderTerms(res=evaluatePlan()){
         <div class="pi-top">${known&&term!=="Unassigned"?badgeHtml(CAT.status(it.course,term)):''}<span class="pi-num">${placeholder?'TBD':esc(it.number)}</span>
           ${design?`<span class="dz dz-${design}" title="${design==='approved'?'Pre-approved design class':'Conditionally approved design class: check the LGO handbook'}">🎨</span>`:''}
           ${halfChip(itemHalf)}
-          <span class="pi-title" title="${esc(it.title)}">${placeholder?esc((it.tags[0]||'Any category')+' placeholder'):esc(it.title)}</span>
+          <span class="pi-title" title="${esc([it.title,known?CAT.sourcesNote(it.course,term):''].filter(Boolean).join('\n'))}">${placeholder?esc((it.tags[0]||'Any category')+' placeholder'):esc(it.title)}</span>
           <input class="pi-u" type="number" min="0" value="${it.units}" data-act="units" data-id="${it.id}">
           ${req?'':`<span class="pi-x" data-act="rm" data-id="${it.id}" title="remove">✕</span>`}</div>
         <div class="pi-tags">${tagChips}</div>

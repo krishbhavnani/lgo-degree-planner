@@ -60,6 +60,9 @@ const Catalog = (() => {
   // Browse's AAGS filter: the labels aagsLabel gives an AAGS department's courses.
   const AAGS_FILTER = [["Approved", "AAGS approved"], ["Not approved", "Not approved"]];
   const AVAILABLE = new Set(["listed", "expected", "unverified"]);
+  // The pipeline's names for the sources that confirm a special subject's offering.
+  const SOURCE_LABELS = { websis: "WebSIS", eecs_updates: "EECS subject updates",
+    wtw: "Who's Teaching What", action_learning: "Action Learning booklet" };
 
   // `today` sets "now". meta.current_term is a different thing: the term MIT's online catalog
   // describes, which flips weeks before that term starts (to "IAP/Spring 2027" on Nov 23, 2026,
@@ -117,6 +120,19 @@ const Catalog = (() => {
     // Where an approval comes from, for the badge's tooltip.
     const aagsSource = a => a.source === "EECS subject updates" ? `EECS subject updates, ${a.scope}: "${a.text}"`
       : "On the EECS AAGS list";
+
+    // A special subject's sources, for its title's tooltip: one line per term ("Spring 2027:
+    // WebSIS · Who's Teaching What", "Spring 2027: WebSIS only"), or just `term`'s. Empty for
+    // other courses: only special subjects need corroborating (the pipeline's special_subjects.py).
+    function sourcesNote(id, term) {
+      const c = get(id);
+      if (!c || c.kind !== "special") return "";
+      const line = t => {
+        const s = (c.offerings[t].sources || []).map(x => SOURCE_LABELS[x] || x);
+        return s.length ? `${t}: ${s.length === 1 ? `${s[0]} only` : s.join(" · ")}` : "";
+      };
+      return (term && c.offerings[term] ? [term] : termsOf(c)).map(line).filter(Boolean).join("\n");
+    }
 
     function status(id, term) {
       const k = termKey(term);
@@ -194,6 +210,7 @@ const Catalog = (() => {
         prereqs: (c.prereq_numbers || []).map(n => ({ number: n, name: (byNumber(n)[0] || {}).title || "" })),
         units_raw: u.raw || (u.kind === "arranged" ? "arranged" : ""), units_total: u.total ?? null,
         aags: aagsLabel(c), aags_source: d.aags ? aagsSource(d.aags) : null,
+        sources_note: sourcesNote(c.id),
         design_approved: d.design ? d.design.value : null,
         action_learning: al ? al.code : null, al_term: al ? al.term : null, al_name: al ? al.name : null,
         eval_hours_in: ev.hours_in ?? null, eval_hours_out: ev.hours_out ?? null, eval_responses: ev.responses ?? null,
@@ -203,7 +220,7 @@ const Catalog = (() => {
       };
     }
 
-    return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, addable, isPastTracked, tracked, coverage, row, remaining, termsSummary, inScope, byTerm, termKey };
+    return { meta, courses, today, currentTerm, get, byNumber, resolve, offering, title, info, status, sourcesNote, addable, isPastTracked, tracked, coverage, row, remaining, termsSummary, inScope, byTerm, termKey };
   }
 
   return { load, LEGEND, AAGS_FILTER, termKey, termOn, shortTerm, mitCompare };
